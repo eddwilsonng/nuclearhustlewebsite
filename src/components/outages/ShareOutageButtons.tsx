@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Facebook, Linkedin, Link as LinkIcon } from "lucide-react";
+import { Link as LinkIcon } from "lucide-react";
+import { FacebookIcon, LinkedInIcon } from "@/components/BrandIcons";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.nuclearhustle.com';
 const PAGE_URL = `${SITE_URL}/outages`;
@@ -39,7 +40,7 @@ export function ShareOutageButtons() {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 font-sans text-sm text-secondary underline decoration-dotted underline-offset-2 hover:text-ink"
       >
-        <Linkedin className="h-4 w-4" />
+        <LinkedInIcon className="h-4 w-4" />
         Share on LinkedIn
       </a>
       <span className="text-rule" aria-hidden="true">
@@ -51,7 +52,7 @@ export function ShareOutageButtons() {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-2 font-sans text-sm text-secondary underline decoration-dotted underline-offset-2 hover:text-ink"
       >
-        <Facebook className="h-4 w-4" />
+        <FacebookIcon className="h-4 w-4" />
         Share on Facebook
       </a>
       <span className="text-rule" aria-hidden="true">
