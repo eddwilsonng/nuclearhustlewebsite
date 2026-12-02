@@ -14,14 +14,17 @@ export default async function HomePrototypePage({
   searchParams: Promise<{ v?: string }>;
 }) {
   const requested = Number((await searchParams).v);
-  const initialVariant = requested >= 1 && requested <= 3 ? requested - 1 : 0;
+  const initialVariant =
+    Number.isInteger(requested) && requested >= 1 && requested <= 3
+      ? requested - 1
+      : 0;
   const listed = getJobsForList();
   const jobs = [
     {
       id: "worst-case-title",
       slug: "senior-instrumentation-control-engineer-braceville-illinois",
       title:
-        "Senior Instrumentation & Control Engineer, Reactor Protection and Outage Support",
+        "I&C/Electrical/Instrumentation Engineer, Reactor Protection and Outage Support",
       company: "Constellation Energy Generation",
       location: "Braceville, Illinois",
       category: "engineering",

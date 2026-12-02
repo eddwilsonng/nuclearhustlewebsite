@@ -33,7 +33,13 @@ export function HomePrototype({
   total: number;
   initialVariant: number;
 }) {
-  const [active, setActive] = useState(initialVariant);
+  const [active, setActive] = useState(() =>
+    Number.isInteger(initialVariant) &&
+    initialVariant >= 0 &&
+    initialVariant < variants.length
+      ? initialVariant
+      : 0,
+  );
   const [mountKey, setMountKey] = useState(0);
   const pickerRef = useRef<HTMLElement>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -56,7 +62,8 @@ export function HomePrototype({
         target.isContentEditable ||
         event.metaKey ||
         event.ctrlKey ||
-        event.altKey
+        event.altKey ||
+        event.shiftKey
       ) {
         return;
       }
@@ -206,7 +213,7 @@ function Marketplace({ jobs, total }: { jobs: PrototypeJob[]; total: number }) {
             </button>
           </div>
         </form>
-        <div className="mt-3 flex gap-2 overflow-x-auto" role="toolbar" aria-label="Field">
+        <div className="mt-3 flex min-w-0 max-w-full gap-2 overflow-x-auto" role="toolbar" aria-label="Field">
           {fields.map((name) => (
             <button
               key={name}
@@ -235,16 +242,16 @@ function Marketplace({ jobs, total }: { jobs: PrototypeJob[]; total: number }) {
 function SearchRow({ job }: { job: PrototypeJob }) {
   const pay = formatSalary(job.salary);
   return (
-    <article className="relative grid gap-3 border-b border-[#e7eaef] px-4 py-4 last:border-b-0 hover:bg-[#f7f8fa] md:grid-cols-[minmax(0,1fr)_11rem_8rem_auto] md:items-center">
+    <article className="relative grid min-w-0 gap-3 border-b border-[#e7eaef] px-4 py-4 last:border-b-0 hover:bg-[#f7f8fa] md:grid-cols-[minmax(0,1fr)_11rem_8rem_auto] md:items-center">
       <div className="min-w-0">
-        <h2 className="text-base leading-snug font-semibold break-words">
+        <h2 className="text-base leading-snug font-semibold [overflow-wrap:anywhere]">
           <Link href={`/job/${job.slug}`} className="after:absolute after:inset-0">
             {job.title}
           </Link>
         </h2>
-        <p className="mt-1 text-sm text-[#5d646e]">{job.company}</p>
+        <p className="mt-1 text-sm text-[#5d646e] [overflow-wrap:anywhere]">{job.company}</p>
       </div>
-      <p className="text-sm">{job.location}</p>
+      <p className="min-w-0 text-sm [overflow-wrap:anywhere]">{job.location}</p>
       <p className="text-sm font-medium tabular-nums">{pay ?? "Pay not listed"}</p>
       <div className="flex items-center justify-between gap-3 md:justify-end">
         <p className="text-sm text-[#5d646e] tabular-nums">{getPostedLabel(job.postedAt)}</p>
@@ -314,17 +321,17 @@ function OperationsBoard({ jobs, total }: { jobs: PrototypeJob[]; total: number 
 
 function LedgerRow({ job, number }: { job: PrototypeJob; number: number }) {
   return (
-    <article className="relative grid gap-2 border-b border-[#e3ddd1] px-4 py-3 hover:bg-white md:grid-cols-[2rem_minmax(0,1fr)_12rem_9rem] md:items-start">
+    <article className="relative grid min-w-0 gap-2 border-b border-[#e3ddd1] px-4 py-3 hover:bg-white md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,12rem)_9rem] md:items-start">
       <span className="hidden pt-1 font-mono text-xs text-[#756f63] md:block">{String(number).padStart(2, "0")}</span>
       <div className="min-w-0">
-        <h3 className="leading-snug font-semibold break-words">
+        <h3 className="leading-snug font-semibold [overflow-wrap:anywhere]">
           <Link href={`/job/${job.slug}`} className="after:absolute after:inset-0">
             {job.title}
           </Link>
         </h3>
-        <p className="mt-1 text-sm text-[#5f5a50]">{job.company}</p>
+        <p className="mt-1 text-sm text-[#5f5a50] [overflow-wrap:anywhere]">{job.company}</p>
       </div>
-      <div className="text-sm">
+      <div className="min-w-0 text-sm [overflow-wrap:anywhere]">
         <p>{job.location}</p>
         <p className="mt-1 text-[#756f63]">{fieldLabel(job.category)}</p>
       </div>
@@ -376,14 +383,14 @@ function SpecialistNetwork({ jobs, total }: { jobs: PrototypeJob[]; total: numbe
 
 function MatchRow({ job }: { job: PrototypeJob }) {
   return (
-    <article className="relative py-4">
-      <p className="text-sm text-[#216348]">{fieldLabel(job.category)} · {job.location}</p>
-      <h2 className="mt-1 text-lg leading-snug font-semibold break-words">
+    <article className="relative min-w-0 py-4">
+      <p className="text-sm text-[#216348] [overflow-wrap:anywhere]">{fieldLabel(job.category)} · {job.location}</p>
+      <h2 className="mt-1 text-lg leading-snug font-semibold [overflow-wrap:anywhere]">
         <Link href={`/job/${job.slug}`} className="after:absolute after:inset-0">
           {job.title}
         </Link>
       </h2>
-      <p className="mt-1 text-sm text-[#59655e]">
+      <p className="mt-1 text-sm text-[#59655e] [overflow-wrap:anywhere]">
         {job.company} · {formatSalary(job.salary) ?? "Pay not listed"} · {getPostedLabel(job.postedAt)}
       </p>
     </article>
