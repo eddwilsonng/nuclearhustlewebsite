@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-const HIDE_HEADER_PREFIXES = ["/dashboard"];
+const HIDE_HEADER_PREFIXES = ["/dashboard", "/prototypes"];
 
 export function ConditionalHeader({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
