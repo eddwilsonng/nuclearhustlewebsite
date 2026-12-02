@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 
 const HIDE_FOOTER_PREFIXES = [
   '/dashboard',
+  '/prototypes',
   '/login',
   '/signup',
   '/onboarding',

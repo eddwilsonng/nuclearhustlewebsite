@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { Clicky } from "@/components/Clicky";
 import { setAnalyticsChoice, useAnalyticsChoice } from "@/components/analyticsConsent";
 
-const EXCLUDE_PREFIXES = ["/dashboard", "/onboarding"];
+const EXCLUDE_PREFIXES = ["/dashboard", "/onboarding", "/prototypes"];
 
 export function ConditionalClicky() {
   const pathname = usePathname();
