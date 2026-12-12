@@ -54,7 +54,7 @@
   font-weight: 550;
   line-height: 1.2;
 }
-#job-filters > label:first-child,
+#job-filters > label:has(select),
 #job-filters legend {
   display: block;
   margin: 20px 0 8px;

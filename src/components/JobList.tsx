@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { SlidersHorizontal, Star, X } from "lucide-react";
+import { normalizeStateSlug, type StateInfo } from "@/lib/states";
 import { locationMatcher } from "@/lib/jobs/locationMatcher";
 import type { JobListItem, Company } from "@/lib/types";
 import { getCategoryInfo } from "@/lib/categorize";
@@ -26,13 +27,15 @@ export function JobList({
   companies,
   states,
 }: {
-  jobs: JobListItem[];
+  jobs: (JobListItem & { state: string | null })[];
   companies: Company[];
-  states: string[];
+  states: StateInfo[];
 }) {
   const params = useSearchParams();
   const q = params.get("q")?.trim() || "",
     location = params.get("location")?.trim() || "";
+  const stateSlug = normalizeStateSlug(location);
+  const selectedState = states.find((s) => s.slug === stateSlug);
   const company = params.get("company"),
     role = params.get("role"),
     pay = params.get("pay") === "listed" ? "listed" : null;
@@ -50,14 +53,12 @@ export function JobList({
       })),
     [jobs],
   );
-  const matches = useMemo(() => {
-    const local = locationMatcher(location),
-      term = q.toLowerCase();
+  const candidates = useMemo(() => {
+    const term = q.toLowerCase();
     return orderByFeaturedThenNewest(
       jobs.filter(
         (j) =>
           (!company || j.company_id === company) &&
-          (!location || local(j.location)) &&
           (!pay || formatSalary(j.salary)) &&
           (!term ||
             [j.title, j.company.name, j.location].some((t) =>
@@ -65,7 +66,18 @@ export function JobList({
             )),
       ),
     );
-  }, [jobs, company, location, pay, q]);
+  }, [jobs, company, pay, q]);
+  const byState = new Map<string, number>();
+  for (const job of candidates) {
+    if (job.state && (!role || job.category === role))
+      byState.set(job.state, (byState.get(job.state) || 0) + 1);
+  }
+  const local = locationMatcher(location);
+  const matches = location
+    ? candidates.filter((job) =>
+        stateSlug ? job.state === stateSlug : local(job.location),
+      )
+    : candidates;
   const counts = new Map<string, number>();
   for (const job of matches)
     counts.set(job.category, (counts.get(job.category) || 0) + 1);
@@ -83,7 +95,7 @@ export function JobList({
   const featured = visible.filter((j) => isLiveFeatured(j));
   const chips = [
     ["q", q],
-    ["location", location],
+    ["location", selectedState?.name || location],
     ["role", categories.find((c) => c.id === role)?.name || role],
     ["company", employers.get(company || "")?.name || company],
     ["pay", pay && "Salary listed"],
@@ -130,7 +142,7 @@ export function JobList({
           />
           <JobSearch
             key={JSON.stringify([q, location])}
-            states={states}
+            states={states.map((s) => s.name)}
             q={q}
             location={location}
             filters={{ role, company, pay }}
@@ -151,6 +163,24 @@ export function JobList({
             {expanded ? "Hide filters" : "Filters"}
           </button>
           <div id="job-filters">
+            <label>
+              State
+              <select
+                aria-label="State"
+                value={selectedState?.name || location}
+                onChange={(e) => update("location", e.target.value)}
+              >
+                <option value="">All states</option>
+                {location && !selectedState && (
+                  <option value={location}>{location}</option>
+                )}
+                {states.map((state) => (
+                  <option key={state.slug} value={state.name}>
+                    {state.name} ({number(byState.get(state.slug) || 0)})
+                  </option>
+                ))}
+              </select>
+            </label>
             <label>
               Company
               <select

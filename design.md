@@ -26,6 +26,8 @@ Keep each FAQ question visible in its own native disclosure. Generate answers an
 
 Use JobSearch on both the homepage and /jobs. Submit keywords and location together. Preserve the current role, company and salary requirement when editing the query. Each filter change returns to the first page and writes a URL that can be shared. Keep the role counts scoped to the other selected filters. At 1000px and below, the Filters button reveals the same controls above the results. Keep applied filters visible when collapsed.
 
+Use the same location parameter for typed searches and the State dropdown. Selecting a state replaces the city query. Count matches using the job state slug, keeping role, company, salary and keyword constraints. Keep the state directory links in server-rendered HTML. State and state-plus-role searches with listings point to the corresponding directory canonical. Other filtered searches use noindex, follow. Preserve the numbered URLs for unfiltered results and the existing state sitemap.
+
 Use the compact amber search area, then show the result count and the first 20 matches. Numbered links start at a specific page. Load more appends the next group in place. Use a separate save control next to each listing and keep the job title linked to its detail page. Preserve state and role destinations below the results. For empty results, allow visitors to remove filters or sign up for the weekly digest.
 
 ### Mobile menu

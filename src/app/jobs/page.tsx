@@ -2,11 +2,13 @@ import { Metadata } from "next";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import {
-  getAllJobsForList,
+  getAllJobs,
   getAllActiveStates,
   getAllActiveCategories,
   getAllCompanies,
 } from "@/lib/data/employer";
+import { normalizeStateSlug } from "@/lib/states";
+import { toJobListItem } from "@/lib/data/static";
 import { JobList } from "@/components/JobList";
 import Link from "next/link";
 import "../crew.css";
@@ -23,6 +25,8 @@ interface PageProps {
   searchParams: Promise<{
     page?: string;
     q?: string;
+    location?: string;
+    pay?: string;
     company?: string;
     role?: string;
   }>;
@@ -31,10 +35,17 @@ interface PageProps {
 export async function generateMetadata({
   searchParams,
 }: PageProps): Promise<Metadata> {
-  const { page: pageParam } = await searchParams;
-  const jobs = await getAllJobsForList();
+  const {
+    page: pageParam,
+    q,
+    location,
+    company,
+    role,
+    pay,
+  } = await searchParams;
+  const jobs = await getAllJobs();
 
-  return buildJobsPaginationMetadata({
+  const metadata = buildJobsPaginationMetadata({
     pageParam,
     totalJobs: jobs.length,
     basePath: "/jobs",
@@ -46,6 +57,29 @@ export async function generateMetadata({
     pagedDescription: (page, totalPages, totalJobs) =>
       `Page ${page} of ${totalPages} — browse ${totalJobs} nuclear power plant jobs across the United States.`,
   });
+  if (!q && !location && !company && !role && !pay) return metadata;
+
+  // Only point to an existing, equivalent directory. Arbitrary searches
+  // remain shareable without creating a new set of indexable results.
+  const state = typeof location === "string" && normalizeStateSlug(location);
+  if (state && !q && !company && !pay && role !== "other") {
+    const count = jobs.filter(
+      (j) => j.state === state && (!role || j.category === role),
+    ).length;
+    const page = parsePageParam(pageParam);
+    if (count && page <= getTotalPages(count)) {
+      const path = role ? `/jobs/${state}/${role}` : `/jobs/${state}`;
+      return {
+        ...metadata,
+        alternates: { canonical: buildJobsPageUrl(path, page) },
+      };
+    }
+  }
+  return {
+    ...metadata,
+    alternates: null,
+    robots: { index: false, follow: true },
+  };
 }
 
 function JobListFallback() {
@@ -60,7 +94,7 @@ export default async function JobsPage({ searchParams }: PageProps) {
   const { page: pageParam } = await searchParams;
   const page = parsePageParam(pageParam);
   const [jobs, companies, activeStates, activeCategories] = await Promise.all([
-    getAllJobsForList(),
+    getAllJobs(),
     getAllCompanies(),
     getAllActiveStates(),
     getAllActiveCategories(),
@@ -75,9 +109,14 @@ export default async function JobsPage({ searchParams }: PageProps) {
     <div className="crew jobs-board">
       <Suspense fallback={<JobListFallback />}>
         <JobList
-          jobs={jobs}
+          jobs={jobs.map((job) => ({
+            ...toJobListItem(job),
+            state: job.state,
+          }))}
           companies={companies}
-          states={activeStates.map(({ state }) => state.name)}
+          states={activeStates
+            .map(({ state }) => state)
+            .sort((a, b) => a.name.localeCompare(b.name))}
         />
       </Suspense>
       <nav className="crew-wrap jb-directory" aria-label="More ways to browse">
