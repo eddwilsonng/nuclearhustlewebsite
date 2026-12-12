@@ -1,3 +1,4 @@
+import { Facebook, Linkedin } from "@/components/SocialIcons";
 import Link from "next/link";
 import {
   getAllJobsForList,
@@ -10,7 +11,7 @@ import { CompanyMark } from "@/components/CompanyMark";
 import { getJobsByCompany } from "@/lib/data/static";
 import { JobAlertForm } from "@/components/JobAlertForm";
 import { HomeFaq } from "@/components/HomeFaq";
-import { ArrowRight, MapPin, Search, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Search, Star } from "lucide-react";
 import Image from "next/image";
 import { BoardFilters } from "@/components/home/BoardFilters";
 import { JobRow } from "@/components/home/JobRow";
@@ -21,7 +22,6 @@ import {
 } from "@/lib/jobs/featuredOffer";
 import "./crew.css";
 import type { Metadata } from "next";
-import { POST_JOB_HREF } from "@/components/site-nav";
 
 export const metadata: Metadata = {
   title: "Nuclear Hustle | Job Board Built for Nuclear Professionals",
@@ -68,53 +68,73 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
   );
   return (
     <div className="crew">
-      <div className="crew-wrap crew-board">
-        <section className="crew-poster" aria-label="Find work">
-          <div>
-            <h1>
-              Go nuclear.
-              <span className="sr-only"> Find nuclear jobs in the US.</span>
-            </h1>
-            <p>Find your next job in US nuclear energy.</p>
-            <Image
-              src="/crew/helmet.svg"
-              alt=""
-              width={480}
-              height={360}
-              priority
-              unoptimized
-            />
-            <form action="/jobs" method="get" role="search">
-              <label>
-                <Search aria-hidden size={20} />
-                <input
-                  aria-label="Search jobs"
-                  type="search"
-                  name="q"
-                  placeholder="Job title or company"
-                />
-              </label>
-              <label>
-                <MapPin aria-hidden size={20} />
-                <input
-                  aria-label="City or state"
-                  type="search"
-                  name="location"
-                  placeholder="City or state"
-                />
-              </label>
-              {role && <input type="hidden" name="role" value={role} />}
+      <section className="crew-poster" aria-label="Find work">
+        <div className="crew-wrap">
+          <h1>
+            Find your next <span>nuclear job.</span>
+          </h1>
+          <p>
+            {jobs.length.toLocaleString("en-US")} open{" "}
+            {jobs.length === 1 ? "job" : "jobs"}
+            {states.length > 0 &&
+              ` across ${states.length} US ${states.length === 1 ? "state" : "states"}`}
+            .
+          </p>
+          <Image
+            src="/crew/helmet.svg"
+            alt=""
+            width={480}
+            height={360}
+            priority
+            unoptimized
+          />
+          <form action="/jobs" method="get" role="search">
+            <label>
+              <Search aria-hidden size={20} />
+              <input
+                aria-label="Search jobs"
+                type="search"
+                name="q"
+                placeholder="Job title or company"
+              />
+            </label>
+            <label>
+              <MapPin aria-hidden size={20} />
+              <input
+                aria-label="City or state"
+                type="search"
+                name="location"
+                list="crew-states"
+                placeholder="City or state"
+              />
+            </label>
+            <datalist id="crew-states">
+              {states.map(({ state }) => (
+                <option key={state.slug} value={state.name} />
+              ))}
+            </datalist>
+            {role && <input type="hidden" name="role" value={role} />}
 
-              <button className="crew-action">
-                Search jobs <ArrowRight size={20} aria-hidden />
-              </button>
-            </form>
-          </div>
-        </section>
+            <button className="crew-action">
+              Search jobs <ArrowRight size={20} aria-hidden />
+            </button>
+          </form>
+          <nav className="crew-social" aria-label="Community">
+            <strong>Join the crew</strong>
+            <a href="https://www.facebook.com/groups/1086918477294291?utm_source=site&utm_medium=home_hero&utm_campaign=community">
+              <Facebook /> Facebook group <ArrowUpRight aria-hidden />
+            </a>
+            <a href="https://www.linkedin.com/showcase/129954376?utm_source=site&utm_medium=home_hero&utm_campaign=community">
+              <Linkedin /> LinkedIn <ArrowUpRight aria-hidden />
+            </a>
+          </nav>
+        </div>
+      </section>
+      <div className="crew-wrap crew-board">
         <section id="roles" className="crew-results">
           <div className="crew-tools">
             <h2 aria-live="polite">
-              Nuclear jobs <sup>{count}</sup>
+              Nuclear jobs {role && <sup>{count}</sup>}
             </h2>
             <BoardFilters
               role={role}
@@ -155,35 +175,37 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
             </Link>
           </div>
         </section>
-      </div>
-      <OperatorWall />
-      <section className="crew-wrap crew-directories">
-        <div>
-          <h2>Where the jobs are</h2>
-          <p>Browse open roles by state or by field of work.</p>
-          {states.slice(0, 8).map(({ state, count }) => (
-            <Link key={state.slug} href={"/jobs/" + state.slug}>
-              {state.name} <span>{count.toLocaleString("en-US")}</span>
-            </Link>
-          ))}
-          <Link href="/outages">
-            View the outage schedule <ArrowRight aria-hidden size={18} />
-          </Link>
-        </div>
-        <div>
-          <h2>By field</h2>
-          <p>Explore careers across the nuclear industry.</p>
-          {[...fields]
-            .sort((a, b) => b.count - a.count)
-            .slice(0, 7)
-            .map((f) => (
-              <Link key={f.category} href={"/jobs/role/" + f.category}>
-                {f.name} <span>{f.count.toLocaleString("en-US")}</span>
+        <aside className="crew-directories" aria-label="Browse nuclear jobs">
+          <div className="crew-states">
+            <h2>Jobs by state</h2>
+            {states.slice(0, 8).map(({ state, count }) => (
+              <Link key={state.slug} href={"/jobs/" + state.slug}>
+                {state.name}{" "}
+                <i aria-hidden="true">
+                  <b style={{ width: (100 * count) / states[0].count + "%" }} />
+                </i>
+                <span>{count.toLocaleString("en-US")}</span>
               </Link>
             ))}
-        </div>
-      </section>
-      <HomeFaq />
+            <Link href="/outages">
+              View the outage schedule <ArrowRight aria-hidden size={18} />
+            </Link>
+          </div>
+          <div>
+            <h2>Jobs by role</h2>
+            {[...fields]
+              .sort((a, b) => b.count - a.count)
+              .filter((f) => f.category !== "other")
+              .concat(fields.filter((f) => f.category === "other"))
+              .map((f) => (
+                <Link key={f.category} href={"/jobs/role/" + f.category}>
+                  {f.name} <span>{f.count.toLocaleString("en-US")}</span>
+                </Link>
+              ))}
+          </div>
+          <OperatorWall />
+        </aside>
+      </div>
       <section id="alerts" className="crew-alert">
         <div className="crew-wrap">
           <div>
@@ -193,17 +215,7 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
           <JobAlertForm heading="Email address" description="" />
         </div>
       </section>
-      <section className="crew-wrap crew-hire">
-        <div>
-          <h3>Hire where nuclear people already look</h3>
-          <p>
-            Reach licensed operators, engineers and health physics technicians.
-          </p>
-        </div>
-        <Link className="crew-action" href={POST_JOB_HREF}>
-          Post a job <ArrowRight aria-hidden size={18} />
-        </Link>
-      </section>
+      <HomeFaq />
     </div>
   );
 }
@@ -224,8 +236,8 @@ function OperatorWall() {
     .filter((x) => x.rows.length && x.src);
   if (!operators.length) return null;
   return (
-    <section className="crew-wrap crew-operators">
-      <h2>Hiring from America’s largest operators</h2>
+    <section className="crew-operators">
+      <h2>Plant operators</h2>
       <ul>
         {operators.map(({ id, rows, src }) => (
           <li key={id}>
@@ -234,7 +246,7 @@ function OperatorWall() {
                 src={src!}
                 width={144}
                 height={52}
-                className="h-12 w-28 object-contain"
+                className="size-10 object-contain"
               />
               <strong>{rows[0].company.name}</strong>
               <span>{rows.length} open</span>
