@@ -11,15 +11,17 @@ export function JobRow({
   job,
   field,
   logo,
+  action,
 }: {
   job: JobListItem;
   field?: string;
+  action?: React.ReactNode;
   logo?: string | null;
 }) {
   const src = companyLogoSrc({ ...job.company, logo_url: logo });
   const salary = formatSalary(job.salary);
   return (
-    <li>
+    <li className={action ? "jb-row" : undefined}>
       <Link className="crew-job" prefetch={false} href={"/job/" + job.slug}>
         <span className="crew-mark" aria-hidden="true">
           {src ? (
@@ -46,8 +48,9 @@ export function JobRow({
           {field && <span> · {field}</span>}
         </span>
         {salary && <span className="crew-pay">{salary}</span>}
-        <ArrowUpRight aria-hidden size={22} />
+        {!action && <ArrowUpRight aria-hidden size={22} />}
       </Link>
+      {action}
     </li>
   );
 }

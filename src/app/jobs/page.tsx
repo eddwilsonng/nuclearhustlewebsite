@@ -1,39 +1,46 @@
-import { Metadata } from 'next';
-import { Suspense } from 'react';
-import { redirect } from 'next/navigation';
+import { Metadata } from "next";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
 import {
   getAllJobsForList,
   getAllActiveStates,
   getAllActiveCategories,
   getAllCompanies,
-} from '@/lib/data/employer';
-import { JobList } from '@/components/JobList';
+} from "@/lib/data/employer";
+import { JobList } from "@/components/JobList";
+import Link from "next/link";
+import "../crew.css";
+import "./jobs.css";
+import { CommunityBanner } from "@/components/CommunityBanner";
+import { buildJobsPaginationMetadata } from "@/lib/jobs/paginationMetadata";
 import {
-  BrowsePageHeader,
-  BrowseLabel,
-  BrowseTitle,
-  BrowseMeta,
-} from '@/components/BrowsePageHeader';
-import { FilterChip } from '@/components/FilterChip';
-import { CommunityBanner } from '@/components/CommunityBanner';
-import { buildJobsPaginationMetadata } from '@/lib/jobs/paginationMetadata';
-import { getTotalPages, parsePageParam, buildJobsPageUrl } from '@/lib/jobs/pagination';
+  getTotalPages,
+  parsePageParam,
+  buildJobsPageUrl,
+} from "@/lib/jobs/pagination";
 
 interface PageProps {
-  searchParams: Promise<{ page?: string; q?: string; company?: string; role?: string }>;
+  searchParams: Promise<{
+    page?: string;
+    q?: string;
+    company?: string;
+    role?: string;
+  }>;
 }
 
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+export async function generateMetadata({
+  searchParams,
+}: PageProps): Promise<Metadata> {
   const { page: pageParam } = await searchParams;
   const jobs = await getAllJobsForList();
 
   return buildJobsPaginationMetadata({
     pageParam,
     totalJobs: jobs.length,
-    basePath: '/jobs',
-    page1Title: 'All Nuclear Jobs - Browse Open Positions | Nuclear Hustle',
+    basePath: "/jobs",
+    page1Title: "All Nuclear Jobs - Browse Open Positions | Nuclear Hustle",
     page1Description:
-      'Browse all nuclear power plant jobs across the United States. Find reactor operator, engineering, maintenance, and health physics positions.',
+      "Browse all nuclear power plant jobs across the United States. Find reactor operator, engineering, maintenance, and health physics positions.",
     pagedTitle: (page, totalPages) =>
       `Nuclear Jobs — Page ${page} of ${totalPages} | Nuclear Hustle`,
     pagedDescription: (page, totalPages, totalJobs) =>
@@ -43,9 +50,9 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
 function JobListFallback() {
   return (
-        <div className="border border-rule p-10 text-center">
-          <p className="font-sans text-sm text-secondary">Loading jobs…</p>
-        </div>
+    <div className="border border-rule p-10 text-center">
+      <p className="font-sans text-sm text-secondary">Loading jobs…</p>
+    </div>
   );
 }
 
@@ -61,60 +68,39 @@ export default async function JobsPage({ searchParams }: PageProps) {
   const totalPages = getTotalPages(jobs.length);
 
   if (page > totalPages) {
-    redirect(buildJobsPageUrl('/jobs', totalPages));
+    redirect(buildJobsPageUrl("/jobs", totalPages));
   }
 
   return (
-    <div className="min-h-screen bg-canvas">
-      <BrowsePageHeader>
-        <BrowseLabel>Jobs</BrowseLabel>
-        <BrowseTitle>All Nuclear Jobs</BrowseTitle>
-        <BrowseMeta>
-          <strong>{jobs.length}</strong> open positions
-          <span className="text-muted mx-2" aria-hidden="true">/</span>
-          <strong>{companies.length}</strong> companies
-          {totalPages > 1 && (
-            <>
-              <span className="text-muted mx-2" aria-hidden="true">/</span>
-              <span>Page {page} of {totalPages}</span>
-            </>
-          )}
-        </BrowseMeta>
-      </BrowsePageHeader>
-
-      <CommunityBanner variant="jobs" />
-
-      <div className="border-b border-rule">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <div className="flex flex-wrap gap-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs tracking-widest uppercase text-secondary">State</span>
-              {activeStates.slice(0, 5).map(({ state, count }) => (
-                <FilterChip key={state.slug} href={`/jobs/${state.slug}`} count={count}>
-                  {state.name}
-                </FilterChip>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-mono text-xs tracking-widest uppercase text-secondary">Role</span>
-              {activeCategories
-                .filter(({ category }) => category !== 'other')
-                .map(({ category, name, count }) => (
-                <FilterChip key={category} href={`/jobs/role/${category}`} count={count}>
-                  {name}
-                </FilterChip>
-              ))}
-            </div>
-          </div>
+    <div className="crew jobs-board">
+      <Suspense fallback={<JobListFallback />}>
+        <JobList
+          jobs={jobs}
+          companies={companies}
+          states={activeStates.map(({ state }) => state.name)}
+        />
+      </Suspense>
+      <nav className="crew-wrap jb-directory" aria-label="More ways to browse">
+        <div>
+          <h2>Jobs by state</h2>
+          {activeStates.map(({ state, count }) => (
+            <Link key={state.slug} href={`/jobs/${state.slug}`}>
+              {state.name} <span>{count}</span>
+            </Link>
+          ))}
         </div>
-      </div>
-
-      {/* Job list */}
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        <Suspense fallback={<JobListFallback />}>
-          <JobList jobs={jobs} companies={companies} initialPage={page} />
-        </Suspense>
-      </div>
+        <div>
+          <h2>Jobs by role</h2>
+          {activeCategories
+            .filter(({ category }) => category !== "other")
+            .map(({ category, name, count }) => (
+              <Link key={category} href={`/jobs/role/${category}`}>
+                {name} <span>{count}</span>
+              </Link>
+            ))}
+        </div>
+      </nav>
+      <CommunityBanner variant="jobs" />
     </div>
   );
 }

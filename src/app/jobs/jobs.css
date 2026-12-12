@@ -1,0 +1,284 @@
+.jobs-board .crew-poster > div {
+  width: min(90%, var(--crew-width));
+  padding-block: 28px;
+}
+.jobs-board h1 {
+  font-size: clamp(42px, 4vw, 62px);
+  margin-bottom: 20px;
+}
+.jobs-board .crew-poster img {
+  width: 21%;
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: 85%;
+}
+.jobs-board .crew-poster form {
+  width: 76%;
+}
+.jb-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 24%) minmax(0, 1fr);
+  gap: 5%;
+  padding-block: 38px 60px;
+}
+.jb-grid aside h2,
+.jb-heading,
+.jb-directory h2 {
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+.jb-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.jb-heading span,
+.jb-directory span,
+#job-filters span {
+  font-size: 14px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.jb-grid h2 {
+  font-size: 36px;
+}
+.jb-grid button {
+  cursor: pointer;
+}
+#job-filters label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 42px;
+  font-weight: 550;
+  line-height: 1.2;
+}
+#job-filters > label:first-child,
+#job-filters legend {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 750;
+  font-size: 18px;
+}
+#job-filters select {
+  display: block;
+  font: 500 16px var(--crew-text);
+  margin-top: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding-inline: 12px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+}
+#job-filters fieldset {
+  border-top: 1px solid var(--rule);
+  margin-top: 14px;
+}
+#job-filters legend {
+  float: left;
+  width: 100%;
+}
+#job-filters legend + label {
+  clear: both;
+}
+#job-filters input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+#job-filters span {
+  margin-left: auto;
+}
+#job-filters label:has(:checked) {
+  font-weight: 800;
+}
+#job-filters label:hover {
+  text-decoration: underline;
+}
+#job-filters label,
+#job-filters input,
+#job-filters select {
+  cursor: pointer;
+}
+.jb-toggle,
+#job-filters button {
+  display: none;
+}
+.jb-row {
+  position: relative;
+}
+.jb-row > button {
+  position: absolute;
+  bottom: 10px;
+  right: -7px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.jb-row > button svg {
+  width: 20px;
+  height: 20px;
+}
+.jb-row > button:hover {
+  background: var(--signal);
+}
+.jb-grid .crew-spotlight {
+  margin-top: 18px;
+}
+.jb-chips,
+.jb-pages,
+.jb-chips button,
+.jb-pages a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jb-chips {
+  margin-top: 14px;
+}
+.jb-chips button {
+  min-height: 40px;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 6px 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.jb-chips button:last-child,
+.jb-empty button:not(form button) {
+  background: none;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.jb-more {
+  display: flex;
+  margin: 28px auto 0;
+}
+.jb-pages {
+  justify-content: center;
+  margin-top: 22px;
+}
+.jb-pages a {
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.jb-pages a[aria-current],
+.jb-pages a:hover,
+.jb-chips button:hover {
+  background: var(--signal);
+}
+.jb-empty {
+  padding: 40px 0;
+}
+.jb-empty h3 {
+  font-size: 24px;
+  font-weight: 750;
+}
+.jb-empty p {
+  margin: 12px 0;
+}
+.jb-empty p:last-of-type {
+  margin-top: 40px;
+  font-weight: 700;
+}
+.jb-directory {
+  border-top: 2px solid;
+  padding: 32px 0;
+  display: grid;
+  gap: 30px;
+}
+.jb-directory h2 {
+  border: 0;
+  font-size: 28px;
+}
+.jb-directory a {
+  display: inline-block;
+  padding: 8px 18px 8px 0;
+  font-weight: 650;
+}
+.jb-directory a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .jobs-board .crew-poster form {
+    width: 100%;
+  }
+  .jobs-board .crew-poster img {
+    top: 6px;
+    right: 0;
+    transform: none;
+    height: 76px;
+    width: auto;
+  }
+  .jb-grid {
+    display: block;
+    position: relative;
+    padding-block: 22px 40px;
+  }
+  .jb-grid aside h2,
+  .jb-grid aside:not(.jb-open) #job-filters,
+  .jb-heading span {
+    display: none;
+  }
+  .jb-toggle {
+    display: flex;
+    position: absolute;
+    right: 0;
+    top: 18px;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid;
+    border-radius: 30px;
+    padding-inline: 14px;
+    height: 44px;
+    font-weight: 700;
+  }
+  #job-filters {
+    padding: 30px 0 24px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+  #job-filters button {
+    display: flex;
+    margin-top: 14px;
+    width: 100%;
+  }
+  .jb-grid h2 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 700px) {
+  .jobs-board h1 {
+    font-size: 8.6vw;
+  }
+  .jobs-board .crew-poster > div {
+    padding-block: 22px 18px;
+  }
+  .jobs-board .crew-poster img {
+    top: 8px;
+    height: 16vw;
+    max-height: 72px;
+  }
+  .jb-row > button {
+    top: 6px;
+    right: -10px;
+  }
+  .jb-row .crew-job .crew-title {
+    padding-right: 32px;
+  }
+  .jb-pages {
+    gap: 2px;
+  }
+  .jb-pages a {
+    min-width: 36px;
+    height: 40px;
+  }
+}

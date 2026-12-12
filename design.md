@@ -1,8 +1,8 @@
 # Nuclear Hustle Design
 
-## Crew Call · Homepage
+## Crew Call · Homepage and search results
 
-The homepage uses the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage and /jobs use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -20,7 +20,13 @@ Use JobRow for each single-link listing. Keep featured order from the data sourc
 
 Show every matching listing with an active featured window once in the highlighted section above the ten latest standard roles. When a placement expires the role returns to its normal position. Salary disclosure has no effect on placement. Link Feature a job to /pricing. Use the shared offer for the price and duration when the section is empty. Retain links in the initial HTML, visible keyboard focus, accessible form labels and the live result count. The helmet nods on hover and rises slightly when a search field receives focus. Community links pair the platform icons with text. Honour reduced motion preferences for the helmet, job marks and link transitions.
 
-Keep each FAQ question visible in its own native disclosure. Generate answers and schema from the same source. Keep roles and states in separate menu groups and provide keyboard focus indicators. Reserve navigation chevrons for buttons that expand a menu. Use a highlight for direct destinations. Show the free listing duration and paid placement duration separately. Reuse the existing alert form and employer routes. Keep homepage styles scoped to the homepage. The mobile menu uses a shared stylesheet across all routes with the site header. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
+Keep each FAQ question visible in its own native disclosure. Generate answers and schema from the same source. Keep roles and states in separate menu groups and provide keyboard focus indicators. Reserve navigation chevrons for buttons that expand a menu. Use a highlight for direct destinations. Show the free listing duration and paid placement duration separately. Reuse the existing alert form and employer routes. Scope Crew Call styles to pages using the crew wrapper. The mobile menu uses a shared stylesheet across all routes with the site header. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
+
+### Job search results
+
+Use JobSearch on both the homepage and /jobs. Submit keywords and location together. Preserve the current role, company and salary requirement when editing the query. Each filter change returns to the first page and writes a URL that can be shared. Keep the role counts scoped to the other selected filters. At 1000px and below, the Filters button reveals the same controls above the results. Keep applied filters visible when collapsed.
+
+Use the compact amber search area, then show the result count and the first 20 matches. Numbered links start at a specific page. Load more appends the next group in place. Use a separate save control next to each listing and keep the job title linked to its detail page. Preserve state and role destinations below the results. For empty results, allow visitors to remove filters or sign up for the weekly digest.
 
 ### Mobile menu
 

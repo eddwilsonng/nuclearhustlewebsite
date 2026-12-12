@@ -1,121 +1,290 @@
 "use client";
 
+import { useMemo, useState, useRef } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useSearchParams } from "next/navigation";
+import { SlidersHorizontal, Star, X } from "lucide-react";
 import { locationMatcher } from "@/lib/jobs/locationMatcher";
-import { useMemo } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { JobListItem, Company } from "@/lib/types";
-import { JobCategory, getCategoryInfo } from "@/lib/categorize";
-import { FilterSidebar } from "./FilterSidebar";
-import { PaginatedJobResults } from "./PaginatedJobResults";
+import type { JobListItem, Company } from "@/lib/types";
+import { getCategoryInfo } from "@/lib/categorize";
+import { isLiveFeatured, orderByFeaturedThenNewest } from "@/lib/jobs/sort";
+import {
+  getPageNavItems,
+  getTotalPages,
+  JOBS_PAGE_SIZE,
+  parsePageParam,
+} from "@/lib/jobs/pagination";
+import { formatSalary } from "@/lib/salary";
+import { JobRow } from "./home/JobRow";
+import { JobSearch } from "./home/JobSearch";
+import { SaveJobButton } from "./job/SaveJobButton";
 import { JobAlertForm } from "./JobAlertForm";
-import { orderByFeaturedThenNewest } from "@/lib/jobs/sort";
 
-interface JobListProps {
+export function JobList({
+  jobs,
+  companies,
+  states,
+}: {
   jobs: JobListItem[];
   companies: Company[];
-  initialPage?: number;
-}
-
-export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const searchQuery = searchParams.get("q") ?? "";
-  const location = searchParams.get("location")?.trim() ?? "";
-  const selectedCompany = searchParams.get("company");
-  const selectedCategory = (searchParams.get("role") as JobCategory | null) || null;
-
-  function setParam(key: string, value: string | null) {
-    const next = new URLSearchParams(searchParams.toString());
-    if (value) next.set(key, value);
-    else next.delete(key);
+  states: string[];
+}) {
+  const params = useSearchParams();
+  const q = params.get("q")?.trim() || "",
+    location = params.get("location")?.trim() || "";
+  const company = params.get("company"),
+    role = params.get("role"),
+    pay = params.get("pay") === "listed" ? "listed" : null;
+  const toggle = useRef<HTMLButtonElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const employers = useMemo(
+    () => new Map(companies.map((c) => [c.id, c])),
+    [companies],
+  );
+  const categories = useMemo(
+    () =>
+      Array.from(new Set(jobs.map((j) => j.category))).map((id) => ({
+        id,
+        name: getCategoryInfo(id).name,
+      })),
+    [jobs],
+  );
+  const matches = useMemo(() => {
+    const local = locationMatcher(location),
+      term = q.toLowerCase();
+    return orderByFeaturedThenNewest(
+      jobs.filter(
+        (j) =>
+          (!company || j.company_id === company) &&
+          (!location || local(j.location)) &&
+          (!pay || formatSalary(j.salary)) &&
+          (!term ||
+            [j.title, j.company.name, j.location].some((t) =>
+              t.toLowerCase().includes(term),
+            )),
+      ),
+    );
+  }, [jobs, company, location, pay, q]);
+  const counts = new Map<string, number>();
+  for (const job of matches)
+    counts.set(job.category, (counts.get(job.category) || 0) + 1);
+  const results = role ? matches.filter((j) => j.category === role) : matches;
+  const pages = getTotalPages(results.length);
+  const page = Math.min(pages, parsePageParam(params.get("page") || undefined));
+  const [extra, setExtra] = useState({ key: "", count: 0 });
+  const key = params.toString();
+  const start = (page - 1) * JOBS_PAGE_SIZE,
+    end = Math.min(
+      start + JOBS_PAGE_SIZE + (key === extra.key ? extra.count : 0),
+      results.length,
+    );
+  const visible = results.slice(start, end);
+  const featured = visible.filter((j) => isLiveFeatured(j));
+  const chips = [
+    ["q", q],
+    ["location", location],
+    ["role", categories.find((c) => c.id === role)?.name || role],
+    ["company", employers.get(company || "")?.name || company],
+    ["pay", pay && "Salary listed"],
+  ].filter((entry): entry is [string, string] => !!entry[1]);
+  function url(name: string, value: string) {
+    const next = new URLSearchParams(params);
     next.delete("page");
-    const query = next.toString();
-    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+    if (value) next.set(name, value);
+    else next.delete(name);
+    return next.size ? "/jobs?" + next : "/jobs";
   }
-
-  const categoryOptions = useMemo(() => {
-    const counts = new Map<JobCategory, number>();
-    for (const job of jobs) {
-      counts.set(job.category, (counts.get(job.category) || 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .map(([category, count]) => ({
-        category,
-        name: getCategoryInfo(category).name,
-        count,
-      }))
-      .sort((a, b) => b.count - a.count);
-  }, [jobs]);
-
-  const filteredJobs = useMemo(() => {
-    let result = jobs;
-
-    if (selectedCompany) {
-      result = result.filter((job) => job.company_id === selectedCompany);
-    }
-
-    if (selectedCategory) {
-      result = result.filter((job) => job.category === selectedCategory);
-    }
-
-    if (location) {
-      const matches = locationMatcher(location);
-      result = result.filter(job => matches(job.location));
-    }
-
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      result = result.filter(
-        (job) =>
-          job.title.toLowerCase().includes(query) ||
-          job.location.toLowerCase().includes(query) ||
-          job.company.name.toLowerCase().includes(query),
-      );
-    }
-
-    return orderByFeaturedThenNewest(result);
-  }, [jobs, selectedCompany, selectedCategory, searchQuery, location]);
-
-  const resetKey = `${selectedCompany ?? ""}|${selectedCategory ?? ""}|${searchQuery}|${location}`;
-
-  return (
-    <div className="flex flex-col gap-8 lg:flex-row">
-      <FilterSidebar
-        companies={companies}
-        categories={categoryOptions}
-        selectedCompany={selectedCompany}
-        selectedCategory={selectedCategory}
-        searchQuery={searchQuery}
-        location={location}
-        onClear={()=>router.replace(pathname,{scroll:false})}
-        onRemoveLocation={()=>setParam("location",null)}
-        resultCount={filteredJobs.length}
-        totalCount={jobs.length}
-        onCompanyChange={(value) => setParam("company", value)}
-        onCategoryChange={(value) => setParam("role", value)}
-        onSearchChange={(value) => setParam("q", value || null)}
+  function update(name?: string, value = "") {
+    window.history.pushState(null, "", name ? url(name, value) : "/jobs");
+    setExtra({ key: "", count: 0 });
+  }
+  function row(job: JobListItem) {
+    return (
+      <JobRow
+        key={job.id}
+        job={job}
+        logo={employers.get(job.company_id)?.logo_url}
+        field={
+          job.category === "other"
+            ? undefined
+            : getCategoryInfo(job.category).name
+        }
+        action={<SaveJobButton jobSlug={job.slug} jobId={job.id} />}
       />
-
-      <div className="min-w-0 flex-1">
-        {filteredJobs.length === 0 ? (
-          <div className="bg-surface px-6 py-12 text-center">
-            <p className="font-sans text-base text-ink">No jobs match those filters.</p>
-            <p className="mt-2 mb-6 font-sans text-sm text-secondary">
-              Clear a filter, or get the Monday digest instead.
-            </p>
-            <div className="flex justify-center">
+    );
+  }
+  const number = (n: number) => n.toLocaleString("en-US");
+  return (
+    <>
+      <section className="crew-poster" aria-label="Search nuclear jobs">
+        <div className="crew-wrap">
+          <h1>All nuclear jobs</h1>
+          <Image
+            src="/crew/helmet.svg"
+            alt=""
+            width={480}
+            height={360}
+            unoptimized
+            priority
+          />
+          <JobSearch
+            key={JSON.stringify([q, location])}
+            states={states}
+            q={q}
+            location={location}
+            filters={{ role, company, pay }}
+          />
+        </div>
+      </section>
+      <div className="crew-wrap jb-grid">
+        <aside aria-label="Job filters" className={expanded ? "jb-open" : ""}>
+          <h2>Filters</h2>
+          <button
+            ref={toggle}
+            className="jb-toggle"
+            aria-expanded={expanded}
+            aria-controls="job-filters"
+            onClick={() => setExpanded(!expanded)}
+          >
+            <SlidersHorizontal size={17} />
+            {expanded ? "Hide filters" : "Filters"}
+          </button>
+          <div id="job-filters">
+            <label>
+              Company
+              <select
+                value={company || ""}
+                onChange={(e) => update("company", e.target.value)}
+              >
+                <option value="">All companies</option>
+                {companies.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={!!pay}
+                onChange={(e) =>
+                  update("pay", e.target.checked ? "listed" : "")
+                }
+              />
+              Salary listed
+            </label>
+            <fieldset>
+              <legend>Role</legend>
+              {[{ id: "", name: "All roles" }, ...categories].map((c) => (
+                <label key={c.id}>
+                  <input
+                    type="radio"
+                    name="category"
+                    value={c.id}
+                    checked={c.id === (role || "")}
+                    onChange={() => update("role", c.id)}
+                  />
+                  {c.name}
+                  <span>
+                    {number(c.id ? counts.get(c.id) || 0 : matches.length)}
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+            <button
+              className="crew-action"
+              onClick={() => {
+                setExpanded(false);
+                toggle.current?.focus({ preventScroll: true });
+                toggle.current
+                  ?.closest("aside")
+                  ?.scrollIntoView({ block: "start" });
+              }}
+            >
+              Show results ({number(results.length)})
+            </button>
+          </div>
+        </aside>
+        <section className="crew-results" aria-label="Search results">
+          <div className="jb-heading">
+            <h2 aria-live="polite">
+              {number(results.length)} {results.length === 1 ? "job" : "jobs"}
+            </h2>
+            {!!results.length && (
+              <span>
+                {number(start + 1)}–{number(end)} of {number(results.length)}
+              </span>
+            )}
+          </div>
+          {!!chips.length && (
+            <div className="jb-chips">
+              {chips.map(([name, label]) => (
+                <button
+                  key={name}
+                  aria-label={"Remove " + label}
+                  onClick={() => update(name)}
+                >
+                  {label}
+                  <X size={16} />
+                </button>
+              ))}
+              <button onClick={() => update()}>Clear all</button>
+            </div>
+          )}
+          {!!featured.length && (
+            <section className="crew-spotlight">
+              <div className="crew-promotion">
+                <h3>
+                  <Star size={19} fill="currentColor" />
+                  Featured jobs
+                </h3>
+                <Link href="/pricing">Feature a job</Link>
+              </div>
+              <ul>{featured.map(row)}</ul>
+            </section>
+          )}
+          <ul aria-label="Latest jobs">
+            {visible.slice(featured.length).map(row)}
+          </ul>
+          {!results.length && (
+            <div className="jb-empty">
+              <h3>No matching jobs</h3>
+              <p>Try a broader title or remove a filter.</p>
+              <button onClick={() => update()}>View all jobs</button>
+              <p>Get the Monday job digest</p>
               <JobAlertForm />
             </div>
-          </div>
-        ) : (
-          <PaginatedJobResults
-            jobs={filteredJobs}
-            initialPage={initialPage}
-            resetKey={resetKey}
-          />
-        )}
+          )}
+          {end < results.length && (
+            <button
+              className="crew-action jb-more"
+              onClick={() => setExtra({ key, count: end - start })}
+            >
+              Load {Math.min(results.length - end, JOBS_PAGE_SIZE)} more jobs
+            </button>
+          )}
+          {pages > 1 && (
+            <nav className="jb-pages" aria-label="Job listing pages">
+              {getPageNavItems(page, pages).map((n, i) =>
+                n ? (
+                  <Link
+                    prefetch={false}
+                    key={n}
+                    href={url("page", n === 1 ? "" : String(n))}
+                    aria-current={n === page ? "page" : undefined}
+                  >
+                    {n}
+                  </Link>
+                ) : (
+                  <span key={"gap" + i}>…</span>
+                ),
+              )}
+            </nav>
+          )}
+        </section>
       </div>
-    </div>
+    </>
   );
 }

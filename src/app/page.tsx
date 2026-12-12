@@ -1,3 +1,4 @@
+import { JobSearch } from "@/components/home/JobSearch";
 import { Facebook, Linkedin } from "@/components/SocialIcons";
 import Link from "next/link";
 import {
@@ -11,7 +12,7 @@ import { CompanyMark } from "@/components/CompanyMark";
 import { getJobsByCompany } from "@/lib/data/static";
 import { JobAlertForm } from "@/components/JobAlertForm";
 import { HomeFaq } from "@/components/HomeFaq";
-import { ArrowRight, ArrowUpRight, MapPin, Search, Star } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Star } from "lucide-react";
 import Image from "next/image";
 import { BoardFilters } from "@/components/home/BoardFilters";
 import { JobRow } from "@/components/home/JobRow";
@@ -88,37 +89,10 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
             priority
             unoptimized
           />
-          <form action="/jobs" method="get" role="search">
-            <label>
-              <Search aria-hidden size={20} />
-              <input
-                aria-label="Search jobs"
-                type="search"
-                name="q"
-                placeholder="Job title or company"
-              />
-            </label>
-            <label>
-              <MapPin aria-hidden size={20} />
-              <input
-                aria-label="City or state"
-                type="search"
-                name="location"
-                list="crew-states"
-                placeholder="City or state"
-              />
-            </label>
-            <datalist id="crew-states">
-              {states.map(({ state }) => (
-                <option key={state.slug} value={state.name} />
-              ))}
-            </datalist>
-            {role && <input type="hidden" name="role" value={role} />}
-
-            <button className="crew-action">
-              Search jobs <ArrowRight size={20} aria-hidden />
-            </button>
-          </form>
+          <JobSearch
+            states={states.map(({ state }) => state.name)}
+            filters={{ role }}
+          />
           <nav className="crew-social" aria-label="Community">
             <strong>Join the crew</strong>
             <a href="https://www.facebook.com/groups/1086918477294291?utm_source=site&utm_medium=home_hero&utm_campaign=community">
