@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next';
+import { NextRequest, NextResponse } from 'next/server';
 import { publishWeeklyPicks } from '@/lib/weekly/actions';
 import { getAllJobsForList } from '@/lib/data/employer';
 import { getCurrentWeekId } from '@/lib/date/week';
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const jobs = await getAllJobsForList();
     const recentJobs = jobs.filter((job) => {
       const daysAgo = Math.floor(
-        (Date.now() - new Date(job.created_at).getTime()) / (1000 * 60 * 60 * 24),
+        (Date.now() - new Date(job.scraped_at).getTime()) / (1000 * 60 * 60 * 24),
       );
       return daysAgo <= 7;
     });
@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const employerDirectJobs = recentJobs.filter((job) => job.is_employer_job);
-    const scrapedJobs = recentJobs.filter((job) => !job.is_employer_job);
+    const employerDirectJobs = recentJobs.filter((job) => job.isEmployerJob);
+    const scrapedJobs = recentJobs.filter((job) => !job.isEmployerJob);
 
     const categoriesUsed = new Set<string>();
     const selectedJobs: typeof recentJobs = [];
