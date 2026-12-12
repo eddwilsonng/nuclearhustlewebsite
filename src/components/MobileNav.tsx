@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { useState } from "react";
-import { Facebook, Linkedin } from "lucide-react";
+import { Facebook, Linkedin } from "@/components/BrandIcons";
 import { signOut } from "@/lib/auth/actions";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {

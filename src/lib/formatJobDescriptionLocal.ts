@@ -43,6 +43,8 @@ const SECTION_MAP: { match: string; field: Field }[] = [
   { match: 'Key Responsibilities', field: 'responsibilities' },
   { match: 'Job Responsibilities', field: 'responsibilities' },
   { match: 'Primary Responsibilities', field: 'responsibilities' },
+  { match: 'Key Job Responsibilities', field: 'responsibilities' },
+  { match: 'Description of Duties', field: 'responsibilities' },
   { match: 'Job Duties', field: 'responsibilities' },
   { match: 'Primary Duties', field: 'responsibilities' },
   { match: 'Position Description', field: 'about' },
@@ -70,10 +72,10 @@ const MARKETING =
 
 /** Company brochure copy that must not become "About this role". */
 const BROCHURE =
-  /raise living standards|pioneers in nuclear|largest wholesale electricity|one of america.s largest|about the callaway energy center|requisition id:|ready to make a lasting impact|at its core, the company|global nuclear energy industry.s first choice|we are committed to transparency and equity/i;
+  /raise living standards|pioneers in nuclear|largest wholesale electricity|one of america.s largest|about the callaway energy center|requisition id:|ready to make a lasting impact|at its core, the company|global nuclear energy industry.s first choice|we are committed to transparency and equity|fortune 500|leading energy provider|dedicated to serving millions|natural gas customers/i;
 
 const BENEFIT_NOISE =
-  /comprehensive medical|401\(k\)|health savings account|wellness program|employee referral program|value system:|why westinghouse|paid vacations and company holidays|educational reimbursement|click here to learn more|welcome with your application|we interview candidates on a continuous basis|for more information about the role|get connected with|without regard to race|our global headquarters are located|equal opportunity employer|what we offer|employee assistance|company holidays|work-life balance|flexible work arrangements|designed to support employees|support employees' retirement|flexible work/i;
+  /comprehensive medical|comprehensive benefits|competitive salary|employees are rewarded|401\s*\(?k\)?|health savings account|wellness program|employee referral program|value system:|why westinghouse|paid vacations and company holidays|educational reimbursement|tuition reimbursement|click here to learn more|welcome with your application|we interview candidates on a continuous basis|for more information about the role|get connected with|without regard to race|our global headquarters are located|equal opportunity employer|what we offer|employee assistance|company holidays|work-life balance|flexible work arrangements|designed to support employees|support employees' retirement|flexible work/i;
 
 /** Common words that are only section headers with a colon or on their own line. */
 const AMBIGUOUS_HEADERS = new Set([
@@ -122,6 +124,9 @@ const STRIP: RegExp[] = [
   /Twitter:\s*@SouthernNuclear[\s\S]*?www\.southernnuclear\.com/gi,
   /Southern Company \(NYSE:\s*SO\s*\)[\s\S]*?visit www\.southerncompany\.com\s*\.?/gi,
   /Southern Nuclear\s*, a subsidiary of Southern Company[\s\S]*?www\.southernnuclear\.com/gi,
+  /Job Family\s+[A-Za-z][\s\S]*$/i,
+  /We are a company of people committed to:[\s\S]*$/i,
+  /\*\*\s*Final pay grade will be based on[\s\S]*?(?=Key Metrics|$)/gi,
 ];
 
 const ACTION_SPLIT =
@@ -288,7 +293,10 @@ function isRequirementItem(item: string): boolean {
 }
 
 function isPreferredItem(item: string): boolean {
-  return (/\bpreferred\b|\bmeritorious\b|\ban advantage\b|\ba plus\b/i.test(item) && !/\brequired\b/i.test(item));
+  return (
+    (/\bpreferred\b|\bmeritorious\b|\ban advantage\b|\ba plus\b/i.test(item) && !/\brequired\b/i.test(item))
+    || /\(\s*(?:highly\s+)?desired\s*\)/i.test(item)
+  );
 }
 
 function isIntroFluff(item: string): boolean {
@@ -335,7 +343,30 @@ function splitIntoItems(text: string): string[] {
     /(?<=[a-z.)])\s+(?=(?:Special Requirements|Preferred Qualifications|NextEra Energy offers|We are committed)\b)/g,
     '\n',
   );
-  remaining = remaining.replace(/\s+(?=\d+\.\s+)/g, '\n');
+  remaining = remaining.replace(/\s+(?=\d+[.)]\s+)/g, '\n');
+  // "Must be 21 Must have a diploma Must be able to…" and "dates Accountable for…"
+  remaining = remaining.replace(
+    /(?<=[A-Za-z0-9.)])\s+(?=Must\s+(?:be|have|meet|pass|obtain|maintain|possess|successfully)\b)/g,
+    '\n',
+  );
+  remaining = remaining.replace(/\s+-(?=[A-Z])/g, '\n');
+  remaining = remaining.replace(/\s+(?=Key Job Responsibilities\b)/gi, '\n');
+  remaining = remaining.replace(
+    /(?<=[a-z.])\s+(?=(?:Beneficial|We prefer)\b)/g,
+    '\n',
+  );
+  remaining = remaining.replace(
+    /(?<=[a-z0-9.)])\s+(?=(?:Accountable|Responsible)\b)/g,
+    '\n',
+  );
+  remaining = remaining.replace(
+    /(?<=[a-z0-9.)])\s+(?=(?:Enrolled in|Minimum GPA|Majors include)\b)/g,
+    '\n',
+  );
+  remaining = remaining.replace(
+    /(?<=\))\s+(?=(?:Level|Knowledge|Industrial|Demonstrated|Other Attributes)\b)/g,
+    '\n',
+  );
   remaining = remaining.replace(
     /(?<=[a-z0-9.)])\s+(?=(?:Ability to|Excellent|Associates degree|High School Diploma|Bachelor(?:'|’)s|Master(?:'|’)s|And one of the following|Valid Driver|\d+\+?\s+years)\b)/g,
     '\n',
@@ -351,8 +382,15 @@ function splitIntoItems(text: string): string[] {
   remaining = remaining
     .split('\n')
     .map((line) => {
-      if (/[.!?]/.test(line) || line.length < 80) return line;
-      return line.replace(/(?<=\b[a-z]{3,})\s+(?=[A-Z][a-z]+\s+[a-z])/g, '\n');
+      if (line.length < 80) return line;
+      // A period anywhere in the line used to protect the rest of a glued list.
+      return line
+        .split(/(?<=[.!?])\s+/)
+        .map((chunk) => {
+          if (chunk.length < 80) return chunk;
+          return chunk.replace(/(?<=\b[a-z]{3,})\s+(?=[A-Z][a-z]+\s+[a-z])/g, '\n');
+        })
+        .join('\n');
     })
     .join('\n');
   remaining = remaining.replace(/\s+(?=OR\s+[A-Z])/g, '\n');
@@ -367,6 +405,7 @@ function splitIntoItems(text: string): string[] {
       .replace(/^(?:qualifications|requirements|preferred qualifications|education|experience)\s*:\s*/i, '')
       .replace(/^(?:qualifications|requirements)\s+(?=[A-Z])/i, '')
       .replace(/^and accountabilities\s+/i, '')
+      .replace(/^key job responsibilities\s+/i, '')
       .replace(/you.ll do more than contribute[\s\S]*?by:\s*/i, '')
       .trim();
     if (cleaned.length < 12) continue;
@@ -375,6 +414,7 @@ function splitIntoItems(text: string): string[] {
     if (/^(?:qualifications and skills|key qualifications and skills)$/i.test(cleaned)) continue;
     if (/safely lift|repetitive work|special senses|work conditions:|motor abilities|typing\/keyboard|disclosed their own pay|medical or religious documentation/i.test(cleaned)) continue;
     if (/^job requirements:/i.test(cleaned)) continue;
+    if (/^(?:job family|we are a company of people|final pay grade)\b/i.test(cleaned)) continue;
     if (/\(\s*i\.e\.?\s*$/i.test(cleaned)) continue;
     if (cleaned.length < 45 && /\b(and|or|the|of|including|with)\s*$/i.test(cleaned)) continue;
     if (isIntroFluff(cleaned)) continue;
@@ -404,8 +444,21 @@ function dedupeItems(items: string[]): string[] {
   return out;
 }
 
+function mergeDangling(items: string[]): string[] {
+  const out: string[] = [];
+  for (const item of items) {
+    const prev = out[out.length - 1];
+    if (prev && /\b(with|and|of|including|the|or)\s*$/i.test(prev)) {
+      out[out.length - 1] = `${prev} ${item}`;
+      continue;
+    }
+    out.push(item);
+  }
+  return out;
+}
+
 function toBullets(items: string[], cap: number): string {
-  return dedupeItems(items).slice(0, cap).map((i) => `- ${i}`).join('\n');
+  return dedupeItems(mergeDangling(items)).slice(0, cap).map((i) => `- ${i}`).join('\n');
 }
 
 function sentences(text: string, max: number, maxChars: number): string {
@@ -416,7 +469,13 @@ function sentences(text: string, max: number, maxChars: number): string {
     .replace(/([.!?])\s+/g, '$1\n')
     .split('\n')
     .map((s) => s.trim().replace(/^["'\s]+/, ''))
-    .filter((s) => s.length > 25 && !MARKETING.test(s) && !ABOUT_SKIP.test(s) && !BROCHURE.test(s));
+    .filter((s) =>
+      s.length > 25
+      && !MARKETING.test(s)
+      && !ABOUT_SKIP.test(s)
+      && !BROCHURE.test(s)
+      && !/^(?:job description|description of)\b/i.test(s)
+    );
 
   let out = '';
   for (const s of parts.slice(0, max)) {
@@ -524,6 +583,8 @@ export function formatJobDescriptionLocal(
   about = about
     .replace(/^(of\s+)?(position\s+)?duties:\s*/i, '')
     .replace(/^job description\s+/i, '')
+    .replace(/^(?:job description\s+)?description of duties:\s*/i, '')
+    .replace(/^description of\s*/i, '')
     .replace(/^[\s\S]{0,240}?(?:job summary\/purpose|description of organization:)\s*/i, '')
     .replace(/[•●·∙]\s*/g, '')
     .replace(/^of\s+position\s+duties\s+/i, '')
@@ -552,7 +613,10 @@ export function formatJobDescriptionLocal(
         preferredFromDuties.push(i);
         return false;
       }
-      if (isRequirementItem(i) && !isDutyItem(i)) {
+      if (
+        (isRequirementItem(i) && !isDutyItem(i))
+        || /^must\s+(?:be|have|meet|pass|obtain|maintain|possess|successfully)\b/i.test(i)
+      ) {
         qualFromDuties.push(i);
         return false;
       }
@@ -587,7 +651,13 @@ export function formatJobDescriptionLocal(
   const qualifications = toBullets(qualItems, 12);
   const desired = toBullets(splitIntoItems(buckets.desired.join('\n')), 6);
 
-  if (!about || BROCHURE.test(about) || (jobTitle && about.replace(/\.$/, '') === jobTitle)) {
+  if (
+    !about
+    || about.length < 40
+    || BROCHURE.test(about)
+    || /^description of\b/i.test(about)
+    || (jobTitle && about.replace(/\.$/, '') === jobTitle)
+  ) {
     const fromResp = respItems.slice(0, 2).join(' ');
     about = roleIntro(cleaned) || sentences(aboutSource, 3, 420) || sentences(fromResp, 3, 420);
   }

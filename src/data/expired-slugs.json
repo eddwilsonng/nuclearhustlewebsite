@@ -140,6 +140,251 @@
     "category": "administrative"
   },
   {
+    "slug": "engineer-electrical-i-c-pottstown-pennsylvan-2563",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-maintenance-intern-pottstown-pa-pottstown-pennsylvan-5818",
+    "state": "pennsylvania",
+    "category": "other"
+  },
+  {
+    "slug": "nuclear-electrical-technician-delta-pennsylvania-6896",
+    "state": "pennsylvania",
+    "category": "maintenance"
+  },
+  {
+    "slug": "engineer-snubber-program-cordova-illinois-5819",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineer-mechanical-pottstown-pennsylvan-2561",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "sr-ops-training-instructor-oswego-new-york-6223",
+    "state": "new-york",
+    "category": "training"
+  },
+  {
+    "slug": "sr-ops-training-instructor-cordova-illinois-3819",
+    "state": "illinois",
+    "category": "training"
+  },
+  {
+    "slug": "engineer-mechanical-or-electrical-pottstown-pennsylvan-2562",
+    "state": "new-york",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-design-engineering-internship-lusby-md-lusby-maryland-5246",
+    "state": "maryland",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-strategicsystems-engineering-intern-lu-lusby-maryland-5101",
+    "state": "maryland",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineering-intern-middletown-pa-middletown-pennsylva-5823",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineer-lusby-maryland-16",
+    "state": "maryland",
+    "category": "engineering"
+  },
+  {
+    "slug": "power-uprates-project-manager-marseilles-illinois-6618",
+    "state": "illinois",
+    "category": "administrative"
+  },
+  {
+    "slug": "engineer-electrical-ic-oswego-new-york-3205",
+    "state": "new-york",
+    "category": "engineering"
+  },
+  {
+    "slug": "supervisor-valve-service-marseilles-illinois-6579",
+    "state": "illinois",
+    "category": "other"
+  },
+  {
+    "slug": "engineer-electrical-morris-illinois-3209",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "assoc-radiation-protect-tech-oswego-new-york-7011",
+    "state": "new-york",
+    "category": "other"
+  },
+  {
+    "slug": "engineer-electrical-delta-pennsylvania-6229",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-site-engineering-intern-braceville-il-braceville-illinois-6581",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "supervisor-maintenance-ic-oswego-new-york-6583",
+    "state": "new-york",
+    "category": "maintenance"
+  },
+  {
+    "slug": "engineer-sr-licensing-regulatory-compliance-warrenville-illinois-2570",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineer-design-mechanical-morris-illinois-832",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "supervisor-operational-chemistry-pottstown-pennsylvan-6902",
+    "state": "pennsylvania",
+    "category": "health-physics"
+  },
+  {
+    "slug": "sup-operational-chemistry-braceville-illinois-6582",
+    "state": "illinois",
+    "category": "health-physics"
+  },
+  {
+    "slug": "machinist-baltimore-maryland-93",
+    "state": "maryland",
+    "category": "maintenance"
+  },
+  {
+    "slug": "sr-manager-design-engineering-clinton-illinois-3225",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "assoc-procurement-specialist-oswego-new-york-7015",
+    "state": "new-york",
+    "category": "administrative"
+  },
+  {
+    "slug": "maintenance-scheduler-ic-braceville-illinois-6241",
+    "state": "illinois",
+    "category": "administrative"
+  },
+  {
+    "slug": "sr-rad-pro-technical-spclst-cordova-illinois-5160",
+    "state": "illinois",
+    "category": "other"
+  },
+  {
+    "slug": "electrician-technician-lusby-maryland-2814",
+    "state": "maryland",
+    "category": "maintenance"
+  },
+  {
+    "slug": "senior-reactor-operator-oswego-new-york-5163",
+    "state": "new-york",
+    "category": "operations"
+  },
+  {
+    "slug": "sr-plan-scheduler-turb-support-warrenville-illinois-6601",
+    "state": "illinois",
+    "category": "administrative"
+  },
+  {
+    "slug": "sr-maintenance-scheduler-clinton-illinois-5183",
+    "state": "illinois",
+    "category": "administrative"
+  },
+  {
+    "slug": "turbine-services-mgr-clinton-illinois-4247",
+    "state": "illinois",
+    "category": "maintenance"
+  },
+  {
+    "slug": "sr-plan-scheduler-turb-support-lusby-maryland-3240",
+    "state": "maryland",
+    "category": "administrative"
+  },
+  {
+    "slug": "field-services-lead-os-multiple-locations-delta-pennsylvania-l-5861",
+    "state": "maryland",
+    "category": "other"
+  },
+  {
+    "slug": "manager-turbine-support-middletown-pennsylva-6610",
+    "state": "pennsylvania",
+    "category": "administrative"
+  },
+  {
+    "slug": "radiation-protection-technician-trainee-oswego-new-york-7022",
+    "state": "new-york",
+    "category": "health-physics"
+  },
+  {
+    "slug": "2027-summer-quantitative-analytics-data-science-in-baltimore-maryland-5207",
+    "state": "maryland",
+    "category": "other"
+  },
+  {
+    "slug": "2027-summer-construction-project-management-intern-warrendale-pennsylva-5209",
+    "state": "pennsylvania",
+    "category": "administrative"
+  },
+  {
+    "slug": "2027-summer-external-affairs-growth-intern-washing-washington-washingto-5219",
+    "state": "district-of-columbia",
+    "category": "other"
+  },
+  {
+    "slug": "2027-summer-finance-intern-baltimore-md-baltimore-maryland-5231",
+    "state": "maryland",
+    "category": "administrative"
+  },
+  {
+    "slug": "2027-summer-accounting-intern-baltimore-md-baltimore-maryland-5236",
+    "state": "maryland",
+    "category": "administrative"
+  },
+  {
+    "slug": "summer-2027-tech-internship-ontario-ny-associates-ontario-new-york-5829",
+    "state": "new-york",
+    "category": "administrative"
+  },
+  {
+    "slug": "summer-2027-engineering-internship-limerick-pottst-pottstown-pennsylvan-5097",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineer-mechanical-marseilles-illinois-5872",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "engineer-sr-electrical-morris-illinois-3280",
+    "state": "illinois",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-engineering-internship-pottstown-pa-pottstown-pennsylvan-5262",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
+    "slug": "summer-2027-engineering-internship-kennett-square-kennett-square-penns-5273",
+    "state": "pennsylvania",
+    "category": "engineering"
+  },
+  {
     "slug": "summer-2027-reactor-engineering-intern-morris-il-morris-illinois-5125",
     "state": "illinois",
     "category": "engineering"
@@ -243,11 +488,6 @@
     "slug": "engineer-sr-cyber-security-pottstown-pennsylvan-5127",
     "state": "illinois",
     "category": "engineering"
-  },
-  {
-    "slug": "sr-outage-scheduler-lusby-maryland-5842",
-    "state": "maryland",
-    "category": "administrative"
   },
   {
     "slug": "sr-rxs-specialist-lusby-maryland-3840",
@@ -673,11 +913,6 @@
     "slug": "auxiliary-fuel-handler-cordova-illinois-5186",
     "state": "illinois",
     "category": "other"
-  },
-  {
-    "slug": "cycle-planner-cordova-illinois-5187",
-    "state": "illinois",
-    "category": "administrative"
   },
   {
     "slug": "cycle-planner-marseilles-illinois-3257",
@@ -2223,6 +2458,31 @@
     "slug": "senior-rpo-technician-newport-mi-873",
     "state": "michigan",
     "category": "maintenance"
+  },
+  {
+    "slug": "sr-lead-buyer-eunice-new-mexico-1359",
+    "state": "new-mexico",
+    "category": "other"
+  },
+  {
+    "slug": "operator-eunice-new-mexico-1360",
+    "state": "new-mexico",
+    "category": "operations"
+  },
+  {
+    "slug": "operator-eunice-new-mexico-3984",
+    "state": "new-mexico",
+    "category": "operations"
+  },
+  {
+    "slug": "operations-shift-manager-eunice-new-mexico-3985",
+    "state": "new-mexico",
+    "category": "operations"
+  },
+  {
+    "slug": "operator-i-eunice-new-mexico-5450",
+    "state": "new-mexico",
+    "category": "operations"
   },
   {
     "slug": "mechanical-maintenance-technician-eunice-new-mexico-5436",
