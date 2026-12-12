@@ -972,18 +972,41 @@ body:has(.crew) .crew-menu [data-highlighted] {
   background: var(--ink);
   color: var(--signal);
 }
-body:has(.crew) .crew-menu [role="menuitem"]:after {
-  content: "";
-  margin-left: auto;
-  border: solid currentColor;
-  border-width: 2px 2px 0 0;
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  opacity: 0;
+body:has(.crew) .crew-menu small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
 }
-body:has(.crew) .crew-menu [data-highlighted]:after {
-  opacity: 1;
+body:has(.crew) .crew-menu:has(small) {
+  min-width: 334px;
+}
+@media (max-width: 420px) {
+  body:has(.crew) .site-navigation > a:first-child {
+    width: 40vw;
+  }
+  body:has(.crew) .site-navigation {
+    gap: 4px;
+  }
+  .crew-promotion a {
+    padding-inline: 8px;
+  }
+  .crew-promotion h3 {
+    font-size: 15px;
+  }
+}
+@media (max-width: 349px) {
+  .crew-promotion h3 svg {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1150px) {
+  body:has(.crew) .site-navigation {
+    gap: 12px;
+  }
+  body:has(.crew) .site-navigation nav > div:first-child :is(button, a) {
+    padding-inline: 8px;
+  }
 }
 body:has(.crew) .site-navigation nav > div:first-child button[data-popup-open] {
   background: var(--ink);

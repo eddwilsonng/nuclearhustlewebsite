@@ -105,12 +105,12 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link href={POST_JOB_HREF} className={linkClass}>
-                  Post a nuclear job
+                  Post a job for free
                 </Link>
               </li>
               <li>
                 <Link href="/pricing" className={linkClass}>
-                  Pricing
+                  Featured listings
                 </Link>
               </li>
               <li>

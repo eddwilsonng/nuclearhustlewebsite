@@ -149,14 +149,11 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
                   Featured jobs
                 </h3>
                 {!featured.length && (
-                  <p>
-                    Pin your job here for {FEATURED_DURATION_DAYS} days ·{" "}
-                    {featuredPriceLabel()}.
-                  </p>
+                  <p>Pin your job here for {FEATURED_DURATION_DAYS} days.</p>
                 )}
               </div>
               <Link href="/pricing">
-                Feature a job <ArrowRight size={17} aria-hidden />
+                Feature a job · {featuredPriceLabel()}
               </Link>
             </div>
             {!!featured.length && <ul>{featured.map(renderJob)}</ul>}

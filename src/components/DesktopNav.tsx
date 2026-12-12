@@ -66,7 +66,11 @@ function NavMenu({
         ) : null}
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner sideOffset={pathname === "/" ? 17 : 8} align="start" className="z-50">
+        <Menu.Positioner
+          sideOffset={pathname === "/" ? 17 : 8}
+          align="start"
+          className="z-50"
+        >
           <Menu.Popup
             data-sections={groups.length}
             className="crew-menu card-raised max-h-[min(32rem,70vh)] min-w-56 overflow-y-auto border border-control bg-raised py-1 outline-none"
@@ -104,7 +108,14 @@ function NavMenu({
                       {pathname === "/" && groups.length === 1 && (
                         <CrewNavIcon href={item.href} />
                       )}
-                      {item.label}
+                      {pathname === "/" && item.description ? (
+                        <span>
+                          {item.label}
+                          <small>{item.description}</small>
+                        </span>
+                      ) : (
+                        item.label
+                      )}
                     </Menu.Item>
                   );
                 })}
@@ -166,7 +177,7 @@ export function DesktopNav({
           groups={[FIND_WORK_NAV]}
         />
         <NavMenu
-          label="Employers"
+          label="For employers"
           pathname={pathname}
           groups={[EMPLOYER_NAV]}
         />
@@ -192,7 +203,7 @@ export function DesktopNav({
               </Link>
             )}
             <LinkButton href={POST_JOB_HREF} variant="secondary">
-              Post a job
+              Post a job for free
             </LinkButton>
           </>
         )}

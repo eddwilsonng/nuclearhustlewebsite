@@ -30,7 +30,7 @@ export function HomeFaq() {
               </details>
             ))}
             {group.id === "employers" && (
-              <Link href={POST_JOB_HREF}>Post a job →</Link>
+              <Link href={POST_JOB_HREF}>Post a job for free →</Link>
             )}
           </section>
         ))}

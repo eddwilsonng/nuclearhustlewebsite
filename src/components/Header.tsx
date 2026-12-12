@@ -46,7 +46,7 @@ export async function Header() {
           ) : null}
         </DesktopNav>
 
-        {!isAuthed && <Link className="mobile-post hidden" href={POST_JOB_HREF}>Post a job</Link>}
+        {!isAuthed && <Link className="mobile-post hidden" href={POST_JOB_HREF}>Post a job for free</Link>}
         <MobileNav isAuthed={isAuthed} role={profile?.role} />
       </div>
     </StickyHeader>

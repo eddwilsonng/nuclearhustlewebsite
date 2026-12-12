@@ -133,7 +133,7 @@ export function MobileNav({
               first
             />
             <Section
-              label="Employers"
+              label="For employers"
               items={EMPLOYER_NAV}
               pathname={pathname}
               onNavigate={close}
@@ -280,7 +280,7 @@ export function MobileNav({
               fullWidth
               onClick={close}
             >
-              Post a job
+              Post a job for free
             </LinkButton>
           </div>
         </Dialog.Popup>

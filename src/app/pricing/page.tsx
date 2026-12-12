@@ -105,16 +105,20 @@ export default async function PricingPage() {
             Employers
           </p>
           <h1 className="max-w-2xl font-sans text-3xl leading-tight font-bold text-ink md:text-4xl">
-            Featured job pricing.
+            Post for free. Get more visibility with Featured.
           </h1>
           <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-secondary">
-            A listing is free for {JOB_DURATION_DAYS} days. Featuring it is {PRICE}{" "}
-            for {FEATURED_DURATION_DAYS} days.
+            List your job for free for {JOB_DURATION_DAYS} days. For {PRICE},
+            get {FEATURED_DURATION_DAYS} days of priority placement on the job
+            board and homepage.
           </p>
         </div>
       </section>
 
-      <section className="border-b border-rule py-20" aria-labelledby="listing-options">
+      <section
+        className="border-b border-rule py-20"
+        aria-labelledby="listing-options"
+      >
         <div className="mx-auto max-w-4xl px-6">
           <h2 id="listing-options" className="sr-only">
             Listing options
@@ -122,7 +126,7 @@ export default async function PricingPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             <article className="border border-rule p-8">
               <p className="font-mono text-xs tracking-widest text-secondary uppercase">
-                Standard
+                Free listing
               </p>
               <p className="mt-4 font-sans text-4xl font-bold text-ink">$0</p>
               <p className="mt-1 font-sans text-sm text-secondary">
@@ -131,7 +135,10 @@ export default async function PricingPage() {
               <ul className="mt-8 space-y-3 font-sans text-sm leading-relaxed text-secondary">
                 {STANDARD_INCLUDES.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="shrink-0 font-mono text-ink" aria-hidden="true">
+                    <span
+                      className="shrink-0 font-mono text-ink"
+                      aria-hidden="true"
+                    >
                       —
                     </span>
                     {item}
@@ -144,17 +151,22 @@ export default async function PricingPage() {
               <p className="font-mono text-xs tracking-widest text-secondary uppercase">
                 Featured
               </p>
-              <p className="mt-4 font-sans text-4xl font-bold text-ink">{PRICE}</p>
+              <p className="mt-4 font-sans text-4xl font-bold text-ink">
+                {PRICE}
+              </p>
               <p className="mt-1 font-sans text-sm text-secondary">
                 {FEATURED_DURATION_DAYS} days
               </p>
               <p className="mt-8 font-sans text-sm leading-relaxed text-secondary">
-                Everything in a standard listing, plus:
+                Your free listing also gets the following benefits.
               </p>
               <ul className="mt-3 space-y-3 font-sans text-sm leading-relaxed text-secondary">
                 {FEATURED_INCLUDES.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="shrink-0 font-mono text-ink" aria-hidden="true">
+                    <span
+                      className="shrink-0 font-mono text-ink"
+                      aria-hidden="true"
+                    >
                       —
                     </span>
                     {item}
@@ -166,20 +178,26 @@ export default async function PricingPage() {
 
           <div className="mt-12">
             <LinkButton href={postHref} variant="primary">
-              Post a job
+              Post a job for free
             </LinkButton>
             {!user ? (
               <p className="mt-4 font-sans text-sm text-secondary">
-                <Link href="/login" className="text-ink underline underline-offset-2">
+                <Link
+                  href="/login"
+                  className="text-ink underline underline-offset-2"
+                >
                   Log in
                 </Link>{" "}
                 if you already have an employer account.
               </p>
             ) : null}
             <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-secondary">
-              You can add featuring while you create the free listing, or later
-              from your dashboard. Featuring is a separate {PRICE} checkout.{" "}
-              <Link href="/terms" className="text-ink underline underline-offset-2">
+              Choose Featured when you post or upgrade later from your
+              dashboard. You pay {PRICE} at a separate checkout.{" "}
+              <Link
+                href="/terms"
+                className="text-ink underline underline-offset-2"
+              >
                 Terms and conditions
               </Link>
             </p>
