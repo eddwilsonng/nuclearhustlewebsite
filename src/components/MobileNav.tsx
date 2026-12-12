@@ -210,7 +210,7 @@ export function MobileNav({
               Browse jobs
             </Link>
             <Link href={POST_JOB_HREF} onClick={close}>
-              Post a job for free
+              Post a job
             </Link>
           </div>
         </Dialog.Popup>

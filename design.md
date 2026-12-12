@@ -24,7 +24,7 @@ Keep each FAQ question visible in its own native disclosure. Generate answers an
 
 ### Mobile menu
 
-Below 1024px the header opens a full-height dialog with the helmet, wordmark and close button. Keep Companies and Log in as direct links. Find work, Jobs, For employers and the signed-in Account group use single-open disclosures. Group job destinations by role and state. Keep community destinations in the scrollable area and reserve the bottom bar for Browse jobs and Post a job for free. Place controls outside the device safe areas. Respect reduced motion and restore focus to the trigger on dismissal.
+Below 1024px the header opens a full-height dialog with the helmet, wordmark and close button. Keep Companies and Log in as direct links. Find work, Jobs, For employers and the signed-in Account group use single-open disclosures. Group job destinations by role and state. Keep community destinations in the scrollable area and reserve the bottom bar for Browse jobs and Post a job. Place controls outside the device safe areas. Respect reduced motion and restore focus to the trigger on dismissal.
 
 ## Product character
 

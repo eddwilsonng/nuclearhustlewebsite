@@ -203,7 +203,7 @@ export function DesktopNav({
               </Link>
             )}
             <LinkButton href={POST_JOB_HREF} variant="secondary">
-              Post a job for free
+              Post a job
             </LinkButton>
           </>
         )}
