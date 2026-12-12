@@ -1,0 +1,226 @@
+@font-face {
+  font-family: CrewText;
+  src: url(/crew/dm-sans-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: CrewDisplay;
+  src: url(/crew/anton-latin-400-normal.woff2) format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.mn-sheet {
+  --amber: #eeb85e;
+  --plum: #271339;
+  --paper: #fbf8f3;
+  --pad: clamp(16px, 5.5vw, 42px);
+  --focus: var(--plum);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--plum);
+  font:
+    600 16px/1.35 CrewText,
+    Arial,
+    sans-serif;
+  outline: none;
+}
+.mn-sheet :is(a, button, summary) {
+  cursor: pointer;
+  color: inherit;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.mn-sheet :focus-visible {
+  outline: 3px solid var(--plum);
+  outline-offset: 2px;
+}
+.mn-top,
+.mn-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  background: var(--amber);
+  padding: 15px var(--pad);
+}
+.mn-top {
+  border-bottom: 2px solid;
+  padding-top: max(15px, env(safe-area-inset-top));
+}
+.mn-top img:first-child {
+  width: min(16vw, 75px);
+  height: auto;
+}
+.mn-top img:last-child {
+  width: min(45vw, 210px);
+  height: auto;
+}
+.mn-top button {
+  border: 1.5px solid;
+  border-radius: 50%;
+  justify-content: center;
+  width: 44px;
+}
+.mn-sheet nav {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px var(--pad) 18px;
+  scroll-padding-block: 16px;
+}
+.mn-sheet nav > * {
+  flex: none;
+}
+.mn-list > * {
+  border-bottom: 1px solid #27133942;
+}
+.mn-list summary,
+.mn-list > a {
+  font:
+    400 clamp(32px, min(9.6vw, 5.3dvh), 52px)/1.1 CrewDisplay,
+    Impact,
+    sans-serif;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
+  min-height: clamp(60px, 9.6dvh, 102px);
+  padding-block: 12px;
+  justify-content: space-between;
+  list-style: none;
+}
+.mn-list summary::-webkit-details-marker {
+  display: none;
+}
+.mn-list summary svg {
+  flex: none;
+}
+.mn-list details[open] summary svg {
+  transform: rotate(180deg);
+}
+.mn-links {
+  padding: 0 0 14px;
+}
+.mn-sheet .mn-links a {
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  padding-block: 9px;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.mn-links small {
+  font-size: 14px;
+  font-weight: 450;
+  color: #594860;
+  letter-spacing: 0;
+}
+.mn-sheet a[aria-current="page"],
+.mn-links a:hover {
+  text-decoration: underline;
+  text-decoration-color: #b07613;
+  text-underline-offset: 4px;
+}
+.mn-columns {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+.mn-sheet h3 {
+  font:
+    400 20px CrewDisplay,
+    Impact,
+    sans-serif;
+  text-transform: uppercase;
+}
+.mn-sheet .mn-columns a {
+  font-size: 15px;
+}
+.mn-login {
+  margin: 10px 0 18px;
+}
+.mn-community {
+  margin-top: auto;
+  padding-top: 14px;
+}
+.mn-community > div {
+  display: flex;
+  align-items: center;
+  gap: 0 6vw;
+  flex-wrap: wrap;
+}
+.mn-community a {
+  font-size: clamp(14px, 3.8vw, 17px);
+}
+.mn-community svg {
+  width: 19px;
+  height: 19px;
+}
+.mn-actions {
+  border-top: 2px solid;
+  gap: 10px;
+  padding-bottom: max(15px, env(safe-area-inset-bottom));
+}
+.mn-actions a {
+  border: 2px solid var(--plum);
+  border-radius: 40px;
+  justify-content: center;
+  min-height: 50px;
+  font-weight: 750;
+  font-size: clamp(13px, 3.8vw, 17px);
+  letter-spacing: -0.02em;
+  flex: 1;
+}
+.mn-actions a:last-child {
+  background: var(--plum);
+  color: var(--paper);
+  flex: 1.35;
+}
+@media (max-height: 500px) {
+  .mn-top,
+  .mn-actions {
+    padding-block: 5px;
+  }
+  .mn-top img:first-child {
+    width: 52px;
+  }
+  .mn-list summary,
+  .mn-list > a {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mn-sheet {
+    transition:
+      transform 0.21s ease-out,
+      opacity 0.16s ease-out;
+  }
+  .mn-sheet:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  .mn-list summary svg {
+    transition: transform 0.16s ease;
+  }
+  .mn-list details[open] .mn-links {
+    animation: mn-in 0.18s ease-out;
+  }
+}
+@keyframes mn-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
