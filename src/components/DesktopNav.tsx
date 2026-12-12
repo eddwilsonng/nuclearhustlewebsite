@@ -1,5 +1,6 @@
 "use client";
 
+import { CrewNavIcon } from "./CrewNavIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -65,11 +66,19 @@ function NavMenu({
         ) : null}
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Positioner sideOffset={8} align="start" className="z-50">
-          <Menu.Popup className="card-raised max-h-[min(32rem,70vh)] min-w-56 overflow-y-auto border border-control bg-raised py-1 outline-none">
+        <Menu.Positioner sideOffset={pathname === "/" ? 17 : 8} align="start" className="z-50">
+          <Menu.Popup
+            data-sections={groups.length}
+            className="crew-menu card-raised max-h-[min(32rem,70vh)] min-w-56 overflow-y-auto border border-control bg-raised py-1 outline-none"
+          >
             {groups.map((group, index) => (
               <Menu.Group key={group[0]?.href ?? index}>
-                {index > 0 ? (
+                {pathname === "/" && groups.length > 1 && (
+                  <Menu.GroupLabel>
+                    {index === 0 ? "By role" : "By state"}
+                  </Menu.GroupLabel>
+                )}
+                {index > 0 && pathname !== "/" ? (
                   <div
                     role="separator"
                     className="mx-3 my-1 border-t border-rule"
@@ -92,6 +101,9 @@ function NavMenu({
                         />
                       }
                     >
+                      {pathname === "/" && groups.length === 1 && (
+                        <CrewNavIcon href={item.href} />
+                      )}
                       {item.label}
                     </Menu.Item>
                   );
@@ -148,8 +160,16 @@ export function DesktopNav({
       className="hidden h-16 min-w-0 flex-1 items-center lg:flex"
     >
       <div className="flex h-full items-center">
-        <NavMenu label="Find work" pathname={pathname} groups={[FIND_WORK_NAV]} />
-        <NavMenu label="Employers" pathname={pathname} groups={[EMPLOYER_NAV]} />
+        <NavMenu
+          label="Find work"
+          pathname={pathname}
+          groups={[FIND_WORK_NAV]}
+        />
+        <NavMenu
+          label="Employers"
+          pathname={pathname}
+          groups={[EMPLOYER_NAV]}
+        />
         <NavLink
           href={COMPANIES_NAV.href}
           label={COMPANIES_NAV.label}

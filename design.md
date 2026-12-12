@@ -14,13 +14,13 @@ The homepage tokens live in `src/app/crew.css`. Amber #EEB85E identifies the sea
 
 ### Layout and behaviour
 
-Use 5% page gutters up to a 1340px content width. Use a full-width amber search area with the helmet beside the headline. Keep the community links beneath the form. The state, role and operator index sits alongside results and moves below them at 1023px. State bars compare openings with the leading state. At 700px the search fields stack and job details move under the title. Keep the first listings visible on a typical phone without scrolling past a separate introduction.
+Use 5% page gutters up to a 1340px content width. Keep the amber background full width. Above 1110px, centre the headline, search and helmet within 84% of the viewport up to 1180px. On smaller screens align them to the page gutters. Keep the community links beneath the form. The state, role and operator index sits alongside results and moves below them at 1023px. State bars compare openings with the leading state. At 700px the search fields stack and job details move under the title. Keep the first listings visible on a typical phone without scrolling past a separate introduction.
 
 Use JobRow for each single-link listing. Keep featured order from the data source and omit unknown pay. The logo falls back to initials when no image is available. BoardFilters puts the selected field in the URL. Search submits to /jobs with that field, title or company and location.
 
 Show every matching listing with an active featured window once in the highlighted section above the ten latest standard roles. When a placement expires the role returns to its normal position. Salary disclosure has no effect on placement. Link Feature a job to /pricing. Use the shared offer for the price and duration when the section is empty. Retain links in the initial HTML, visible keyboard focus, accessible form labels and the live result count. The helmet nods on hover and rises slightly when a search field receives focus. Community links pair the platform icons with text. Honour reduced motion preferences for the helmet, job marks and link transitions.
 
-Reuse the existing alert form, FAQ schema and employer routes. Keep new styles scoped to the homepage. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
+Keep each FAQ question visible in its own native disclosure. Generate answers and schema from the same source. Keep roles and states in separate menu groups and provide keyboard focus indicators. Reuse the existing alert form and employer routes. Keep new styles scoped to the homepage. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
 
 ## Product character
 

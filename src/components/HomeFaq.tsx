@@ -12,27 +12,28 @@ export function HomeFaq() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
-      <h2 id="home-faq-heading">How it works</h2>
+      <div>
+        <h2 id="home-faq-heading">Common questions</h2>
+        <Link href="/contact">Contact Nuclear Hustle →</Link>
+      </div>
       <div>
         {HOME_FAQ_GROUPS.map((group) => (
-          <details key={group.id}>
-            <summary>
-              {group.id === "seekers"
-                ? "Finding and applying for jobs"
-                : "Posting and featuring a job"}
-            </summary>
-            {group.items.map((item) => (
-              <div key={item.question}>
-                <h3>{item.question}</h3>
-                <p>{item.answer}</p>
-              </div>
+          <section key={group.id} aria-labelledby={"faq-" + group.id}>
+            <h3 id={"faq-" + group.id}>{group.label}</h3>
+            {group.items.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>
+                  {question}
+                  <span aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+              </details>
             ))}
             {group.id === "employers" && (
               <Link href={POST_JOB_HREF}>Post a job →</Link>
             )}
-          </details>
+          </section>
         ))}
-        <Link href="/contact">Contact Nuclear Hustle →</Link>
       </div>
     </section>
   );

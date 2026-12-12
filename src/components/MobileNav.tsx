@@ -1,5 +1,6 @@
 "use client";
 
+import { CrewNavIcon } from "./CrewNavIcon";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
@@ -43,6 +44,7 @@ function MenuLink({
           className="absolute top-1/2 -left-4 h-4 w-0.5 -translate-y-1/2 bg-ink"
         />
       ) : null}
+      {pathname === "/" && <CrewNavIcon href={item.href} />}
       {item.label}
     </Link>
   );
@@ -104,7 +106,7 @@ export function MobileNav({
         </span>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Popup className="fixed inset-0 z-50 flex flex-col bg-canvas text-ink outline-none">
+        <Dialog.Popup className="crew-mobile fixed inset-0 z-50 flex flex-col bg-canvas text-ink outline-none">
           <div className="flex h-16 items-center justify-between border-b border-rule px-6">
             <Dialog.Title className="font-sans text-base font-bold tracking-tight">
               <Link href="/" onClick={close}>
@@ -146,7 +148,9 @@ export function MobileNav({
             {JOBS_NAV_GROUPS.map((group, index) => (
               <Section
                 key={group[0]?.href ?? index}
-                label={index === 0 ? "Jobs" : index === 1 ? "By state" : "Fleet"}
+                label={
+                  index === 0 ? "Jobs" : index === 1 ? "By state" : "Fleet"
+                }
                 items={group}
                 pathname={pathname}
                 onNavigate={close}
@@ -187,16 +191,48 @@ export function MobileNav({
                   {(
                     (role === "employer"
                       ? [
-                          { href: "/dashboard", label: "Dashboard", match: "exact" },
-                          { href: "/dashboard/jobs", label: "Jobs", match: "prefix" },
-                          { href: "/dashboard/applicants", label: "Applicants", match: "exact" },
-                          { href: "/dashboard/settings", label: "Settings", match: "exact" },
+                          {
+                            href: "/dashboard",
+                            label: "Dashboard",
+                            match: "exact",
+                          },
+                          {
+                            href: "/dashboard/jobs",
+                            label: "Jobs",
+                            match: "prefix",
+                          },
+                          {
+                            href: "/dashboard/applicants",
+                            label: "Applicants",
+                            match: "exact",
+                          },
+                          {
+                            href: "/dashboard/settings",
+                            label: "Settings",
+                            match: "exact",
+                          },
                         ]
                       : [
-                          { href: "/dashboard", label: "Dashboard", match: "exact" },
-                          { href: "/dashboard/applications", label: "Applications", match: "exact" },
-                          { href: "/dashboard/saved", label: "Saved jobs", match: "exact" },
-                          { href: "/dashboard/settings", label: "Settings", match: "exact" },
+                          {
+                            href: "/dashboard",
+                            label: "Dashboard",
+                            match: "exact",
+                          },
+                          {
+                            href: "/dashboard/applications",
+                            label: "Applications",
+                            match: "exact",
+                          },
+                          {
+                            href: "/dashboard/saved",
+                            label: "Saved jobs",
+                            match: "exact",
+                          },
+                          {
+                            href: "/dashboard/settings",
+                            label: "Settings",
+                            match: "exact",
+                          },
                         ]) satisfies readonly NavItem[]
                   ).map((item) => (
                     <MenuLink
@@ -230,7 +266,12 @@ export function MobileNav({
           </nav>
 
           <div className="flex flex-col gap-3 border-t border-rule px-6 py-5">
-            <LinkButton href="/jobs" variant="primary" fullWidth onClick={close}>
+            <LinkButton
+              href="/jobs"
+              variant="primary"
+              fullWidth
+              onClick={close}
+            >
               Browse jobs
             </LinkButton>
             <LinkButton
