@@ -72,9 +72,16 @@ interface Plant {
 // "Summer 2027" internship. Keep "v.c. summer" / Jenkinsville instead.
 const AMBIGUOUS_SITE = new Set(['summer']);
 
-type SiteNeedle = { text: string; state: string | null };
+type SiteNeedle = { text: string; state: string | null; kind: 'site' | 'city' };
 
 const plants = (plantsData as { plants: Plant[] }).plants;
+const siteNames = new Set<string>();
+for (const plant of plants) {
+  siteNames.add(plant.name.toLowerCase().trim());
+  for (const unit of plant.units || []) {
+    if (unit.nrcName) siteNames.add(unit.nrcName.toLowerCase().trim());
+  }
+}
 const siteNeedles: SiteNeedle[] = [];
 const seenNeedles = new Set<string>();
 for (const plant of plants) {
@@ -86,7 +93,7 @@ for (const plant of plants) {
     const key = `${text}|${state ?? ''}`;
     if (seenNeedles.has(key)) continue;
     seenNeedles.add(key);
-    siteNeedles.push({ text, state });
+    siteNeedles.push({ text, state, kind: siteNames.has(text) ? 'site' : 'city' });
   }
 }
 
@@ -96,7 +103,7 @@ for (const alias of [
   { text: 'pottstown', state: 'pennsylvania' },
   { text: 'braceville', state: 'illinois' },
 ]) {
-  siteNeedles.push(alias);
+  siteNeedles.push({ ...alias, kind: 'city' });
 }
 
 function escapeRe(s: string): string {
@@ -113,8 +120,14 @@ function atSite(title: string, location?: string): boolean {
   const hay = `${title} ${loc}`.toLowerCase();
   return siteNeedles.some((n) => {
     if (!needleHits(n.text, hay)) return false;
+    // A city name alone is not a site. Burlington, KS (Wolf Creek) is also
+    // a PSEG town in NJ, and a placeholder location has no state to check.
+    if (n.kind === 'city') {
+      if (!n.state || !locState) return false;
+      return locState === n.state;
+    }
     if (!n.state || !locState) return true;
-    // City matched inside the location line — require the same state.
+    // Site name matched inside the location line — require the same state.
     // Stops "Clover, VA" hitting Catawba (Clover, SC).
     if (!needleHits(n.text, loc.toLowerCase())) return true;
     return locState === n.state;
@@ -155,6 +168,19 @@ function decide(job: {
   if (STRONG_RE.test(title)) {
     if (isMixedFleetFalsePositive(job)) {
       return { verdict: 'reject', reason: 'Mixed-fleet PMC/generation role, not a nuclear plant listing' };
+    }
+    // Fossil stations have outages too. "Outage" alone is not a nuclear signal
+    // at Duke/Entergy/Constellation unless the posting is at a plant site.
+    const outageOnly =
+      /\boutage\b/i.test(title) &&
+      !/\b(nuclear|reactor|radiolog|radiation|health physics|sro\b|instrumentation and control|criticality|radwaste|fuel handling|neutronic|dosimetr|rp tech|licensed operator|refueling|spent fuel|nde |pwr\b|bwr\b|smr\b)\b/i.test(
+        title,
+      );
+    if (outageOnly && MIXED.has(job.company_id) && !atSite(title, job.location)) {
+      return {
+        verdict: 'reject',
+        reason: 'Outage title on a mixed-fleet utility, not a nuclear site',
+      };
     }
     const bareIc = /\bi\s*&?\s*c\b/i.test(title) && !NUCLEAR_STRONG_RE.test(title);
     if (bareIc && MIXED.has(job.company_id) && !atSite(title, job.location)) {
