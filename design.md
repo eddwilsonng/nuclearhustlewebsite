@@ -1,8 +1,8 @@
 # Nuclear Hustle Design
 
-## Crew Call · Homepage and search results
+## Crew Call · Homepage, search results and job details
 
-The homepage and /jobs use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs and /job/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -20,7 +20,7 @@ Use JobRow for each single-link listing. Keep featured order from the data sourc
 
 Show every matching listing with an active featured window once in the highlighted section above the ten latest standard roles. When a placement expires the role returns to its normal position. Salary disclosure has no effect on placement. Link Feature a job to /pricing. Use the shared offer for the price and duration when the section is empty. Retain links in the initial HTML, visible keyboard focus, accessible form labels and the live result count. The helmet nods on hover and rises slightly when a search field receives focus. Community links pair the platform icons with text. Honour reduced motion preferences for the helmet, job marks and link transitions.
 
-Keep each FAQ question visible in its own native disclosure. Generate answers and schema from the same source. Keep roles and states in separate menu groups and provide keyboard focus indicators. Reserve navigation chevrons for buttons that expand a menu. Use a highlight for direct destinations. Show the free listing duration and paid placement duration separately. Reuse the existing alert form and employer routes. Scope Crew Call styles to pages using the crew wrapper. The mobile menu uses a shared stylesheet across all routes with the site header. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
+Keep each FAQ question visible in its own native disclosure. Generate answers and schema from the same source. Keep roles and states in separate menu groups and provide keyboard focus indicators. Reserve navigation chevrons for buttons that expand a menu. Use a highlight for direct destinations. Show the free listing duration and paid placement duration separately. Reuse the existing alert form and employer routes. Scope Crew Call styles to pages using the crew wrapper. The mobile menu uses a shared stylesheet across all routes with the site header. Test search results and job detail pages together, including saved jobs, long titles, application links and returning to filtered results.
 
 ### Job search results
 
@@ -29,6 +29,12 @@ Use JobSearch on both the homepage and /jobs. Submit keywords and location toget
 Use the same location parameter for typed searches and the State dropdown. Selecting a state replaces the city query. Count matches using the job state slug, keeping role, company, salary and keyword constraints. Keep the state directory links in server-rendered HTML. State and state-plus-role searches with listings point to the corresponding directory canonical. Other filtered searches use noindex, follow. Preserve the numbered URLs for unfiltered results and the existing state sitemap.
 
 Use the compact amber search area, then show the result count and the first 20 matches. Numbered links start at a specific page. Load more appends the next group in place. Use a separate save control next to each listing and keep the job title linked to its detail page. Preserve state and role destinations below the results. For empty results, allow visitors to remove filters or sign up for the weekly digest.
+
+### Individual jobs
+
+On /job/[slug] give the employer mark and title priority. Keep pay, location, employment type and posting date readable above the description when available. Keep the plant and city separate. Preserve the source text, job schema, company links and related jobs.
+
+Keep Apply and Save together in the desktop sidebar. At 880px and below, place the actions above the device safe area and hide them while the application form is visible. Label external applications explicitly and announce that they open in another tab. Use the existing on-site form for employers accepting direct applications. Remember the last search in session storage for a matching detail page. If storage is unavailable, link to /jobs. Keep search parameters out of shared job links.
 
 ### Mobile menu
 

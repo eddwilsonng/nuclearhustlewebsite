@@ -12,9 +12,11 @@ export function JobRow({
   field,
   logo,
   action,
+  onNavigate,
 }: {
   job: JobListItem;
   field?: string;
+  onNavigate?: () => void;
   action?: React.ReactNode;
   logo?: string | null;
 }) {
@@ -22,7 +24,12 @@ export function JobRow({
   const salary = formatSalary(job.salary);
   return (
     <li className={action ? "jb-row" : undefined}>
-      <Link className="crew-job" prefetch={false} href={"/job/" + job.slug}>
+      <Link
+        onNavigate={onNavigate}
+        className="crew-job"
+        prefetch={false}
+        href={"/job/" + job.slug}
+      >
         <span className="crew-mark" aria-hidden="true">
           {src ? (
             <CompanyMark

@@ -17,6 +17,7 @@ import {
   parsePageParam,
 } from "@/lib/jobs/pagination";
 import { formatSalary } from "@/lib/salary";
+import { rememberResults } from "./job/ResultsLink";
 import { JobRow } from "./home/JobRow";
 import { JobSearch } from "./home/JobSearch";
 import { SaveJobButton } from "./job/SaveJobButton";
@@ -115,6 +116,7 @@ export function JobList({
     return (
       <JobRow
         key={job.id}
+        onNavigate={() => rememberResults(job.slug)}
         job={job}
         logo={employers.get(job.company_id)?.logo_url}
         field={
