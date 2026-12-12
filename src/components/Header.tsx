@@ -1,3 +1,4 @@
+import { POST_JOB_HREF } from "./site-nav";
 import Link from "next/link";
 import { MobileNav } from "./MobileNav";
 import { UserMenu } from "./UserMenu";
@@ -27,7 +28,7 @@ export async function Header() {
 
   return (
     <StickyHeader>
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-6">
+      <div className="site-navigation mx-auto flex h-16 max-w-6xl items-center gap-8 px-6">
         <Link
           href="/"
           className="inline-flex min-h-11 shrink-0 items-center font-sans text-base font-bold tracking-tight text-ink"
@@ -45,6 +46,7 @@ export async function Header() {
           ) : null}
         </DesktopNav>
 
+        {!isAuthed && <Link className="mobile-post hidden" href={POST_JOB_HREF}>Post a job</Link>}
         <MobileNav isAuthed={isAuthed} role={profile?.role} />
       </div>
     </StickyHeader>

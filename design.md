@@ -1,5 +1,27 @@
 # Nuclear Hustle Design
 
+## Crew Call · Homepage
+
+The homepage uses the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+
+### Identity
+
+Use the A3 smiling helmet from `public/crew/helmet.svg` once in the search area, facing the job list. Keep the speed lines and the N intact. Use the outlined lowercase lettering in `wordmark.svg` at its original proportions with at least one lowercase letter height of clearance. Keep the accessible home link named Nuclear Hustle. For browser tabs use the simplified face in `icon.svg`. A1 stays in the external design archive for possible film work. It has no placement on the website or social channels.
+
+### Colour and type
+
+The homepage tokens live in `src/app/crew.css`. Amber #EEB85E identifies the search area and email invitation. Plum #271339 is used for primary text, outlines and actions. Use warm white #FBF8F3 behind listings, #5A4B60 for details and #CFC6C5 for decorative dividers. Keep the orange helmet accent inside the illustration. Use Anton regular in uppercase for short headings and DM Sans for reading, controls and job titles. Both Latin fonts and their licences ship locally. Use Lucide line icons for actions and keep a visible verb on primary buttons.
+
+### Layout and behaviour
+
+Use 5% page gutters up to a 1340px content width. On desktop the 36% search column stays in view alongside the first ten jobs. At 1023px it moves above the results. At 700px the search fields stack and job details move under the title. Keep the first listings visible on a typical phone without scrolling past a separate introduction.
+
+Use JobRow for each single-link listing. Keep featured order from the data source and omit unknown pay. The logo falls back to initials when no image is available. BoardFilters puts the selected field in the URL. Search submits to /jobs with that field, title or company and location.
+
+Show every matching listing with an active featured window once in the highlighted section above the ten latest standard roles. When a placement expires the role returns to its normal position. Salary disclosure has no effect on placement. Link Feature a job to /pricing. Use the shared offer for the price and duration when the section is empty. Retain links in the initial HTML, visible keyboard focus, accessible form labels and the live result count. Hover movement is limited to the arrow and disabled for reduced motion.
+
+Reuse the existing alert form, FAQ schema and employer routes. Keep new styles scoped to the homepage. For a future rollout, test the search results and job detail pages together first, including saved jobs, long titles, application links and returning to the filtered results.
+
 ## Product character
 
 Nuclear Hustle is a specialist operating surface for nuclear careers, not a

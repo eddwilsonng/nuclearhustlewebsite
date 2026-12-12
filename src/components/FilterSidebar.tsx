@@ -22,6 +22,9 @@ interface FilterSidebarProps {
   selectedCompany: string | null;
   selectedCategory: JobCategory | null;
   searchQuery: string;
+  location: string;
+  onClear: () => void;
+  onRemoveLocation: () => void;
   resultCount: number;
   totalCount: number;
   onCompanyChange: (companyId: string | null) => void;
@@ -34,7 +37,7 @@ export function FilterSidebar({
   categories,
   selectedCompany,
   selectedCategory,
-  searchQuery,
+  searchQuery, location, onClear, onRemoveLocation,
   resultCount,
   totalCount,
   onCompanyChange,
@@ -42,7 +45,7 @@ export function FilterSidebar({
   onSearchChange,
 }: FilterSidebarProps) {
   const hasActiveFilters = Boolean(
-    selectedCompany || selectedCategory || searchQuery,
+    selectedCompany || selectedCategory || searchQuery || location,
   );
   const selectedCategoryName = categories.find(
     (c) => c.category === selectedCategory,
@@ -52,6 +55,7 @@ export function FilterSidebar({
   )?.name;
 
   const activeChips: { label: string; onRemove: () => void }[] = [
+    ...(location ? [{label: "Location · "+location, onRemove: onRemoveLocation}] : []),
     ...(searchQuery
       ? [{ label: `“${searchQuery}”`, onRemove: () => onSearchChange("") }]
       : []),
@@ -73,11 +77,7 @@ export function FilterSidebar({
               type="button"
               variant="quiet"
               size="compact"
-              onClick={() => {
-                onCompanyChange(null);
-                onCategoryChange(null);
-                onSearchChange("");
-              }}
+              onClick={onClear}
             >
               Clear all
             </Button>

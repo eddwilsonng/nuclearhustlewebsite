@@ -1,4 +1,4 @@
-import { Facebook, Linkedin } from 'lucide-react';
+import { Facebook, Linkedin } from "@/components/SocialIcons";
 import { ExternalLinkButton } from '@/components/ui/LinkButton';
 
 interface CommunityBannerProps {

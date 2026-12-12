@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Facebook, Linkedin, Link as LinkIcon } from "lucide-react";
+import { Facebook, Linkedin } from "@/components/SocialIcons";
+import { Link as LinkIcon } from "lucide-react";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.nuclearhustle.com';
 const PAGE_URL = `${SITE_URL}/outages`;

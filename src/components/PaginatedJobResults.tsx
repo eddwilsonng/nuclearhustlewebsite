@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { JobListItem } from '@/lib/types';
@@ -8,7 +8,6 @@ import { JobCard } from './JobCard';
 import { Button } from '@/components/ui/Button';
 import {
   JOBS_PAGE_SIZE,
-  buildJobsPageUrl,
   getPageNavItems,
   getTotalPages,
 } from '@/lib/jobs/pagination';
@@ -34,14 +33,21 @@ export function PaginatedJobResults({
   const searchParams = useSearchParams();
   const resolvedBasePath = basePath ?? pathname;
 
-  const [visibleCount, setVisibleCount] = useState(initialPage * JOBS_PAGE_SIZE);
+  const pageUrl = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (page > 1) params.set('page', String(page));
+    else params.delete('page');
+    return params.size ? resolvedBasePath + '?' + params : resolvedBasePath;
+  };
 
-  // Reset when filters/sort change
+  const [visibleCount, setVisibleCount] = useState(initialPage * JOBS_PAGE_SIZE);
+  const previousKey = useRef(resetKey);
+
   useEffect(() => {
+    if (previousKey.current === resetKey) return;
+    previousKey.current = resetKey;
     setVisibleCount(JOBS_PAGE_SIZE);
-    if (searchParams.get('page')) {
-      router.replace(resolvedBasePath, { scroll: false });
-    }
+    if (searchParams.get('page')) router.replace(pageUrl(1), { scroll: false });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey]);
 
@@ -58,7 +64,7 @@ export function PaginatedJobResults({
     const nextCount = Math.min(visibleCount + JOBS_PAGE_SIZE, jobs.length);
     setVisibleCount(nextCount);
     const nextPage = Math.ceil(nextCount / JOBS_PAGE_SIZE);
-    router.replace(buildJobsPageUrl(resolvedBasePath, nextPage), { scroll: false });
+    router.replace(pageUrl(nextPage), { scroll: false });
   };
 
   if (jobs.length === 0) {
@@ -104,7 +110,7 @@ export function PaginatedJobResults({
             {currentPage > 1 && (
               <li>
                 <Link
-                  href={buildJobsPageUrl(resolvedBasePath, currentPage - 1)}
+                  href={pageUrl(currentPage - 1)}
                   className="inline-flex min-h-11 items-center border border-control px-3 py-2 font-sans text-sm text-secondary hover:border-ink hover:text-ink"
                 >
                   ← Prev
@@ -124,7 +130,7 @@ export function PaginatedJobResults({
               ) : (
                 <li key={item}>
                   <Link
-                    href={buildJobsPageUrl(resolvedBasePath, item)}
+                    href={pageUrl(item)}
                     aria-current={item === currentPage ? "page" : undefined}
                     className={`inline-flex min-h-11 min-w-11 items-center justify-center border px-2 py-2 font-sans text-sm ${
                       item === currentPage
@@ -141,7 +147,7 @@ export function PaginatedJobResults({
             {currentPage < totalPages && (
               <li>
                 <Link
-                  href={buildJobsPageUrl(resolvedBasePath, currentPage + 1)}
+                  href={pageUrl(currentPage + 1)}
                   className="inline-flex min-h-11 items-center border border-control px-3 py-2 font-sans text-sm text-secondary hover:border-ink hover:text-ink"
                 >
                   Next →

@@ -1,5 +1,6 @@
 "use client";
 
+import { locationMatcher } from "@/lib/jobs/locationMatcher";
 import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { JobListItem, Company } from "@/lib/types";
@@ -20,6 +21,7 @@ export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const searchQuery = searchParams.get("q") ?? "";
+  const location = searchParams.get("location")?.trim() ?? "";
   const selectedCompany = searchParams.get("company");
   const selectedCategory = (searchParams.get("role") as JobCategory | null) || null;
 
@@ -38,7 +40,6 @@ export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
       counts.set(job.category, (counts.get(job.category) || 0) + 1);
     }
     return Array.from(counts.entries())
-      .filter(([category]) => category !== "other")
       .map(([category, count]) => ({
         category,
         name: getCategoryInfo(category).name,
@@ -58,6 +59,11 @@ export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
       result = result.filter((job) => job.category === selectedCategory);
     }
 
+    if (location) {
+      const matches = locationMatcher(location);
+      result = result.filter(job => matches(job.location));
+    }
+
     if (searchQuery) {
       const query = searchQuery.toLowerCase();
       result = result.filter(
@@ -69,9 +75,9 @@ export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
     }
 
     return orderByFeaturedThenNewest(result);
-  }, [jobs, selectedCompany, selectedCategory, searchQuery]);
+  }, [jobs, selectedCompany, selectedCategory, searchQuery, location]);
 
-  const resetKey = `${selectedCompany ?? ""}|${selectedCategory ?? ""}|${searchQuery}`;
+  const resetKey = `${selectedCompany ?? ""}|${selectedCategory ?? ""}|${searchQuery}|${location}`;
 
   return (
     <div className="flex flex-col gap-8 lg:flex-row">
@@ -81,6 +87,9 @@ export function JobList({ jobs, companies, initialPage = 1 }: JobListProps) {
         selectedCompany={selectedCompany}
         selectedCategory={selectedCategory}
         searchQuery={searchQuery}
+        location={location}
+        onClear={()=>router.replace(pathname,{scroll:false})}
+        onRemoveLocation={()=>setParam("location",null)}
         resultCount={filteredJobs.length}
         totalCount={jobs.length}
         onCompanyChange={(value) => setParam("company", value)}

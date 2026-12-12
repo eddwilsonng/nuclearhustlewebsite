@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Facebook, Linkedin, Link as LinkIcon } from "lucide-react";
+import { Facebook, Linkedin } from "@/components/SocialIcons";
+import { Link as LinkIcon } from "lucide-react";
 
 interface ShareButtonsProps {
   url: string;
