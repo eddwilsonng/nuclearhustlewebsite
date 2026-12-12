@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Facebook, Linkedin } from "lucide-react";
+import { Facebook, Linkedin } from "@/components/BrandIcons";
+import { Button } from "@/components/ui/Button";
 import { ExternalLinkButton } from "@/components/ui/LinkButton";
 import { ChoiceGroup } from "@/components/ui/ChoiceGroup";
 import {
