@@ -1,4 +1,4 @@
-import { Facebook, Linkedin } from 'lucide-react';
+import { FacebookIcon, LinkedInIcon } from '@/components/BrandIcons';
 import { ExternalLinkButton } from '@/components/ui/LinkButton';
 
 interface CommunityBannerProps {
@@ -33,7 +33,7 @@ export function CommunityBanner({ variant = 'jobs' }: CommunityBannerProps) {
               size="compact"
               target="_blank"
             >
-              <Facebook className="h-4 w-4" />
+              <FacebookIcon className="h-4 w-4" />
               Join Facebook group
             </ExternalLinkButton>
             <ExternalLinkButton
@@ -42,7 +42,7 @@ export function CommunityBanner({ variant = 'jobs' }: CommunityBannerProps) {
               size="compact"
               target="_blank"
             >
-              <Linkedin className="h-4 w-4" />
+              <LinkedInIcon className="h-4 w-4" />
               Follow on LinkedIn
             </ExternalLinkButton>
           </div>

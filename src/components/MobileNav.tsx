@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { useState } from "react";
-import { Facebook, Linkedin } from "lucide-react";
+import { FacebookIcon, LinkedInIcon } from "@/components/BrandIcons";
 import { signOut } from "@/lib/auth/actions";
 import { LinkButton } from "@/components/ui/LinkButton";
 import {
@@ -165,7 +165,7 @@ export function MobileNav({
                   onClick={close}
                   className="inline-flex items-center gap-2 font-sans text-base text-secondary hover:text-ink"
                 >
-                  <Facebook className="h-5 w-5" />
+                  <FacebookIcon className="h-5 w-5" />
                   Join Facebook group
                 </a>
                 <a
@@ -175,7 +175,7 @@ export function MobileNav({
                   onClick={close}
                   className="inline-flex items-center gap-2 font-sans text-base text-secondary hover:text-ink"
                 >
-                  <Linkedin className="h-5 w-5" />
+                  <LinkedInIcon className="h-5 w-5" />
                   Follow on LinkedIn
                 </a>
               </div>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Facebook, Linkedin } from "lucide-react";
+import { FacebookIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { Button } from "@/components/ui/Button";
 import { ExternalLinkButton } from "@/components/ui/LinkButton";
 import { ChoiceGroup } from "@/components/ui/ChoiceGroup";
 import {
@@ -107,7 +108,7 @@ export function ApplicationForm({
               size="compact"
               target="_blank"
             >
-              <Facebook className="h-4 w-4" />
+              <FacebookIcon className="h-4 w-4" />
               Join Facebook group
             </ExternalLinkButton>
             <ExternalLinkButton
@@ -116,7 +117,7 @@ export function ApplicationForm({
               size="compact"
               target="_blank"
             >
-              <Linkedin className="h-4 w-4" />
+              <LinkedInIcon className="h-4 w-4" />
               Follow on LinkedIn
             </ExternalLinkButton>
           </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Facebook, Linkedin, Link as LinkIcon } from "lucide-react";
+import { Link as LinkIcon } from "lucide-react";
+import { FacebookIcon, LinkedInIcon } from "@/components/BrandIcons";
 
 interface ShareButtonsProps {
   url: string;
@@ -46,7 +47,7 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-secondary underline decoration-dotted underline-offset-2 hover:text-ink"
       >
-        <Linkedin className="h-4 w-4" />
+        <LinkedInIcon className="h-4 w-4" />
         LinkedIn
       </a>
       <span className="text-rule" aria-hidden="true">
@@ -58,7 +59,7 @@ export function ShareButtons({ url, title }: ShareButtonsProps) {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-secondary underline decoration-dotted underline-offset-2 hover:text-ink"
       >
-        <Facebook className="h-4 w-4" />
+        <FacebookIcon className="h-4 w-4" />
         Facebook
       </a>
       <span className="text-rule" aria-hidden="true">
