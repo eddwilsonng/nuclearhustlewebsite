@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Modal } from "@/components/ui/Dialog";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { withRedirect } from "@/lib/redirects";
@@ -21,23 +20,32 @@ export function SaveJobModal({
     <Modal
       open={open}
       onOpenChange={onOpenChange}
+      className="save-dialog"
       title="Save this job"
-      description="Create a free account and we'll save this role for you, then bring you back to it."
+      description="Log in or create a free account to add this role to your saved jobs."
     >
       <div className="flex flex-col gap-2">
-        <LinkButton href={withRedirect("/signup/job-seeker", redirectPath)} variant="primary" fullWidth>
+        <LinkButton
+          href={withRedirect("/signup/job-seeker", redirectPath)}
+          variant="primary"
+          fullWidth
+        >
           Create free account
         </LinkButton>
-        <LinkButton href={withRedirect("/login", redirectPath)} variant="secondary" fullWidth>
+        <LinkButton
+          href={withRedirect("/login", redirectPath)}
+          variant="secondary"
+          fullWidth
+        >
           Log in
         </LinkButton>
-        <p className="pt-1 text-center font-sans text-sm text-secondary">
-          Or{" "}
-          <Link href="/jobs" className="text-ink underline underline-offset-2">
-            keep browsing
-          </Link>
-          .
-        </p>
+        <button
+          type="button"
+          className="min-h-11 cursor-pointer text-sm underline underline-offset-2"
+          onClick={() => onOpenChange(false)}
+        >
+          Keep browsing
+        </button>
       </div>
     </Modal>
   );

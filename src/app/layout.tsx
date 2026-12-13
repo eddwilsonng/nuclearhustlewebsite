@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SavedJobsBoundary } from "@/components/job/SavedJobsBoundary";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ConditionalFooter } from "@/components/ConditionalFooter";
@@ -74,7 +75,9 @@ export default function RootLayout({
           <ConditionalHeader>
             <Header />
           </ConditionalHeader>
-          <ConditionalMain>{children}</ConditionalMain>
+          <SavedJobsBoundary>
+            <ConditionalMain>{children}</ConditionalMain>
+          </SavedJobsBoundary>
           <ConditionalFooter>
             <Footer />
           </ConditionalFooter>

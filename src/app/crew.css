@@ -1019,3 +1019,24 @@ body:has(.crew) .site-navigation nav > div:first-child button[data-popup-open] {
     width: 90%;
   }
 }
+
+body:has(.crew) .save-dialog {
+  background:var(--canvas);
+  color:var(--ink);
+  border:2px solid;
+  border-radius:16px;
+  font-family:var(--crew-text);
+}
+body:has(.crew) .save-dialog .font-sans {font-family:var(--crew-text)}
+body:has(.crew) .save-dialog h2 {
+  font:400 32px/1.15 var(--crew-heading);
+  text-transform:uppercase;
+}
+body:has(.crew) .save-dialog a {
+  font-weight:700;
+  border-radius:44px;
+  border-color:var(--ink);
+  background:transparent;
+}
+body:has(.crew) .save-dialog a:first-child {background:var(--ink);color:var(--canvas)}
+body:has(.crew) .save-dialog a:hover {background:var(--signal);color:var(--ink)}

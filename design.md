@@ -36,6 +36,12 @@ On /job/[slug] give the employer mark and title priority. Keep pay, location, em
 
 Keep Apply and Save together in the desktop sidebar. At 880px and below, place the actions above the device safe area and hide them while the application form is visible. Label external applications explicitly and announce that they open in another tab. Use the existing on-site form for employers accepting direct applications. Remember the last search in session storage for a matching detail page. If storage is unavailable, link to /jobs. Keep search parameters out of shared job links.
 
+### Shortlisting and copying a link
+
+Use an outlined star for Save and a filled star for Saved, with the pressed state available to assistive technology. Use the account’s Saved jobs list at /dashboard/saved. Preserve the intended job through signup or login and let Keep browsing dismiss the prompt in place. Show a failure message if the change could not be saved.
+
+Keep Copy link below the desktop actions and after the mobile facts. Copy the canonical job URL and offer manual selection when clipboard access fails. Leave social promotion to the community links elsewhere on the site.
+
 ### Mobile menu
 
 Below 1024px the header opens a full-height dialog with the helmet, wordmark and close button. Keep Companies and Log in as direct links. Find work, Jobs, For employers and the signed-in Account group use single-open disclosures. Group job destinations by role and state. Keep community destinations in the scrollable area and reserve the bottom bar for Browse jobs and Post a job. Place controls outside the device safe areas. Respect reduced motion and restore focus to the trigger on dismissal.
@@ -174,7 +180,7 @@ panels, terminal cosplay, and decorative gauges.
 ### Secondary button
 
 - Strong interactive border, primary or secondary text.
-- Used for Save, Share, Post a job, and alternative navigation.
+- Used for Save, Copy link, Post a job, and alternative navigation.
 - Never visually equal to the primary action in the same region.
 
 ### Field
@@ -207,7 +213,7 @@ First viewport order:
 2. job title
 3. salary, location/site, work mode, schedule, and freshness
 4. key requirement or credential
-5. Apply, then Save and Share
+5. Apply, then Save and Copy link
 
 Main content order:
 

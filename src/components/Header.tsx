@@ -4,15 +4,13 @@ import { MobileNav } from "./MobileNav";
 import { UserMenu } from "./UserMenu";
 import { DesktopNav } from "./DesktopNav";
 import { StickyHeader } from "./StickyHeader";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getRequestUser } from "@/lib/supabase/server";
 import { LinkButton } from "@/components/ui/LinkButton";
 import type { Profile } from "@/lib/types";
 
 export async function Header() {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getRequestUser();
 
   let profile: Profile | null = null;
   if (user) {

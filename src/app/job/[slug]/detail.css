@@ -158,16 +158,49 @@ body:has(.crew) .jd h2.font-sans {
   text-align: right;
   font-weight: 700;
 }
-.jd-share {
-  margin-top: 20px;
+.jd-copy-link {
+  text-align: center;
 }
-.jd-share span:first-child {
-  font: 700 15px var(--crew-text);
-  text-transform: none;
-  letter-spacing: 0;
-}
-.jd-share button {
+.jd-copy-link button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
+  min-height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+  color: var(--ink-secondary);
+}
+.jd-copy-link button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jd-copy-link input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+}
+.jd-copy-link label {
+  font-size: 14px;
+}
+.jd-actions button[aria-pressed="true"] {
+  background: var(--signal);
+}
+.jd-actions button svg {
+  width: 19px;
+  height: 19px;
+}
+.jd-actions [role="alert"] {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  padding: 6px 12px;
+  background: var(--ink);
+  color: var(--canvas);
 }
 .jd-copy {
   min-width: 0;
@@ -287,8 +320,14 @@ body:has(.crew) .jd h2.font-sans {
     padding-block: 9px;
     font-size: 15px;
   }
-  .jd-share {
-    margin-top: 14px;
+  .jd-body aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .jd-copy-link {
+    order: 1;
+    text-align: left;
+    margin-top: 6px;
   }
   .jd-copy :is(p, li):not(.font-mono) {
     font-size: 16px;

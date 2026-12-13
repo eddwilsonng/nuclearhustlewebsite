@@ -21,7 +21,7 @@ import { ApplicationForm } from "@/components/job/ApplicationForm";
 import { ViewTracker } from "@/components/job/ViewTracker";
 import { SaveJobButton } from "@/components/job/SaveJobButton";
 import { FlagJobButton } from "@/components/job/FlagJobButton";
-import { ShareButtons } from "@/components/job/ShareButtons";
+import { CopyJobLink } from "@/components/job/CopyJobLink";
 import { groupSkills } from "@/lib/skills/taxonomy";
 import { fitMetaDescription, hasUsableFit } from "@/lib/jobs/fit";
 import { formatDigestLocation } from "@/lib/email/digestModel";
@@ -411,6 +411,7 @@ export default async function JobPage({ params }: PageProps) {
                 completeSaveIntent
               />
             </ApplicationActions>
+            <CopyJobLink key={job.slug} url={`${siteUrl}/job/${job.slug}`}/>
             <section className="jd-facts">
               <h2>Job details</h2>
               <dl>
@@ -422,12 +423,6 @@ export default async function JobPage({ params }: PageProps) {
                 ))}
               </dl>
             </section>
-            <div className="jd-share">
-              <ShareButtons
-                url={`${siteUrl}/job/${job.slug}`}
-                title={job.title}
-              />
-            </div>
           </aside>
           <article className="jd-copy">
             {hasUsableFit(job.structured_description) &&
@@ -574,12 +569,7 @@ export default async function JobPage({ params }: PageProps) {
           <div className="crew-wrap">
             <div>
               <h2>New roles every Monday.</h2>
-              <a
-                className="underline"
-                href="https://www.facebook.com/groups/1086918477294291?utm_source=site&utm_medium=job_sidebar&utm_campaign=community"
-              >
-                Join the Facebook group for daily picks
-              </a>
+              <p>Get the week’s nuclear jobs grouped by region in your inbox.</p>
             </div>
             <JobAlertForm heading="Email address" description="" />
           </div>

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { Heart } from "lucide-react";
+import { useSavedJobs } from "./SavedJobs";
+import { Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -37,7 +38,11 @@ export function SaveJobButton({
 }: SaveJobButtonProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [saved, setSaved] = useState(initialSaved);
+  const account = useSavedJobs();
+  const signedIn = !!account || isAuthenticated;
+  const [localSaved, setLocalSaved] = useState(initialSaved);
+  const saved = account ? account.slugs.has(jobSlug) : localSaved;
+  const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -48,7 +53,7 @@ export function SaveJobButton({
   const [syncedInitial, setSyncedInitial] = useState(initialSaved);
   if (syncedInitial !== initialSaved) {
     setSyncedInitial(initialSaved);
-    setSaved(initialSaved);
+    setLocalSaved(initialSaved);
   }
 
   async function persist(nextSaved: boolean): Promise<boolean> {
@@ -61,45 +66,60 @@ export function SaveJobButton({
       setOpen(true);
       return false;
     }
-    if (!res.ok) return false;
-    setSaved(nextSaved);
+    if (!res.ok) {
+      setFailed(true);
+      return false;
+    }
+    account?.setSaved(jobSlug, nextSaved);
+    setLocalSaved(nextSaved);
     // The Saved page lists only saved jobs, so re-read it after a change.
     if (pathname === "/dashboard/saved") router.refresh();
     return true;
   }
 
   useEffect(() => {
-    if (!completeSaveIntent || !isAuthenticated || intentHandled.current) return;
+    if (!completeSaveIntent || !signedIn || intentHandled.current) return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("intent") !== "save") return;
     intentHandled.current = true;
     params.delete("intent");
     const query = params.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
-    if (initialSaved) return;
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${query ? `?${query}` : ""}`,
+    );
+    if (saved) return;
     fetch("/api/jobs/save", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ jobSlug, jobId }),
     })
       .then((res) => {
-        if (!res.ok) return;
-        setSaved(true);
+        if (!res.ok) {
+          setFailed(true);
+          return;
+        }
+        account?.setSaved(jobSlug, true);
+        setLocalSaved(true);
         setNotice("Saved to your account.");
         router.refresh();
       })
-      .catch(() => {});
-  }, [completeSaveIntent, isAuthenticated, initialSaved, jobSlug, jobId, router]);
+      .catch(() => setFailed(true));
+  }, [completeSaveIntent, signedIn, saved, account, jobSlug, jobId, router]);
 
   async function handleClick() {
-    if (!isAuthenticated) {
+    if (!signedIn) {
       setOpen(true);
       return;
     }
+    setFailed(false);
     setLoading(true);
     setNotice(null);
     try {
       await persist(!saved);
+    } catch {
+      setFailed(true);
     } finally {
       setLoading(false);
     }
@@ -112,17 +132,23 @@ export function SaveJobButton({
         disabled={loading}
         variant={showLabel ? "secondary" : "quiet"}
         size="compact"
+        title={saved ? "Remove from saved jobs" : "Save job"}
         aria-pressed={saved}
         aria-label={saved ? "Unsave job" : "Save job"}
         className={cn("relative z-10", className)}
       >
-        <Heart
+        <Star
           size={16}
           aria-hidden="true"
           className={saved ? "fill-signal text-ink" : "text-secondary"}
         />
         {showLabel && (saved ? "Saved" : "Save")}
       </Button>
+      {failed && (
+        <span role="alert" className="text-sm">
+          Couldn’t update saved jobs. Try again.
+        </span>
+      )}
       {completeSaveIntent ? (
         <span role="status" aria-live="polite" className="sr-only">
           {notice}

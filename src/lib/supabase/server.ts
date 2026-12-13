@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
@@ -27,3 +28,10 @@ export async function createClient() {
     }
   );
 }
+
+// Reuse the verified user within a single server render.
+export const getRequestUser = cache(async () => {
+  const client = await createClient();
+  const { data: { user } } = await client.auth.getUser();
+  return user;
+});
