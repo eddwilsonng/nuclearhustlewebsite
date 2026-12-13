@@ -1,0 +1,99 @@
+.employers {
+  overflow-wrap: anywhere;
+}
+.employer-banner {
+  background: var(--signal);
+  border-bottom: 2px solid;
+  padding: 24px 0 38px;
+}
+.employer-banner nav {
+  font-size: 14px;
+  margin-bottom: 28px;
+  word-spacing: 4px;
+}
+.employer-banner nav :is(a, span) {
+  word-spacing: normal;
+}
+.employers h1 {
+  font-size: clamp(36px, 5.2vw, 78px);
+  max-width: 96%;
+  text-wrap: balance;
+}
+.employer-logo {
+  width: clamp(84px, 11vw, 160px);
+  aspect-ratio: 1.6;
+  flex: none;
+  background: white;
+  padding: 10px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+}
+.employer-banner p {
+  max-width: 66ch;
+  font-size: clamp(17px, 1.4vw, 21px);
+  margin-top: 16px;
+}
+.employer-list {
+  padding-block: 16px 72px;
+}
+.employer-list h2.font-sans {
+  font: 700 clamp(18px, 1.8vw, 28px)/1.2 var(--crew-text);
+  text-transform: none;
+}
+.employers .count {
+  background: var(--surface);
+  padding: 7px 12px;
+  border-radius: 30px;
+}
+.employers a:not(.crew-job, .crew-action, .group):hover,
+.employers .group:hover h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.employer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid;
+  padding-bottom: 16px;
+}
+.employer-heading a,
+.employer-banner a {
+  font-weight: 700;
+}
+.employer-list section {
+  margin-top: 44px;
+}
+.employer-list section:first-child {
+  margin-top: 20px;
+}
+.employer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px 24px;
+  padding-top: 22px;
+}
+.employer-columns a {
+  display: inline-block;
+  padding-block: 6px;
+}
+@media (max-width: 640px) {
+  .employer-logo {
+    width: 65px;
+    aspect-ratio: 1;
+    padding: 6px;
+  }
+  .employer-banner h1 {
+    font-size: clamp(30px, 8vw, 42px);
+    transform-origin: center;
+  }
+  .employer-list .count {
+    padding: 5px 7px;
+  }
+  .employer-banner {
+    padding-bottom: 26px;
+  }
+}
