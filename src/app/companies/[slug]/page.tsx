@@ -1,3 +1,4 @@
+import fleet from "@/data/plants.json";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -19,7 +20,20 @@ import "../../crew.css";
 import "../../jobs/jobs.css";
 import "../companies.css";
 
+// The company directory still uses three legacy identifiers.
+const plantSlugs: Record<string, string> = {
+  "nine-mile": "nine-mile-point",
+  "vc-summer": "summer",
+  ano: "arkansas-nuclear-one",
+};
+const pageSize = 25;
+function pageNumber(value?: string | string[]) {
+  return typeof value === "string" && /^[1-9]\d*$/.test(value)
+    ? Number(value)
+    : 1;
+}
 interface PageProps {
+  searchParams: Promise<{ page?: string | string[] }>;
   params: Promise<{ slug: string }>;
 }
 
@@ -30,6 +44,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const company = await getAnyCompanyById(slug);
@@ -40,13 +55,14 @@ export async function generateMetadata({
   const title = `${company.name} Nuclear Jobs — ${jobs.length} Positions | Nuclear Hustle`;
   const description = `Find ${jobs.length} nuclear jobs at ${company.name}. Browse open positions and apply today.`;
 
-  const url = `/companies/${slug}`;
+  const page = pageNumber((await searchParams).page);
+  const url = `/companies/${slug}` + (page > 1 ? "?page=" + page : "");
   return {
-    title,
+    title: page > 1 ? title + " — Page " + page : title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: page > 1 ? title + " — Page " + page : title,
       description,
       url,
       type: "website",
@@ -57,14 +73,14 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: page > 1 ? title + " — Page " + page : title,
       description,
       images: ["/opengraph-image"],
     },
   };
 }
 
-export default async function CompanyPage({ params }: PageProps) {
+export default async function CompanyPage({ params, searchParams }: PageProps) {
   const { slug } = await params;
   const company = await getAnyCompanyById(slug);
 
@@ -72,6 +88,12 @@ export default async function CompanyPage({ params }: PageProps) {
 
   const plants = getPlantsByCompany(slug);
   const jobs = await getAllJobsByCompany(slug);
+  const page = pageNumber((await searchParams).page);
+  const pages = Math.max(1, Math.ceil(jobs.length / pageSize));
+  if (page > pages) notFound();
+  const start = (page - 1) * pageSize;
+  const href = (n: number) =>
+    "/companies/" + slug + (n === 1 ? "" : "?page=" + n) + "#openings";
   const logo = companyLogoSrc(company);
   const otherCompanies = (await getAllCompanies())
     .filter((c) => c.id !== slug)
@@ -116,7 +138,7 @@ export default async function CompanyPage({ params }: PageProps) {
               </a>
             )}
             {plants.length > 0 && (
-              <a href="#plants">
+              <a className="plant-jump" href="#plants">
                 {plants.length} nuclear plant{plants.length === 1 ? "" : "s"} ↓
               </a>
             )}
@@ -136,6 +158,12 @@ export default async function CompanyPage({ params }: PageProps) {
         <section id="openings">
           <div className="employer-heading">
             <h2>Open positions</h2>
+            {pages > 1 && (
+              <span>
+                {start + 1}–{Math.min(start + pageSize, jobs.length)} of{" "}
+                {jobs.length}
+              </span>
+            )}
             {jobs.length > 0 && (
               <Link href={"/jobs?company=" + encodeURIComponent(slug)}>
                 Filter jobs →
@@ -144,7 +172,7 @@ export default async function CompanyPage({ params }: PageProps) {
           </div>
           {jobs.length ? (
             <ul>
-              {jobs.map((job) => (
+              {jobs.slice(start, start + pageSize).map((job) => (
                 <JobRow
                   key={job.id}
                   job={toJobListItem(job)}
@@ -161,6 +189,15 @@ export default async function CompanyPage({ params }: PageProps) {
               </Link>
             </p>
           )}
+          {pages > 1 && (
+            <nav aria-label="Job pages" className="company-pages">
+              {page > 1 && <Link href={href(page - 1)}>← Previous</Link>}
+              <span>
+                Page {page} of {pages}
+              </span>
+              {page < pages && <Link href={href(page + 1)}>Next →</Link>}
+            </nav>
+          )}
         </section>
         {plants.length > 0 && (
           <section id="plants">
@@ -172,11 +209,22 @@ export default async function CompanyPage({ params }: PageProps) {
                 <div key={region}>
                   <h3 className="font-bold mb-2">{region}</h3>
                   <ul>
-                    {sites.map((site) => (
-                      <li key={site.id}>
-                        <Link href={"/plants/" + site.id}>{site.name}</Link>
-                      </li>
-                    ))}
+                    {sites.map((site) => {
+                      const slug = plantSlugs[site.id] ?? site.id;
+                      const place = fleet.plants.find((p) => p.id === slug);
+                      return (
+                        <li key={site.id}>
+                          <Link href={"/plants/" + slug}>
+                            {site.name}
+                            {place && (
+                              <small>
+                                {place.city}, {place.state}
+                              </small>
+                            )}
+                          </Link>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}

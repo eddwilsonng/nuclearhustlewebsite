@@ -97,3 +97,104 @@
     padding-bottom: 26px;
   }
 }
+.directory-tools,
+.directory-tools label,
+.company-pages {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.directory-tools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0 22px;
+  border-bottom: 2px solid;
+}
+.directory-tools label {
+  font-weight: 650;
+}
+.directory-tools label:first-child,
+.directory-tools select,
+.plant-jump {
+  border: 1.5px solid;
+  border-radius: 30px;
+  padding: 0 18px;
+  min-height: 46px;
+}
+.directory-tools label:first-child {
+  width: min(100%, 470px);
+  background: white;
+}
+.directory-tools input {
+  min-width: 0;
+  flex: 1;
+  height: 44px;
+}
+.directory-tools input::placeholder {
+  color: var(--ink-muted);
+}
+.directory-tools select {
+  padding-right: 8px;
+}
+.directory-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(62px, 14vw, 176px);
+  height: clamp(46px, 6vw, 72px);
+  background: white;
+  padding: 6px;
+  border-radius: 6px;
+}
+.directory-logo img {
+  min-height: 0;
+}
+.employer-list .group .count {
+  color: var(--ink);
+  background: #f8e6c5;
+  font-weight: 650;
+}
+.employer-list .count span {
+  font-size: 1.16em;
+  font-weight: 800;
+}
+.plant-jump {
+  display: inline-flex;
+  align-items: center;
+}
+.employer-banner p {
+  font-weight: 550;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.company-pages {
+  justify-content: center;
+  padding: 22px 0;
+  font-weight: 700;
+  flex-wrap: wrap;
+}
+.company-pages a {
+  padding: 11px;
+}
+#plants a {
+  font-weight: 700;
+}
+#plants small {
+  display: block;
+  font-weight: 400;
+  color: var(--ink-secondary);
+  font-size: 15px;
+}
+@media (max-width: 480px) {
+  .company-pages {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .company-pages a {
+    padding-inline: 4px;
+  }
+  .directory-tools label:last-child {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
