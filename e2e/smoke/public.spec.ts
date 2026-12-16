@@ -100,7 +100,7 @@ test("robots.txt points at the sitemap", async ({ request }) => {
 test("job detail has an apply route, save button and JobPosting schema", async ({ page, baseURL }) => {
   const errors = trackPageErrors(page, baseURL!);
   await page.goto("/jobs");
-  await page.locator("article h3 a").first().click();
+  await page.locator(".jb-row a.crew-job").first().click();
   await expect(page).toHaveURL(/\/job\//, { timeout: 15_000 });
 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -119,7 +119,7 @@ test("unknown job slug returns 404", async ({ page }) => {
 
 test("job search filters results", async ({ page }) => {
   await page.goto("/jobs?q=engineer");
-  const titles = page.locator("article h3 a");
+  const titles = page.locator(".jb-row a.crew-job");
   await expect(titles.first()).toBeVisible();
   await expect(titles.first()).toContainText(/engineer/i);
 });

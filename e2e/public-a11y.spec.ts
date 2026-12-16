@@ -26,14 +26,14 @@ test("homepage has one main and a hidden skip link", async ({ page }) => {
 test("homepage search submits to /jobs", async ({ page }) => {
   await page.goto("/");
   await page.getByLabel("Search jobs").fill("operator");
-  await page.getByRole("button", { name: /Search .+ roles/ }).click();
+  await page.getByRole("button", { name: "Search jobs", exact: true }).click();
   await expect(page).toHaveURL(/\/jobs\?q=operator/);
-  await expect(page.getByLabel("Search")).toHaveValue("operator");
+  await expect(page.getByRole("searchbox", { name: "Search jobs", exact: true })).toHaveValue("operator");
 });
 
 test("job cards do not nest Save inside the title link", async ({ page }) => {
   await page.goto("/jobs");
-  const card = page.locator("article").first();
+  const card = page.locator(".jb-row").first();
   await expect(card).toBeVisible();
   await expect(card.getByRole("button", { name: /save job/i })).toBeVisible();
   await expect(card.locator("a button")).toHaveCount(0);
@@ -41,7 +41,7 @@ test("job cards do not nest Save inside the title link", async ({ page }) => {
 
 test("job detail exposes Apply and Save", async ({ page }) => {
   await page.goto("/jobs");
-  await page.locator("article h3 a").first().click();
+  await page.locator(".jb-row a.crew-job").first().click();
   await expect(page).toHaveURL(/\/job\//);
   await expect(
     page.getByRole("link", { name: /apply/i }).first(),
