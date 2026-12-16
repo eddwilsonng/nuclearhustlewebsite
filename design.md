@@ -1,8 +1,8 @@
 # Nuclear Hustle Design
 
-## Crew Call · Homepage, search results and job details
+## Crew Call · Homepage, search, jobs and companies
 
-The homepage, /jobs and /job/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs, /job/[slug], /companies and /companies/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -42,9 +42,23 @@ Use an outlined star for Save and a filled star for Saved, with the pressed stat
 
 Keep Copy link below the desktop actions and after the mobile facts. Copy the canonical job URL and offer manual selection when clipboard access fails. Leave social promotion to the community links elsewhere on the site.
 
+### Homepage details
+
+At 700px and below, group the two 16px search inputs within one outline. Keep each label independently focusable through its input with a visible inset ring. Preserve the separate full-width submit button and the community links. Above 900px add the verbs Join and Follow. Keep the masthead illustration clear of the title and controls.
+
+Featured placement comes from the listing status, independent of salary disclosure. Within the labelled homepage section use the shared amber edge and section heading, plus a visually hidden status for each link. Outside that group keep the visible Featured label. Keep the promotion link and current price when the section has no listings and explain the duration. Changing a field must preserve the filtered search destination.
+
+The FAQ plus rotates into a minus over 160ms. Keep native details and summary behaviour, visible keyboard focus and instant changes under reduced motion. No content waits for an animation.
+
+### Company directory and profiles
+
+Use the amber masthead and the same gutters as the job board. Keep the company name readable in full beside its mark or initials. Show open jobs in the trailing count. Omit zero plant counts. Order by most openings by default and offer A–Z ordering. Filter company names without case sensitivity, announce the result count and provide Clear search on no matches.
+
+Use 25 vacancies per company page, a distinct canonical URL for each page and links back to the openings heading. Keep the company filter link, the empty state and links to plant locations. Resolve the legacy plant IDs nine-mile, vc-summer and ano to nine-mile-point, summer and arkansas-nuclear-one. Show city and state only when available.
+
 ### Mobile menu
 
-Below 1024px the header opens a full-height dialog with the helmet, wordmark and close button. Keep Companies and Log in as direct links. Find work, Jobs, For employers and the signed-in Account group use single-open disclosures. Group job destinations by role and state. Keep community destinations in the scrollable area and reserve the bottom bar for Browse jobs and Post a job. Place controls outside the device safe areas. Respect reduced motion and restore focus to the trigger on dismissal.
+Keep Post a job visible for signed-out visitors down to 320px. At 370px and below reduce button padding and retain a 44px target. Below 1024px the header opens a full-height dialog with the helmet, wordmark and close button. Keep Companies and Log in as direct links. Find work, Jobs, For employers and the signed-in Account group use single-open disclosures. Group job destinations by role and state. Keep community destinations in the scrollable area and reserve the bottom bar for Browse jobs and Post a job. Place controls outside the device safe areas. Respect reduced motion and restore focus to the trigger on dismissal.
 
 ## Product character
 

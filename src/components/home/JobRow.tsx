@@ -13,9 +13,11 @@ export function JobRow({
   logo,
   action,
   onNavigate,
+  inFeaturedSection = false,
 }: {
   job: JobListItem;
   field?: string;
+  inFeaturedSection?: boolean;
   onNavigate?: () => void;
   action?: React.ReactNode;
   logo?: string | null;
@@ -43,8 +45,12 @@ export function JobRow({
           )}
         </span>
         <div className="crew-title">
-          {isLiveFeatured(job) && (
-            <span className="crew-feature">Featured</span>
+          {inFeaturedSection ? (
+            <span className="sr-only">Featured job · </span>
+          ) : (
+            isLiveFeatured(job) && (
+              <span className="crew-feature">Featured</span>
+            )
           )}
           <strong>{job.title}</strong>
           <span>{job.company.name}</span>

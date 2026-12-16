@@ -1,3 +1,10 @@
+/* Reserve Anton's compact line widths while the display font loads. */
+@font-face {
+  font-family: CrewFallback;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("DejaVu Sans");
+  size-adjust: 70%;
+}
+
 html:has(.crew) {
   scroll-padding-top: 94px;
 }
@@ -13,7 +20,7 @@ body:has(.crew) {
   --crew-width: 1340px;
   --crew-gutter: max(5vw, (100% - var(--crew-width))/2);
   --crew-text: CrewText, Arial, sans-serif;
-  --crew-heading: CrewDisplay, Impact, sans-serif;
+  --crew-heading: CrewDisplay, CrewFallback, Impact, sans-serif;
   background: var(--canvas);
   color: var(--ink);
   font-family: var(--crew-text);
@@ -402,7 +409,7 @@ body:has(.crew) .mobile-post,
   transform: rotate(90deg);
 }
 .crew-help details[open] summary span::after {
-  display: none;
+  transform: rotate(0deg);
 }
 .crew-help details[open] summary span,
 .crew-help summary:hover span {
@@ -674,10 +681,12 @@ body:has(.crew) footer > div {
 }
 @media (max-width: 370px) {
   body:has(.crew) .mobile-post {
-    display: none;
+    padding-inline: 9px;
+    min-height: 44px;
+    white-space: nowrap;
   }
   body:has(.crew) .site-navigation .mobile-post + button {
-    margin-left: auto;
+    margin-left: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1040,3 +1049,67 @@ body:has(.crew) .save-dialog a {
 }
 body:has(.crew) .save-dialog a:first-child {background:var(--ink);color:var(--canvas)}
 body:has(.crew) .save-dialog a:hover {background:var(--signal);color:var(--ink)}
+
+.crew-help summary:focus-visible span {
+  background: var(--signal);
+}
+.crew-social a:focus-visible,
+.crew-help summary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crew-help summary span::after {
+    transition: transform 160ms ease-out;
+  }
+  .crew-help summary span {
+    transition: background-color 140ms ease-out;
+  }
+  .crew-social a:is(:hover, :focus-visible) svg:first-child {
+    transform: rotate(-7deg) scale(1.09);
+  }
+}
+@media (max-width: 900px) {
+  .crew-social-verb {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .crew-home .crew-poster > div {
+    padding-block: 18px 4px;
+  }
+  .crew-home .crew-poster p {
+    margin-block: 7px 12px;
+  }
+  .crew-home .crew-poster form {
+    gap: 0;
+  }
+  .crew-home .crew-poster form label {
+    border-radius: 20px 20px 0 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .crew-home .crew-poster form label + label {
+    border-radius: 0 0 20px 20px;
+    border-top: 0;
+  }
+  .crew-home .crew-poster form label:focus-within {
+    box-shadow: inset 0 0 0 2px var(--ink);
+    border-left-color: var(--ink);
+  }
+  .crew-home .crew-poster .crew-action {
+    margin-top: 8px;
+    min-height: 46px;
+  }
+  .crew-home .crew-social {
+    margin-top: 3px;
+  }
+  .crew-home .crew-tools {
+    padding-block: 14px 10px;
+  }
+  .crew-home .crew-promotion {
+    padding-block: 8px;
+  }
+  .crew-home .crew-job {
+    padding-block: 15px;
+  }
+}

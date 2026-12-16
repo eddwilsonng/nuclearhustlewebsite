@@ -62,13 +62,14 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
   const renderJob = (job: (typeof jobs)[number]) => (
     <JobRow
       key={job.slug}
+      inFeaturedSection={isLiveFeatured(job, now)}
       job={job}
       logo={employers.get(job.company_id)?.logo_url}
       field={job.category === "other" ? undefined : names.get(job.category)}
     />
   );
   return (
-    <div className="crew">
+    <div className="crew crew-home">
       <section className="crew-poster" aria-label="Find work">
         <div className="crew-wrap">
           <h1>
@@ -96,10 +97,19 @@ export default async function Home({ searchParams }: { searchParams: Query }) {
           <nav className="crew-social" aria-label="Community">
             <strong>Join the crew</strong>
             <a href="https://www.facebook.com/groups/1086918477294291?utm_source=site&utm_medium=home_hero&utm_campaign=community">
-              <Facebook /> Facebook group <ArrowUpRight aria-hidden />
+              <Facebook />{" "}
+              <span>
+                <span className="crew-social-verb">Join the </span>Facebook
+                group
+              </span>{" "}
+              <ArrowUpRight aria-hidden />
             </a>
             <a href="https://www.linkedin.com/showcase/129954376?utm_source=site&utm_medium=home_hero&utm_campaign=community">
-              <Linkedin /> LinkedIn <ArrowUpRight aria-hidden />
+              <Linkedin />{" "}
+              <span>
+                <span className="crew-social-verb">Follow on </span>LinkedIn
+              </span>{" "}
+              <ArrowUpRight aria-hidden />
             </a>
           </nav>
         </div>
