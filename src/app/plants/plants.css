@@ -1,0 +1,280 @@
+.fleet {
+  overflow-wrap: anywhere;
+}
+.plant-banner {
+  background: var(--signal);
+  border-bottom: 2px solid;
+}
+.plant-banner .crew-wrap,
+.plant-nav,
+.plant-find,
+.plant-find label,
+.plant-find div,
+.plant-links,
+.plant-unit > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.plant-banner .crew-wrap {
+  justify-content: space-between;
+  padding-top: 22px;
+}
+.plant-banner nav {
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+.plant-banner p {
+  font-size: clamp(16px, 1.45vw, 21px);
+  margin: 14px 0 32px;
+  font-weight: 550;
+}
+.plant-banner .crew-wrap > div {
+  flex: 1;
+  min-width: 0;
+}
+.plant-banner h1 {
+  font-size: clamp(38px, 4.8vw, 74px);
+  max-width: 97%;
+  text-wrap: balance;
+}
+.plant-art {
+  width: 27%;
+  align-self: end;
+  flex: none;
+  margin-bottom: -2px;
+}
+.plant-find,
+.plant-nav {
+  padding-block: 24px;
+}
+.plant-find label,
+.plant-find select {
+  background: white;
+  border: 1.5px solid;
+  border-radius: 32px;
+  padding: 0 18px;
+  min-height: 50px;
+}
+.plant-find label {
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+.plant-find label:focus-within {
+  outline: 3px solid;
+  outline-offset: 3px;
+}
+.plant-find input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+.plant-find select {
+  width: 26%;
+  cursor: pointer;
+}
+.plant-find div {
+  min-width: 205px;
+  justify-content: end;
+  font-weight: 650;
+}
+.plant-find button {
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+.plant-group,
+.plant-line,
+.plant-body {
+  display: grid;
+  align-items: start;
+  gap: 3%;
+  grid-template-columns: 24% 1fr;
+  border-top: 2px solid;
+  padding: 22px 0;
+}
+.plant-group h2,
+.plant-body aside h2 {
+  font-size: clamp(28px, 2.6vw, 40px);
+  margin-bottom: 10px;
+}
+.fleet a:not(.plant-line) {
+  font-weight: 650;
+}
+.fleet a:hover:not(.crew-job, .plant-line),
+.plant-line:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.plant-line {
+  align-items: center;
+  grid-template-columns: 2fr 1.25fr 1fr 24px;
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--ink-secondary);
+  padding: 18px 0;
+  border-top: 1px solid var(--rule);
+}
+.plant-line strong {
+  display: block;
+  font-size: clamp(19px, 1.6vw, 25px);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+}
+.plant-group li:first-child .plant-line {
+  border: none;
+  padding-top: 0;
+}
+.plant-credit {
+  padding: 28px 0 52px;
+  border-top: 2px solid;
+}
+.plant-nav,
+.plant-links {
+  flex-wrap: wrap;
+  gap: 14px 26px;
+}
+.plant-body {
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 6%;
+  padding: 30px 0 68px;
+}
+.plant-body section {
+  margin-bottom: 36px;
+}
+.plant-body h2 {
+  margin-bottom: 15px;
+}
+.plant-body p {
+  color: var(--ink-secondary);
+}
+.plant-links {
+  margin-top: 22px;
+}
+.plant-unit,
+.plant-sibling {
+  display: block;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+}
+.plant-unit > div:first-child {
+  justify-content: space-between;
+}
+.plant-meter {
+  height: 8px;
+  background: var(--surface);
+  margin: 8px 0;
+}
+.plant-meter > div {
+  height: 100%;
+}
+.plant-sibling small {
+  display: block;
+  font-weight: 450;
+}
+.plant-body table {
+  table-layout: fixed;
+}
+.plant-body :is(td, th) {
+  padding: 10px 6px;
+  letter-spacing: normal;
+}
+.plant-body :is(td, th):last-child {
+  width: 52px;
+}
+@media (max-width: 900px) {
+  .plant-body,
+  .plant-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .plant-group > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+  .plant-group h2 {
+    margin: 0;
+  }
+  .plant-find {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .plant-find div {
+    width: 100%;
+    min-width: 0;
+    justify-content: space-between;
+  }
+  .plant-find select {
+    width: 35%;
+  }
+  .plant-find {
+    padding: 18px 0 12px;
+  }
+  .plant-body > div,
+  .plant-body aside {
+    display: contents;
+  }
+  .plant-body #jobs {
+    order: -2;
+  }
+  .plant-body #reactors {
+    order: -1;
+  }
+  .plant-body section {
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .plant-art {
+    display: none;
+  }
+  .plant-banner nav {
+    margin-bottom: 16px;
+  }
+  .plant-banner p {
+    margin: 12px 0 22px;
+  }
+  .plant-find label {
+    flex-basis: 100%;
+  }
+  .plant-find select {
+    width: 51%;
+    padding: 0 10px;
+    min-height: 44px;
+  }
+  .plant-find div {
+    width: auto;
+    flex: 1;
+    font-size: 14px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: end;
+  }
+  .plant-line {
+    grid-template-columns: 1fr 22px;
+    gap: 1px;
+    font-size: 14px;
+    padding: 14px 0;
+  }
+  .plant-line svg {
+    grid-area: 1/2/4/3;
+  }
+  .plant-line span {
+    grid-column: 1;
+  }
+  .plant-nav {
+    gap: 16px;
+    font-size: 15px;
+  }
+  .plant-group > div > a {
+    text-align: right;
+    font-size: 14px;
+  }
+  .plant-body h2 {
+    font-size: 30px;
+  }
+}
