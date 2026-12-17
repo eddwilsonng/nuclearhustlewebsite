@@ -1,3 +1,5 @@
+**[Crew Call redesign · progress and next steps](docs/crew-call/README.md)** · [Original brief](docs/crew-call/original-brief.md)
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
