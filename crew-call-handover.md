@@ -15,6 +15,18 @@ The original brief centres on the brand system and homepage. The compact homepag
 - All 44 distinct root-relative destinations outside individual job pages from the saved live HTML remained present. The title, description, canonical and parsed Organization, WebSite and FAQPage data matched.
 - Next, compare the existing and compact homepages with new visitors using the same vacancies. Record what they understand after five seconds and whether they can find a recent Illinois engineering role, identify pay and reach the employer. Record errors and time separately. AI critique and browser checks cannot establish visitor preference or recognition.
 
+## Keyboard and zoom after fd156ef
+
+Chromium 156 on Linux, driven by Playwright with screenshot inspection. The isolated Next development preview used the branch job index, one temporary featured engineering placement and no connected backend. Anton and DM Sans are local. Remote Geist downloads failed and used fallback fonts.
+
+- At 1440 × 900, Enter opened Find work, ArrowDown advanced and Escape restored focus. At 720 × 450 and 320 × 450 the mobile menu opened and Escape restored focus. Tab reached search, community links, the field selector, job links, alerts and FAQ. Enter toggled the FAQ.
+- At 720 × 450 the unanswered analytics notice covered the focused field selector and promotion. The homepage now keeps that notice in normal flow during keyboard focus in the content or footer. Consent remains unanswered. The regression test checks the element under each focus centre through the filter.
+- At actual 200% browser zoom (720 × 406 CSS pixels, document width 720), the skip link reached main and the next Tab reached search. After the fix each focused control centre through the first FAQ was unobstructed. Space opened the FAQ. At 320 × 450 the document remained 320 pixels wide and no homepage animations were active during search focus with reduced motion enabled.
+- Engineering persisted through browser Back from both a featured and an ordinary listing. Submitting engineer and Illinois preserved the role and rendered 20 rows on page one. The signed-out Save dialog returned focus on Escape.
+- Seven selected public-a11y tests passed against this preview using system Chromium and a local test configuration without staging setup. They covered skip link, homepage axe serious/critical thresholds, focus visibility, search submission, separate save and title controls, detail actions and alerts. Invalid email failed native validation. Intercepted API responses exercised accessible error text and retry confirmation without subscribing anyone. ESLint passed on the changed spec. Earlier build and full-suite evidence remains historical.
+
+These checks do not establish WCAG conformance. Repeat with human keyboard users, reverse navigation, text-only enlargement, touch and screen readers, including the consent controls. Verify actual submissions on staging.
+
 ## Earlier evidence
 
 - The saved live baseline and the latest rendered homepage share the title, description, canonical, Organization, WebSite and FAQPage JSON. All recorded internal homepage destinations outside individual jobs remain. Ten historical job links rotated out. The preview includes sample records. Rankings and external social destinations remain unverified.

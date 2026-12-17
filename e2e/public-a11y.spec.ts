@@ -78,3 +78,54 @@ for (const path of [
     expect(blocking).toEqual([]);
   });
 }
+
+test("homepage keyboard focus clears the unanswered analytics notice", async ({ page }) => {
+  await page.setViewportSize({ width: 720, height: 406 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const notice = page.getByRole("dialog", { name: "Analytics" });
+  await expect(notice).toBeVisible();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+  const field = page.getByRole("combobox", { name: "Field of work" });
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press("Tab");
+    const focused = page.locator(":focus");
+    await expect(focused).toBeInViewport();
+    expect(await focused.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return element.contains(document.elementFromPoint(
+        rect.left + rect.width / 2, rect.top + rect.height / 2,
+      ));
+    })).toBe(true);
+    if (await field.evaluate((element) => element === document.activeElement)) break;
+  }
+  await expect(field).toBeFocused();
+  await expect(notice).toBeAttached();
+});
+
+test("homepage alerts expose validation, a server error and retry status", async ({ page }) => {
+  let requests = 0;
+  await page.route("**/api/alerts", (route) => {
+    requests++;
+    return route.fulfill(requests === 1
+      ? { status: 400, json: { error: "Check this address." } }
+      : { status: 200, json: {} });
+  });
+  await page.goto("/");
+  const email = page.getByRole("textbox", { name: "Email address" });
+  await email.fill("invalid");
+  await email.press("Enter");
+  expect(await email.evaluate((input: HTMLInputElement) => input.validity.typeMismatch)).toBe(true);
+  expect(requests).toBe(0);
+  await email.fill("reader@example.invalid");
+  await email.press("Enter");
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(email).toHaveAccessibleDescription("Check this address.");
+  await expect(page.getByRole("alert").filter({ hasText: "Check this address." })).toBeVisible();
+  await email.fill("retry@example.invalid");
+  await email.press("Enter");
+  await expect(page.getByRole("status").filter({ hasText: "Monday list" })).toBeVisible();
+  expect(requests).toBe(2);
+});

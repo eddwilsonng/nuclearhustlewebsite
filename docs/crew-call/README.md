@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The next task is to close the remaining homepage verification gaps in sections 24–25. Start with the manual keyboard and enlarged-text checks below.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. Stage 3 is in progress. The Chromium keyboard and 200% zoom pass is recorded below. Next, verify on real devices with assistive technology.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -29,7 +29,9 @@ Search and location filters (eebb785, fdc7483), job detail, account stars and Co
 
 ## Where to continue
 
-1. Check the current homepage using keyboard alone and at 200% zoom. Follow the skip link, menus, search, field filter, featured and ordinary job links, FAQ and alerts. Check focus visibility and order, clipping, reflow and return navigation. Record the browser, viewport and findings. Fix confirmed homepage issues and retest.
+**Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
+
+1. Repeat the homepage walkthrough on Safari with VoiceOver and Android with TalkBack. Check touch targets, text-only enlargement, announcement of results and errors, reverse tab order and the consent choices. Include an unaided human keyboard pass.
 2. Track remaining real-device, screen reader and independent visitor checks separately. The comparison exercise has been prepared. No participant results have been recorded. Do not substitute AI preferences for observed results.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
