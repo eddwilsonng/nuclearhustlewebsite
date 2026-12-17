@@ -1113,3 +1113,50 @@ body:has(.crew) .save-dialog a:hover {background:var(--signal);color:var(--ink)}
     padding-block: 15px;
   }
 }
+
+/* Compact homepage listings keep the full title above the pay range. */
+@media (min-width: 701px) {
+  .crew-home .crew-tools {
+    padding-block: 14px 10px;
+  }
+  .crew-home .crew-promotion {
+    padding-block: 9px;
+  }
+  .crew-home .crew-job {
+    grid-template-columns: 44px minmax(0, 1fr) fit-content(42%) auto;
+    gap: 1px 12px;
+    padding-block: 9px;
+    line-height: 1.28;
+  }
+  .crew-home .crew-mark {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 44px;
+    height: 44px;
+  }
+  .crew-home .crew-title {
+    display: contents;
+  }
+  .crew-home .crew-title strong {
+    grid-area: 1 / 2 / 2 / 4;
+    font-size: 20px;
+    margin: 0;
+  }
+  .crew-home .crew-title > span:last-child {
+    grid-area: 2 / 2;
+  }
+  .crew-home .crew-job .crew-location {
+    grid-area: 3 / 2 / 4 / 4;
+  }
+  .crew-home .crew-pay {
+    justify-self: end;
+  }
+  .crew-home .crew-job time {
+    grid-area: 1 / 4;
+    min-width: 72px;
+    text-align: right;
+  }
+  .crew-home .crew-job > svg {
+    grid-area: 2 / 4 / 4 / 5;
+    justify-self: end;
+  }
+}
