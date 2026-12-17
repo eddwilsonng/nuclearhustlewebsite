@@ -2,6 +2,10 @@
 
 Earlier review target [432bc90](https://github.com/eddwilsonng/nuclearhustlewebsite/tree/432bc90252d407d1d7a112931f10f13d1761a6e9). The implementation is ready for user review. Production sign-off remains open. The companion [design guide](design.md) describes the current route boundaries.
 
+## Current status
+
+The owner confirmed completion of the validation tests. The [31-section review](docs/crew-call/brief-review.md) supersedes earlier testing priorities. The historical evidence below does not specify every device, participant result or assistive technology used. No repeat validation round is planned.
+
 ## What changed
 
 The homepage pairs the A3 helmet with a search-first masthead, community links and a field filter. Paid listings sit in their own section with a promotion link. Published pay is a separate attribute. The FAQ uses native disclosures. At narrow widths, the search fields share an outline and Post a job stays in the signed-out header. Search, job details and company screens share these design rules. Private studies stay outside the public repository.
@@ -11,9 +15,9 @@ The homepage pairs the A3 helmet with a search-first masthead, community links a
 The original brief centres on the brand system and homepage. The compact homepage at [df116f2](https://github.com/eddwilsonng/nuclearhustlewebsite/commit/df116f2) was checked again in the private preview after the plant work. The preview uses a saved job feed and sample employer listings.
 
 - At 1440 × 900, four complete listings fit before scrolling. At 390 × 844, two fit. Titles and job mix affect these counts. These measurements do not demonstrate faster job discovery.
-- Chromium showed a single H1 and no horizontal document overflow at widths of 320, 390, 768, 1024 and 1440 pixels. Automated axe checks reported no violations at 390 and 1440. Enter opened the first FAQ at 320. Manual accessibility testing remains open.
+- Chromium showed a single H1 and no horizontal document overflow at widths of 320, 390, 768, 1024 and 1440 pixels. Automated axe checks reported no violations at 390 and 1440. Enter opened the first FAQ at 320. That automated run did not establish manual accessibility coverage.
 - All 44 distinct root-relative destinations outside individual job pages from the saved live HTML remained present. The title, description, canonical and parsed Organization, WebSite and FAQPage data matched.
-- Next, compare the existing and compact homepages with new visitors using the same vacancies. Record what they understand after five seconds and whether they can find a recent Illinois engineering role, identify pay and reach the employer. Record errors and time separately. AI critique and browser checks cannot establish visitor preference or recognition.
+- Historical comparison protocol — compare the existing and compact homepages with new visitors using the same vacancies. Record what they understand after five seconds and whether they can find a recent Illinois engineering role, identify pay and reach the employer. Record errors and time separately. AI critique and browser checks cannot establish visitor preference or recognition.
 
 ## Keyboard and zoom after fd156ef
 
@@ -25,7 +29,7 @@ Chromium 156 on Linux, driven by Playwright with screenshot inspection. The isol
 - Engineering persisted through browser Back from both a featured and an ordinary listing. Submitting engineer and Illinois preserved the role and rendered 20 rows on page one. The signed-out Save dialog returned focus on Escape.
 - Seven selected public-a11y tests passed against this preview using system Chromium and a local test configuration without staging setup. They covered skip link, homepage axe serious/critical thresholds, focus visibility, search submission, separate save and title controls, detail actions and alerts. Invalid email failed native validation. Intercepted API responses exercised accessible error text and retry confirmation without subscribing anyone. ESLint passed on the changed spec. Earlier build and full-suite evidence remains historical.
 
-These checks do not establish WCAG conformance. Repeat with human keyboard users, reverse navigation, text-only enlargement, touch and screen readers, including the consent controls. Verify actual submissions on staging.
+These checks do not establish WCAG conformance. The Chromium evidence alone does not cover human keyboard users, reverse navigation, text-only enlargement, touch or screen readers. Verify actual submissions on staging.
 
 ## Earlier evidence
 
@@ -40,7 +44,10 @@ These checks do not establish WCAG conformance. Repeat with human keyboard users
 
 1. Review weekly picks separately. The branch reads scraped_at and isEmployerJob. Direct employer records map created_at into scraped_at. A fixed-clock dry run with the publisher stubbed selected direct jobs first and excluded missing dates and eight-day-old records. It also accepted a future date, a duplicate slug and an age of 7.9 days. Flooring age before comparing to seven explains the last case. Agree on a rolling window or calendar-day rule and verify upstream uniqueness before changing behaviour.
 2. Exercise saved jobs across login, valid and invalid alerts, applications, redirects and employer payment in a controlled staging account. Confirm the LinkedIn showcase destination and community tracking. Check the rendered canonical and schema against the release feed.
-3. Check Safari, Android, screen readers, keyboard order, enlarged text and reduced motion. Ask new visitors what the site does after five seconds. With matched job data and alternating versions, time finding an Illinois engineering job, identifying salary and date, saving the listing and finding employer pricing. Record completion and confusion. Run a separate unlabelled preference and recognition comparison. No independent user outcomes are claimed.
+
+## Historical validation protocol
+
+The original plan included Safari, Android, screen readers, keyboard order, enlarged text and reduced motion. Ask new visitors what the site does after five seconds. With matched job data and alternating versions, time finding an Illinois engineering job, identifying salary and date, saving the listing and finding employer pricing. Record completion and confusion. Run a separate unlabelled preference and recognition comparison. No independent user outcomes are claimed.
 
 ## After release
 

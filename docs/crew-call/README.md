@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. Stage 3 is in progress. The Chromium keyboard and 200% zoom pass is recorded below. Next, verify on real devices with assistive technology.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. The [31-section review](brief-review.md) recommends closing the homepage design phase and selecting the next page family. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -13,7 +13,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 | Sections 1–13, 28 and 31 | Reviewed the existing live site and visual references, explored three interactive directions, compared desktop and mobile presentations and selected Crew Call. | Private A/B/C prototypes, screenshots, mascot studies and baseline remain in the separate creative archive. The selected [illustration and type files](../../public/crew) are on this branch. |
 | Sections 14–22 | Implemented the responsive homepage, search, community links, featured section, job rows, navigation, FAQ disclosures and design system. | [Homepage styles](../../src/app/crew.css), [components](../../src/components/home), commits 702f6f3 through f4a12be. |
 | Section 23 | Completed critique and iteration. Compared the existing site, Crew Call and a compact variant. Retained the hero and phone layout, tightened tablet and desktop rows. | 432bc90 and df116f2. The matched desktop sample went from two to four complete listings at 1440 × 900. |
-| Sections 24–25 | Compared metadata, schema and internal links. Ran responsive, automated accessibility, browser and local performance checks. The AI review measured layout. Independent visitor outcomes remain unknown. | [Recorded results and limitations](../../crew-call-handover.md), e731e2a and 7b1ca24. |
+| Sections 24–25 | Compared metadata, schema and internal links. Ran responsive, automated accessibility, browser and local performance checks. The AI review measured layout. The owner confirmed completion. Individual results are outside this record. | [Recorded results and limitations](../../crew-call-handover.md), e731e2a and 7b1ca24. |
 | Sections 26–30 | Documented design decisions, risks and measurement recommendations. Implementation stays on the design branch. Production sign-off is open. | [Design guide](../../design.md) and [handover](../../crew-call-handover.md). |
 
 ## Decisions to retain
@@ -31,8 +31,8 @@ Search and location filters (eebb785, fdc7483), job detail, account stars and Co
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Repeat the homepage walkthrough on Safari with VoiceOver and Android with TalkBack. Check touch targets, text-only enlargement, announcement of results and errors, reverse tab order and the consent choices. Include an unaided human keyboard pass.
-2. Track remaining real-device, screen reader and independent visitor checks separately. The comparison exercise has been prepared. No participant results have been recorded. Do not substitute AI preferences for observed results.
+1. Review the proposed state and role landing pages as the next design scope. The standalone outage redesign remains paused. No new page work has started.
+2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
 Update this record as work is verified. Keep the original brief unchanged. No merge or production deployment without explicit approval.
