@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. The [31-section review](brief-review.md) recommends closing the homepage design phase and selecting the next page family. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the state directory is ready for design review. Start with /jobs/illinois. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -27,11 +27,19 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 Search and location filters (eebb785, fdc7483), job detail, account stars and Copy link (153bc0a, fff2ca6), companies (7fe4b6b, 818e3e5) and plant directory and profiles (4108538, 91a3768) are implemented on this branch. The plant illustration has no vapour lines. Existing outage information remains on plant pages. The proposed standalone outage redesign is paused.
 
+## State directory milestone
+
+The [state template](../../src/app/jobs/%5Bstate%5D/page.tsx) reuses Crew Call search, A3, local role counts, featured placement and save controls. The location is prefilled. More jobs and Back to results retain the numbered directory URL. State-and-role, national role, discipline and outage templates are unchanged.
+
+- Compared Illinois before and after with the same preview feed. All 76 distinct root-relative anchor destinations, title, description, canonical and three JSON-LD blocks matched. Single-position metadata now uses singular wording.
+- Inspected Chromium captures of Illinois and North Carolina at 320, 390, 768, 1024 and 1440 pixels with no horizontal document overflow. Included the 320px District of Columbia case with one job. Illinois axe checks at 390 and 1440 reported no violations for the selected WCAG A/AA tags.
+- Both [state directory checks](../../e2e/state-directory.spec.ts) and the homepage keyboard obstruction regression passed. Changed TypeScript files passed ESLint and the project passed type checking. These were targeted development-preview checks with the branch feed and a sample featured placement. Signed-in persistence and release verification remain separate.
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review the proposed state and role landing pages as the next design scope. The standalone outage redesign remains paused. No new page work has started.
+1. Review Illinois alongside North Carolina and the existing Illinois engineering destination. Decide whether to extend the pattern to state-and-role and national role pages. The standalone outage redesign remains paused.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 

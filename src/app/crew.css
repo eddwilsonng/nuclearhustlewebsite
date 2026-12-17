@@ -1162,8 +1162,8 @@ body:has(.crew) .save-dialog a:hover {background:var(--signal);color:var(--ink)}
 }
 
 /* Keep the unanswered notice reachable after the footer without covering
-   keyboard focus as visitors move through the homepage. */
-body:has(.crew-home):has(main :focus-visible, footer :focus-visible)
+   keyboard focus as visitors move through home and state listings. */
+body:has(.crew-home, .state-board):has(main :focus-visible, footer :focus-visible)
   [aria-labelledby="analytics-title"] {
   position: static;
 }

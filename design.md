@@ -2,7 +2,7 @@
 
 ## Crew Call · Homepage and shared patterns
 
-The homepage, /jobs, /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs, /jobs/[state], /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -29,6 +29,12 @@ Use JobSearch on both the homepage and /jobs. Submit keywords and location toget
 Use the same location parameter for typed searches and the State dropdown. Selecting a state replaces the city query. Count matches using the job state slug, keeping role, company, salary and keyword constraints. Keep the state directory links in server-rendered HTML. State and state-plus-role searches with listings point to the corresponding directory canonical. Other filtered searches use noindex, follow. Preserve the numbered URLs for unfiltered results and the existing state sitemap.
 
 Use the compact amber search area, then show the result count and the first 20 matches. Numbered links start at a specific page. Load more appends the next group in place. Use a separate save control next to each listing and keep the job title linked to its detail page. Preserve state and role destinations below the results. For empty results, allow visitors to remove filters or sign up for the weekly digest.
+
+### State job directories
+
+On /jobs/[state], show the breadcrumb and state name above a search prefilled with the location. Editing the search leads to /jobs. Direct role links lead to the existing state and category pages. Keep role counts local to the state and exclude the catch-all category from that index. At 1000px and below, put the role links in a disclosure before the results and move other locations and hiring information after the list.
+
+Use the search board’s linked job rows and separate save buttons. Keep paid listings distinct. State directories retain cumulative pagination, so page two includes the first 40 jobs when available. Load more links to the next numbered URL without scrolling to the top. Back to results restores that URL when session storage is available. Keep alerts linked to the existing alerts page.
 
 ### Individual jobs
 

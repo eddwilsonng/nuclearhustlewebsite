@@ -1,0 +1,142 @@
+.state-path,
+.state-board .jb-heading a,
+.state-index a,
+.state-roles :is(a, summary) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+.state-path {
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.state-path a {
+  padding-block: 5px;
+}
+.state-board h1,
+.state-path {
+  max-width: 76%;
+}
+.state-board .jb-grid {
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+}
+.state-board .crew-results {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.state-related {
+  grid-area: 2 / 1;
+}
+.state-board .state-index h2 {
+  border-bottom: 2px solid;
+  padding-bottom: 14px;
+}
+.state-role-index h2 {
+  padding-top: 4px;
+}
+.state-role-index,
+.state-index nav,
+.state-index section {
+  margin-bottom: 36px;
+}
+.state-index a,
+.state-roles :is(a, summary) {
+  justify-content: space-between;
+  min-height: 44px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.state-index span,
+.state-roles span,
+.state-progress {
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.state-index section {
+  background: var(--signal);
+  padding: 22px;
+}
+.state-index section p {
+  margin: 14px 0;
+}
+.state-index section a {
+  border-block: 2px solid;
+}
+.state-board .jb-heading {
+  align-items: center;
+}
+.state-board .jb-heading a {
+  min-height: 44px;
+}
+.state-board :is(.jb-heading, .state-path, .state-index, .state-roles) a:hover,
+.state-board .jb-empty a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.state-progress {
+  margin-top: 26px;
+  text-align: center;
+}
+.state-board .jb-more {
+  width: fit-content;
+  margin-top: 14px;
+}
+.state-roles {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .state-board .jb-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .state-role-index {
+    display: none;
+  }
+  .state-board .state-index nav h2,
+  .state-board .state-index section h2,
+  .state-roles {
+    display: block;
+  }
+  .state-roles summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .state-roles summary::-webkit-details-marker {
+    display: none;
+  }
+  .state-roles[open] svg {
+    transform: rotate(180deg);
+  }
+  .jobs-board.state-board .crew-poster img {
+    top: 34px;
+  }
+  .state-board:has(.state-roles) .jb-grid {
+    padding-top: 4px;
+  }
+  .state-roles {
+    margin-bottom: 10px;
+  }
+  .state-board .jb-heading {
+    padding-bottom: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .state-path {
+    max-width: 100%;
+  }
+  .jobs-board.state-board .crew-poster img {
+    top: 56px;
+    height: 20vw;
+    max-height: 90px;
+  }
+  .jobs-board.state-board h1 {
+    max-width: 68%;
+    font-size: 7.65vw;
+    text-wrap: balance;
+    margin-bottom: 16px;
+  }
+}

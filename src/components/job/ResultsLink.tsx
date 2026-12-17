@@ -11,7 +11,7 @@ export function rememberResults(slug: string) {
   try {
     sessionStorage.setItem(
       "last-job-search",
-      JSON.stringify({ slug, search: window.location.search }),
+      JSON.stringify({ slug, path: window.location.pathname, search: window.location.search }),
     );
   } catch {
     // Storage may be disabled. The jobs directory remains available.
@@ -26,6 +26,8 @@ export function ResultsLink({ slug }: { slug: string }) {
         const entry = JSON.parse(
           sessionStorage.getItem("last-job-search") || "null",
         );
+        if (entry?.slug === slug && /^\/jobs\/[a-z-]+$/.test(entry.path))
+          return entry.path + (entry.search?.startsWith("?") ? entry.search : "");
         if (entry?.slug === slug && entry.search?.startsWith("?"))
           return "/jobs" + entry.search;
       } catch {
