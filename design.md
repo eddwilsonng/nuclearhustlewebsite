@@ -1,8 +1,8 @@
 # Nuclear Hustle Design
 
-## Crew Call · Homepage, search, jobs and companies
+## Crew Call · Homepage and shared patterns
 
-The homepage, /jobs, /job/[slug], /companies and /companies/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs, /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -43,6 +43,8 @@ Use an outlined star for Save and a filled star for Saved, with the pressed stat
 Keep Copy link below the desktop actions and after the mobile facts. Copy the canonical job URL and offer manual selection when clipboard access fails. Leave social promotion to the community links elsewhere on the site.
 
 ### Homepage details
+
+Above 700px, use the compact rows only on the homepage. Give the 20px title its own line, align disclosed pay beside the employer and leave location and field together below. Allow long names to wrap. Keep the 44px mark and 9px vertical padding. On phones retain the larger gaps between listings.
 
 At 700px and below, group the two 16px search inputs within one outline. Keep each label independently focusable through its input with a visible inset ring. Preserve the separate full-width submit button and the community links. Above 900px add the verbs Join and Follow. Keep the masthead illustration clear of the title and controls.
 
