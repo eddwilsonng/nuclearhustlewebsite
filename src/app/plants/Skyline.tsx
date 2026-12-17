@@ -16,7 +16,7 @@ export function Skyline() {
       />
       <path d="M214 140v-32a32 32 0 0 1 64 0v32zm70 0V99h18v41M16 136h310v7H16z" />
       <path
-        d="M222 130v-21q0-21 22-25M25 90h26M7 102h33M73 34h53q12 0 15-8h31q14 0 20-10h37m-142 6h36m50 32h33q13 0 17-9h48"
+        d="M222 130v-21q0-21 22-25M25 90h26M7 102h33"
         fill="none"
         stroke="currentColor"
         strokeWidth="5"
