@@ -26,7 +26,7 @@ export function ResultsLink({ slug }: { slug: string }) {
         const entry = JSON.parse(
           sessionStorage.getItem("last-job-search") || "null",
         );
-        if (entry?.slug === slug && /^\/jobs\/[a-z-]+$/.test(entry.path))
+        if (entry?.slug === slug && /^\/jobs(?:\/[a-z-]+){1,3}$/.test(entry.path))
           return entry.path + (entry.search?.startsWith("?") ? entry.search : "");
         if (entry?.slug === slug && entry.search?.startsWith("?"))
           return "/jobs" + entry.search;

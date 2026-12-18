@@ -140,3 +140,15 @@
     margin-bottom: 16px;
   }
 }
+
+/* Dates need their natural width beside long titles and the save control. */
+@media (min-width: 701px) {
+  .state-board .jb-row .crew-job {
+    grid-template-columns: 56px minmax(0, 1fr) fit-content(40%) max-content;
+  }
+}
+.state-board .jb-heading .directory-alert {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+}

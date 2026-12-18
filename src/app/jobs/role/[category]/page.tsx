@@ -1,7 +1,5 @@
 import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
-import Link from 'next/link';
-import { Suspense } from 'react';
 import {
   getAllJobsByCategory,
   getAllActiveStates,
@@ -10,29 +8,15 @@ import {
   getAllCompanies,
 } from '@/lib/data/employer';
 import { getCategoryInfo, getAllCategories, JobCategory } from '@/lib/categorize';
-import { CategoryJobsList } from '@/components/CategoryJobsList';
-import { FilterChip } from '@/components/FilterChip';
-import { JobAlertForm } from '@/components/JobAlertForm';
-import { Sidebar, SidebarSection, SidebarNavList, SidebarCTA } from '@/components/sidebar/Sidebar';
-import {
-  BrowsePageHeader,
-  BrowseBreadcrumb,
-  BrowseBreadcrumbLink,
-  BrowseBreadcrumbCurrent,
-  BrowseLabel,
-  BrowseTitle,
-  BrowseMeta,
-  BrowseDescription,
-  BrowseAlertLink,
-} from '@/components/BrowsePageHeader';
 import { generateCategoryPageSchema, generateBreadcrumbSchema } from '@/lib/seo/schema';
 import { buildJobsPaginationMetadata } from '@/lib/jobs/paginationMetadata';
 import { getTotalPages, parsePageParam, buildJobsPageUrl } from '@/lib/jobs/pagination';
-import { JOB_ALERTS_HREF, POST_JOB_HREF } from "@/components/site-nav";
+
+import { CategoryJobsList, type DirectoryQuery } from '@/components/CategoryJobsList';
 
 interface PageProps {
   params: Promise<{ category: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<DirectoryQuery>;
 }
 
 export async function generateStaticParams() {
@@ -52,7 +36,7 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   const jobs = await getAllJobsByCategory(category as JobCategory);
   const basePath = `/jobs/role/${category}`;
 
-  return buildJobsPaginationMetadata({
+  const metadata = buildJobsPaginationMetadata({
     pageParam,
     totalJobs: jobs.length,
     basePath,
@@ -63,6 +47,10 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
     pagedDescription: (page, totalPages, totalJobs) =>
       `Page ${page} of ${totalPages} — ${totalJobs} nuclear ${categoryInfo.name.toLowerCase()} jobs across the US.`,
   });
+  const { q, location, sort } = await searchParams;
+  return q || location || sort
+    ? { ...metadata, alternates: null, robots: { index: false, follow: true } }
+    : metadata;
 }
 
 export default async function CategoryPage({ params, searchParams }: PageProps) {
@@ -75,20 +63,6 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   if (!allCategories.includes(category as JobCategory)) notFound();
 
   const jobs = await getAllJobsByCategory(category as JobCategory);
-  // CategoryJobsList is a client component, so anything passed to it is
-  // serialized into the page HTML. Strip the heavy description fields (not used
-  // by listing cards, which need `state` for filtering so toJobListItem won't
-  // fit) to keep paginated category pages well under Google's 2MB indexing
-  // limit — full descriptions only belong on the job detail page.
-  const listJobs = jobs.map((j) => {
-    const copy = { ...j };
-    if (!copy.skills && copy.structured_description?.skills) {
-      copy.skills = copy.structured_description.skills;
-    }
-    delete copy.description;
-    delete copy.structured_description;
-    return copy;
-  });
   const basePath = `/jobs/role/${category}`;
   const totalPages = getTotalPages(jobs.length);
 
@@ -126,7 +100,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
   ]);
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
@@ -136,118 +110,23 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbData) }}
       />
 
-      <BrowsePageHeader>
-        <BrowseBreadcrumb>
-          <BrowseBreadcrumbLink href="/">Home</BrowseBreadcrumbLink>
-          <span aria-hidden="true">/</span>
-          <BrowseBreadcrumbLink href="/jobs">Jobs</BrowseBreadcrumbLink>
-          <span aria-hidden="true">/</span>
-          <BrowseBreadcrumbCurrent>{categoryInfo.name}</BrowseBreadcrumbCurrent>
-        </BrowseBreadcrumb>
-
-        <BrowseLabel>Role</BrowseLabel>
-        <BrowseTitle>Nuclear {categoryInfo.name} jobs</BrowseTitle>
-
-        <div className="flex flex-wrap items-center gap-4 mb-3">
-          <BrowseMeta>
-            <strong>{jobs.length}</strong> open position{jobs.length !== 1 ? 's' : ''}
-            {totalPages > 1 && (
-              <>
-                <span className="text-muted mx-2" aria-hidden="true">/</span>
-                <span>Page {page} of {totalPages}</span>
-              </>
-            )}
-          </BrowseMeta>
-          {jobs.length > 0 && (
-            <BrowseAlertLink href={JOB_ALERTS_HREF}>
-              ★ Get {categoryInfo.name} job alerts →
-            </BrowseAlertLink>
-          )}
-        </div>
-
-        {categoryInfo.description && (
-          <BrowseDescription>{categoryInfo.description}</BrowseDescription>
-        )}
-      </BrowsePageHeader>
-
-      {/* Engineering discipline sub-nav */}
-      {engineeringDisciplines.length > 0 && (
-        <div className="border-b border-rule">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-6 py-4">
-            <span className="mr-1 font-mono text-xs uppercase tracking-widest text-secondary">
-              Discipline
-            </span>
-            {engineeringDisciplines.map(({ slug, name, count }) => (
-              <FilterChip key={slug} href={`/jobs/role/engineering/${slug}`} count={count}>
-                {name}
-              </FilterChip>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="grid lg:grid-cols-4 gap-12">
-
-          {/* Job list with sorting/filtering */}
-          <div className="lg:col-span-3">
-            {jobs.length > 0 ? (
-              <Suspense
-                fallback={
-                  <div className="border border-rule p-10 text-center">
-                    <p className="font-sans text-sm text-secondary">Loading jobs…</p>
-                  </div>
-                }
-              >
-                <CategoryJobsList
-                  jobs={listJobs}
-                  categoryName={categoryInfo.name}
-                  hideCategory
-                  initialPage={page}
-                  basePath={basePath}
-                />
-              </Suspense>
-            ) : (
-              <div className="border border-rule p-10 text-center">
-                <p className="mb-2 font-sans text-base text-ink">
-                  No {categoryInfo.name.toLowerCase()} jobs currently listed.
-                </p>
-                <p className="mb-6 font-sans text-sm text-secondary">
-                  New roles are added daily — get notified the moment one is posted.
-                </p>
-                <div className="mb-4 flex justify-center">
-                  <JobAlertForm />
-                </div>
-                <Link
-                  href="/jobs"
-                  className="font-sans text-sm text-secondary underline underline-offset-2 hover:text-ink"
-                >
-                  Or browse all jobs →
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <Sidebar>
-            <SidebarSection label="Other roles" footerHref="/jobs" footerLabel="All jobs →">
-              <SidebarNavList
-                items={activeCategories.map(({ category: cat, name, count }) => ({
-                  href: `/jobs/role/${cat}`,
-                  label: name,
-                  count,
-                }))}
-              />
-            </SidebarSection>
-
-            <SidebarCTA
-              label="Hiring?"
-              body={`Post a ${categoryInfo.name.toLowerCase()} role and reach qualified nuclear professionals.`}
-              href={POST_JOB_HREF}
-            />
-          </Sidebar>
-        </div>
-      </div>
-    </div>
+      <CategoryJobsList
+        jobs={jobs}
+        basePath={basePath}
+        query={await searchParams}
+        page={page}
+        title={`Nuclear ${categoryInfo.name} jobs`}
+        current={categoryInfo.name}
+        description={categoryInfo.description}
+        groups={[
+          { title: 'Disciplines', items: engineeringDisciplines.map(({ slug, name, count }) => ({
+            href: '/jobs/role/engineering/' + slug, name, count,
+          })) },
+          { title: 'Other roles', items: activeCategories.map(({ category, name, count }) => ({
+            href: '/jobs/role/' + category, name, count,
+          })), more: { href: '/jobs', name: 'All jobs' } },
+        ]}
+      />
+    </>
   );
 }

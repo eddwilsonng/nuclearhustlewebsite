@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getAllStateSlugs, toJobListItem } from '@/lib/data/static';
+import { getAllStateSlugs } from '@/lib/data/static';
 import {
   getAllJobsByState,
   getAllActiveCategoriesByState,
@@ -11,17 +11,15 @@ import {
 import { getStateBySlug } from '@/lib/states';
 import { JobSearch } from '@/components/home/JobSearch';
 import { JobAlertForm } from '@/components/JobAlertForm';
-import { ArrowRight, Bell, ChevronDown, Star } from 'lucide-react';
-import { getCategoryInfo } from '@/lib/categorize';
-import { isLiveFeatured } from '@/lib/jobs/sort';
-import { StateJobRow } from './StateJobRow';
+import { ArrowRight, ChevronDown } from 'lucide-react';
+import { DirectoryResults } from '../DirectoryResults';
 import '../../crew.css';
 import '../jobs.css';
 import './state.css';
 import { buildJobsPaginationMetadata } from '@/lib/jobs/paginationMetadata';
-import { getVisibleCount, getPageNavItems, JOBS_PAGE_SIZE, getTotalPages, parsePageParam, buildJobsPageUrl } from '@/lib/jobs/pagination';
+import { getTotalPages, parsePageParam, buildJobsPageUrl } from '@/lib/jobs/pagination';
 import { generateBreadcrumbSchema } from '@/lib/seo/schema';
-import { JOB_ALERTS_HREF, POST_JOB_HREF } from "@/components/site-nav";
+import { POST_JOB_HREF } from "@/components/site-nav";
 
 interface PageProps {
   params: Promise<{ state: string }>;
@@ -65,19 +63,6 @@ export default async function StatePage({ params, searchParams }: PageProps) {
   if (!stateInfo) notFound();
 
   const jobs = await getAllJobsByState(state);
-  const visible = jobs.slice(0, getVisibleCount(page));
-  const now = new Date();
-  const featured = visible.filter(job => isLiveFeatured(job, now));
-  const ordinary = visible.filter(job => !isLiveFeatured(job, now));
-  const renderRow = (job: typeof jobs[number]) => (
-    <StateJobRow
-      key={job.slug}
-      job={toJobListItem(job)}
-      logo={job.company.logo_url}
-      field={job.category === 'other' ? undefined : getCategoryInfo(job.category).name}
-      featured={isLiveFeatured(job, now)}
-    />
-  );
   const basePath = `/jobs/${state}`;
   const totalPages = getTotalPages(jobs.length);
 
@@ -142,45 +127,13 @@ export default async function StatePage({ params, searchParams }: PageProps) {
               {roles}
             </details>
           )}
-          <div className="jb-heading">
-            <h2>{jobs.length.toLocaleString('en-US')} {jobs.length === 1 ? 'job' : 'jobs'}</h2>
-            <Link href={JOB_ALERTS_HREF}><Bell size={17} aria-hidden /> Get job alerts</Link>
-          </div>
-          {!!featured.length && (
-            <section className="crew-spotlight">
-              <div className="crew-promotion">
-                <h3><Star size={19} fill="currentColor" aria-hidden /> Featured jobs</h3>
-                <Link href="/pricing">Feature a job</Link>
-              </div>
-              <ul>{featured.map(renderRow)}</ul>
-            </section>
-          )}
-          <ul aria-label="Latest jobs">{ordinary.map(renderRow)}</ul>
+          <DirectoryResults jobs={jobs} page={page} basePath={basePath} />
           {!jobs.length && (
             <div className="jb-empty">
               <h3>No jobs currently listed in {stateInfo.name}.</h3>
               <p>Get the Monday job digest or <Link href="/jobs">browse all jobs</Link>.</p>
               <JobAlertForm />
             </div>
-          )}
-          {totalPages > 1 && (
-            <>
-              <p className="state-progress" aria-live="polite">
-                Showing {visible.length} of {jobs.length} jobs · Page {page} of {totalPages}
-              </p>
-              {page < totalPages && (
-                <Link className="crew-action jb-more" scroll={false} prefetch={false}
-                  href={buildJobsPageUrl(basePath, page + 1)}>
-                  Load {Math.min(jobs.length - visible.length, JOBS_PAGE_SIZE)} more jobs
-                </Link>
-              )}
-              <nav className="jb-pages" aria-label="Job listing pages">
-                {getPageNavItems(page, totalPages).map((n, i) => n ? (
-                  <Link key={n} prefetch={false} href={buildJobsPageUrl(basePath, n)}
-                    aria-current={page === n ? 'page' : undefined}>{n}</Link>
-                ) : <span key={'gap' + i}>…</span>)}
-              </nav>
-            </>
           )}
         </section>
 

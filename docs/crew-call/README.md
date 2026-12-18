@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the state directory is ready for design review. Start with /jobs/illinois. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. Start with /jobs/role/engineering. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -29,17 +29,26 @@ Search and location filters (eebb785, fdc7483), job detail, account stars and Co
 
 ## State directory milestone
 
-The [state template](../../src/app/jobs/%5Bstate%5D/page.tsx) reuses Crew Call search, A3, local role counts, featured placement and save controls. The location is prefilled. More jobs and Back to results retain the numbered directory URL. State-and-role, national role, discipline and outage templates are unchanged.
+The [state template](../../src/app/jobs/%5Bstate%5D/page.tsx) reuses Crew Call search, A3, local role counts, featured placement and save controls. The location is prefilled. More jobs and Back to results retain the numbered directory URL. That milestone left state-and-role, national role, discipline and outage templates unchanged.
 
 - Compared Illinois before and after with the same preview feed. All 76 distinct root-relative anchor destinations, title, description, canonical and three JSON-LD blocks matched. Single-position metadata now uses singular wording.
 - Inspected Chromium captures of Illinois and North Carolina at 320, 390, 768, 1024 and 1440 pixels with no horizontal document overflow. Included the 320px District of Columbia case with one job. Illinois axe checks at 390 and 1440 reported no violations for the selected WCAG A/AA tags.
 - Both [state directory checks](../../e2e/state-directory.spec.ts) and the homepage keyboard obstruction regression passed. Changed TypeScript files passed ESLint and the project passed type checking. These were targeted development-preview checks with the branch feed and a sample featured placement. Signed-in persistence and release verification remain separate.
 
+## Role directory milestone
+
+The [directory layout](../../src/components/CategoryJobsList.tsx) now shares [server-rendered results](../../src/app/jobs/DirectoryResults.tsx) with state pages. Keyword search stays within each role or discipline. State, sort and pagination choices survive returning from job details. The three templates retain their existing route validation, canonical paths and schema generators. Filtered variants request noindex, follow.
+
+- Compared the same preview feed before and after. Engineering retained all 67 internal anchor destinations, Illinois engineering all 76 and mechanical engineering all 65. Their titles, descriptions, canonical URLs and JSON-LD blocks matched. The unfiltered engineering development HTML dropped from about 1.22 MB to 0.28 MB by passing only visible rows to client components. Production performance remains unmeasured.
+- Checked all three plus the empty District of Columbia health physics directory at 320, 390, 768, 1024 and 1440 CSS pixels in Chromium. No horizontal document overflow. Reserved space for dates beside long job titles and used a labelled alerts icon on the narrowest phones.
+- [Role tests](../../e2e/role-directory.spec.ts) cover the Illinois engineering filter, A–Z, pagination, return from details, mobile discipline navigation, empty search recovery and cross-links. The state directory tests cover the shared results. Preview uses the saved feed and a sample featured job.
+- All five role and state browser tests passed in the development preview. The selected WCAG A and AA axe checks reported no violations on Engineering and Mechanical at 390px and Illinois Engineering at 1440px. TypeScript and changed-file ESLint passed.
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review Illinois alongside North Carolina and the existing Illinois engineering destination. Decide whether to extend the pattern to state-and-role and national role pages. The standalone outage redesign remains paused.
+1. Review /jobs/role/engineering, /jobs/illinois/engineering and /jobs/role/engineering/mechanical-engineering. The standalone outage redesign remains paused pending a separate design decision.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 

@@ -1,155 +1,142 @@
-'use client';
-
-import { useState, useMemo } from 'react';
-import type { JobWithCompany } from '@/lib/types';
-import { toJobListItem } from '@/lib/jobUtils';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { getStateBySlug } from '@/lib/states';
-import { cn } from '@/lib/cn';
-import { PaginatedJobResults } from './PaginatedJobResults';
-import { isLiveFeatured, orderByFeaturedThenNewest } from '@/lib/jobs/sort';
+import { isLiveFeatured } from '@/lib/jobs/sort';
+import { getTotalPages } from '@/lib/jobs/pagination';
+import type { JobWithCompany } from '@/lib/types';
+import { DirectoryResults } from '@/app/jobs/DirectoryResults';
+import { DirectorySearch, DirectorySort } from './DirectoryControls';
 import { JobAlertForm } from './JobAlertForm';
+import { POST_JOB_HREF } from './site-nav';
+import '@/app/crew.css';
+import '@/app/jobs/jobs.css';
+import '@/app/jobs/[state]/state.css';
+import '@/app/jobs/role-directory.css';
 
-type SortOption = 'recent' | 'featured' | 'alphabetical';
+export type DirectoryQuery = { page?: string; q?: string; sort?: string; location?: string };
+type Destination = { href: string; name: string };
+type Group = { title: string; items: (Destination & { count: number })[]; more?: Destination };
 
-interface CategoryJobsListProps {
-  jobs: JobWithCompany[];
-  categoryName: string;
-  hideCategory?: boolean;
-  initialPage?: number;
-  basePath: string;
+function links({ items, more }: Group) {
+  return (
+    <>
+      {items.map(({ name, href, count }) => (
+        <Link key={href} href={href} prefetch={false}>{name} <span>{count}</span></Link>
+      ))}
+      {more && <Link href={more.href}>{more.name} <ArrowRight size={18} aria-hidden /></Link>}
+    </>
+  );
 }
 
 export function CategoryJobsList({
-  jobs,
-  categoryName,
-  hideCategory,
-  initialPage = 1,
-  basePath,
-}: CategoryJobsListProps) {
-  const [sortBy, setSortBy] = useState<SortOption>('recent');
-  const [selectedState, setSelectedState] = useState<string | null>(null);
+  jobs, basePath, page, query, title, parent, current, description, fixedState, groups,
+}: {
+  jobs: JobWithCompany[];
+  basePath: string;
+  page: number;
+  query: DirectoryQuery;
+  title: string;
+  parent?: Destination;
+  current: string;
+  description?: string;
+  fixedState?: string;
+  groups: Group[];
+}) {
+  const q = typeof query.q === 'string' ? query.q.trim() : '';
+  const term = q.toLowerCase();
+  const matches = jobs.filter(job => !term || [job.title, job.company.name, job.location]
+    .some(text => text.toLowerCase().includes(term)));
+  const counts = new Map<string, number>();
+  for (const job of matches) {
+    if (job.state) counts.set(job.state, (counts.get(job.state) || 0) + 1);
+  }
 
-  // Derive state options from THIS list's jobs so the count matches what
-  // filtering actually returns (e.g. engineering∩Illinois, not all-Illinois).
-  const allStates = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const job of jobs) {
-      if (job.state) counts.set(job.state, (counts.get(job.state) || 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .map(([slug, count]) => ({ state: getStateBySlug(slug)!, count }))
-      .filter((s) => s.state)
-      .sort((a, b) => b.count - a.count);
-  }, [jobs]);
+  const filters: Record<string, string> = {};
+  if (q) filters.q = q;
+  if (!fixedState && typeof query.location === 'string' && getStateBySlug(query.location)) {
+    filters.location = query.location;
+    if (!counts.has(query.location)) counts.set(query.location, 0);
+  }
+  const states = Array.from(counts, ([slug, count]) => ({
+    slug, name: getStateBySlug(slug)?.name || slug, count,
+  })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
-  const filteredJobs = useMemo(
-    () => (selectedState ? jobs.filter((j) => j.state === selectedState) : jobs),
-    [jobs, selectedState]
-  );
-
-  const sortedJobs = useMemo(() => {
+  const results = matches.filter(job => !filters.location || job.state === filters.location);
+  // DirectoryResults always separates paid placements, including in A–Z order.
+  if (query.sort === 'alphabetical' || query.sort === 'featured') filters.sort = query.sort;
+  if (filters.sort === 'alphabetical') {
     const now = new Date();
-    const copy = [...filteredJobs];
-    switch (sortBy) {
-      case 'alphabetical':
-        return copy.sort((a, b) => {
-          const featured = Number(isLiveFeatured(b, now)) - Number(isLiveFeatured(a, now));
-          if (featured !== 0) return featured;
-          return a.title.localeCompare(b.title);
-        });
-      case 'featured':
-      case 'recent':
-      default:
-        return orderByFeaturedThenNewest(copy, now);
-    }
-  }, [filteredJobs, sortBy]);
-
-  const listItems = useMemo(
-    () => sortedJobs.map(toJobListItem),
-    [sortedJobs]
-  );
-
-  const resetKey = `${sortBy}|${selectedState ?? ''}`;
-  const selectedStateName = allStates.find((s) => s.state.slug === selectedState)?.state.name;
+    results.sort((a, b) =>
+      Number(isLiveFeatured(b, now)) - Number(isLiveFeatured(a, now)) ||
+      a.title.localeCompare(b.title)
+    );
+  }
+  const [primary, ...related] = groups.filter(group => group.items.length || group.more);
 
   return (
-    <div>
-      <div className="mb-6 flex flex-col gap-3 border-b border-rule pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="inline-flex items-center gap-3">
-          <span className="font-mono text-xs uppercase tracking-widest text-muted">
-            Sort
-          </span>
-          <div
-            role="group"
-            aria-label="Sort jobs"
-            className="inline-flex border border-control"
-          >
-            {(['recent', 'featured', 'alphabetical'] as const).map((option, i) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={sortBy === option}
-                onClick={() => setSortBy(option)}
-                className={cn(
-                  'min-h-9 px-3 py-1.5 font-sans text-sm transition-colors',
-                  i > 0 && 'border-l border-control',
-                  sortBy === option
-                    ? 'bg-ink text-inverse-ink'
-                    : 'text-secondary hover:bg-surface hover:text-ink',
-                )}
-              >
-                {option === 'recent' ? 'Recent' : option === 'featured' ? 'Featured' : 'A–Z'}
-              </button>
-            ))}
+    <div className="crew jobs-board state-board role-board">
+      <section className="crew-poster" aria-label="Search this directory">
+        <div className="crew-wrap">
+          <nav aria-label="Breadcrumb" className="state-path">
+            <Link href="/">Home</Link> / <Link href="/jobs">Jobs</Link> /
+            {parent && <><Link href={parent.href}>{parent.name}</Link> /</>}
+            <span aria-current="page">{current}</span>
+          </nav>
+          <div className="role-title">
+            <h1>{title}</h1>
+            <Image src="/crew/helmet.svg" alt="" width={480} height={360} unoptimized priority />
           </div>
+          {description && <p>{description}</p>}
+          <DirectorySearch key={basePath} path={basePath}
+            filters={filters} states={states} fixed={!!fixedState} />
         </div>
-
-        {allStates.length > 0 && (
-          <div className="inline-flex items-center gap-3">
-            <label
-              htmlFor="state-filter"
-              className="font-mono text-xs uppercase tracking-widest text-muted"
-            >
-              State
-            </label>
-            <select
-              id="state-filter"
-              value={selectedState ?? ''}
-              onChange={(e) => setSelectedState(e.target.value || null)}
-              className="min-h-9 border border-control bg-raised px-3 py-1.5 font-sans text-sm text-ink"
-            >
-              <option value="">All states ({jobs.length})</option>
-              {allStates.map(({ state, count }) => (
-                <option key={state.slug} value={state.slug}>
-                  {state.name} ({count})
-                </option>
-              ))}
-            </select>
-          </div>
+      </section>
+      <div className="crew-wrap jb-grid">
+        {primary && (
+          <nav className="state-index state-role-index" aria-label={primary.title}>
+            <h2>{primary.title}</h2>
+            {links(primary)}
+          </nav>
         )}
+        <section className="crew-results" aria-label="Job listings">
+          {primary && (
+            <details className="state-roles">
+              <summary>{primary.title} <ChevronDown size={18} aria-hidden /></summary>
+              {links(primary)}
+            </details>
+          )}
+          {(q || filters.location) && (
+            <div className="role-applied">
+              <span>{[q, getStateBySlug(filters.location || '')?.name].filter(Boolean).join(' · ')}</span>
+              <Link href={basePath} scroll={false}>Clear filters</Link>
+            </div>
+          )}
+          <DirectoryResults jobs={results} page={Math.min(page, getTotalPages(results.length))}
+            basePath={basePath} filters={filters} hideField
+            controls={<DirectorySort path={basePath} filters={filters} />} />
+          {!results.length && (
+            <div className="jb-empty">
+              <h3>{jobs.length ? 'No matching jobs' : 'No openings right now'}</h3>
+              <p>Try <Link href={parent?.href || '/jobs'}>{parent?.name || 'all jobs'}</Link> or get the Monday digest.</p>
+              <JobAlertForm />
+            </div>
+          )}
+        </section>
+        <aside className="state-index state-related">
+          {related.map(group => (
+            <nav key={group.title} aria-label={group.title}>
+              <h2>{group.title}</h2>
+              {links(group)}
+            </nav>
+          ))}
+          <section>
+            <h2>Hiring{fixedState && ' in ' + fixedState}?</h2>
+            <p>Reach nuclear professionals looking for their next role.</p>
+            <Link href={POST_JOB_HREF}>Post a job <ArrowRight size={18} aria-hidden /></Link>
+          </section>
+        </aside>
       </div>
-
-      {sortedJobs.length > 0 ? (
-        <PaginatedJobResults
-          jobs={listItems}
-          initialPage={initialPage}
-          basePath={basePath}
-          hideCategory={hideCategory}
-          resetKey={resetKey}
-        />
-      ) : (
-        <div className="border border-rule p-10 text-center">
-          <p className="mb-2 font-sans text-base text-ink">
-            No {categoryName.toLowerCase()} jobs found{selectedStateName ? ` in ${selectedStateName}` : ''}.
-          </p>
-          <p className="mb-6 font-sans text-sm text-secondary">
-            New roles are added daily — get notified the moment one is posted.
-          </p>
-          <div className="flex justify-center">
-            <JobAlertForm />
-          </div>
-        </div>
-      )}
     </div>
   );
 }

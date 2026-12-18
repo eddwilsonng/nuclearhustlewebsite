@@ -2,7 +2,7 @@
 
 ## Crew Call · Homepage and shared patterns
 
-The homepage, /jobs, /jobs/[state], /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs and its state, role, state-and-role and discipline directories, /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -35,6 +35,12 @@ Use the compact amber search area, then show the result count and the first 20 m
 On /jobs/[state], show the breadcrumb and state name above a search prefilled with the location. Editing the search leads to /jobs. Direct role links lead to the existing state and category pages. Keep role counts local to the state and exclude the catch-all category from that index. At 1000px and below, put the role links in a disclosure before the results and move other locations and hiring information after the list.
 
 Use the search board’s linked job rows and separate save buttons. Keep paid listings distinct. State directories retain cumulative pagination, so page two includes the first 40 jobs when available. Load more links to the next numbered URL without scrolling to the top. Back to results restores that URL when session storage is available. Keep alerts linked to the existing alerts page.
+
+### Role and engineering discipline directories
+
+Keep the directory title, description where supplied and breadcrumb in the amber masthead. A title or company search stays within the current directory. On national role and discipline pages the state selector counts matches within that scope. The state-and-role page already specifies a location, so it only needs a keyword field. Show disciplines first on Engineering, peer disciplines on a specialty page and related local roles on a state-and-role page. Use a disclosure above the results at 1000px and below.
+
+Share the state directory results and cumulative pagination. Keep the job count, sort control and alerts together. Below 381px use a labelled bell button-style link. Recent and Featured retain the existing featured-first ordering. A–Z orders each group by title. Keep the keyword, state and sort in the URL through Load more and Back to results. Clear filters returns to the same directory. Keep the original canonical on unfiltered numbered pages and mark filtered views noindex, follow.
 
 ### Individual jobs
 

@@ -1,0 +1,92 @@
+.role-board .role-title h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  margin-bottom: 16px;
+}
+.role-board .crew-poster p {
+  max-width: 74%;
+  font-size: 17px;
+  line-height: 1.4;
+  margin: -4px 0 18px;
+}
+.role-board .crew-poster select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.role-sort {
+  margin-right: auto;
+  border: 1px solid;
+  border-radius: 30px;
+  padding: 0 12px;
+  min-height: 44px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.role-board .jb-heading {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.role-applied {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.role-applied a {
+  flex-shrink: 0;
+  text-decoration: underline;
+  font-weight: 700;
+}
+.role-board .state-index h2 {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+@media (min-width: 701px) {
+  .role-board .crew-poster form.role-fixed {
+    grid-template-columns: 1fr auto;
+  }
+}
+@media (max-width: 1000px) {
+  .role-title {
+    position: relative;
+  }
+  .role-board.jobs-board .role-title img {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 21%;
+    height: auto;
+    max-height: 100%;
+  }
+  .role-board .crew-poster p {
+    max-width: none;
+    font-size: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .role-board .role-title h1 {
+    max-width: 74%;
+  }
+  .role-board .jb-heading {
+    gap: 6px;
+  }
+  .role-board .jb-heading a,
+  .role-sort {
+    font-size: 14px;
+    gap: 4px;
+  }
+}
+@media (max-width: 380px) {
+  .role-board.state-board .jb-heading .directory-alert {
+    display: none;
+  }
+  .role-board .jb-heading a {
+    justify-content: center;
+    width: 44px;
+    border-radius: 50%;
+    background: var(--signal);
+  }
+}
