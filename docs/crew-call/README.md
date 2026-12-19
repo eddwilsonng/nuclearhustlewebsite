@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. Start with /jobs/role/engineering. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. Next, compare three private outage prototypes. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -25,7 +25,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Later work outside the homepage brief
 
-Search and location filters (eebb785, fdc7483), job detail, account stars and Copy link (153bc0a, fff2ca6), companies (7fe4b6b, 818e3e5) and plant directory and profiles (4108538, 91a3768) are implemented on this branch. The plant illustration has no vapour lines. Existing outage information remains on plant pages. The proposed standalone outage redesign is paused.
+Search and location filters (eebb785, fdc7483), job detail, account stars and Copy link (153bc0a, fff2ca6), companies (7fe4b6b, 818e3e5) and plant directory and profiles (4108538, 91a3768) are implemented on this branch. The plant illustration has no vapour lines. Existing outage information remains on plant pages. The standalone outage page remains unchanged during research.
 
 ## State directory milestone
 
@@ -44,11 +44,15 @@ The [directory layout](../../src/components/CategoryJobsList.tsx) now shares [se
 - [Role tests](../../e2e/role-directory.spec.ts) cover the Illinois engineering filter, A–Z, pagination, return from details, mobile discipline navigation, empty search recovery and cross-links. The state directory tests cover the shared results. Preview uses the saved feed and a sample featured job.
 - All five role and state browser tests passed in the development preview. The selected WCAG A and AA axe checks reported no violations on Engineering and Mechanical at 390px and Illinois Engineering at 1440px. TypeScript and changed-file ESLint passed.
 
+## Outage research milestone
+
+The [product audit](outage-audit.md) records four Chromium widths, the Byron lookup, 35 passing outage library tests and industry research. The private review board compares date order, timeline and plant lookup using a dated public capture. All three sketches switched without document overflow at 320, 390, 768 and 1440px. The development outage feed was unavailable. No direction has been selected.
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review /jobs/role/engineering, /jobs/illinois/engineering and /jobs/role/engineering/mechanical-engineering. The standalone outage redesign remains paused pending a separate design decision.
+1. Build three private interactive outage prototypes using the same dated sample and compare the worker tasks in the audit before implementation. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
