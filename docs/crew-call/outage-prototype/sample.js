@@ -97,3 +97,6 @@ const sample = [
 {"name":"Salem · Unit 1","state":"New Jersey","operator":"PSEG","location":"Salem, NJ","href":"/plants/salem#outages","last":"Apr 13, 2025","cycle":"18 months","units":["Unit 1 0%","Unit 2 100%"],"current":["2026-10-04",76,40]},
 {"name":"Waterford · Unit 3","state":"Louisiana","operator":"Entergy","location":"Killona, LA","href":"/plants/waterford#outages","last":"Apr 26, 2025","cycle":"18 months","units":["Unit 3 0%"],"current":["2026-10-17",63,78]}
 ];
+
+const reportDate="2026-12-18";
+if(typeof module!=="undefined")module.exports={sample,reportDate};

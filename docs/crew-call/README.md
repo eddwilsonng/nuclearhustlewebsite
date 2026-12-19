@@ -50,12 +50,20 @@ The [product audit](outage-audit.md) records four Chromium widths, the Byron loo
 
 ## Date-first outage prototype
 
-The [private review files](outage-prototype/) live outside application routes. To reproduce in an isolated Crew Call preview, copy board.html, board.css, board.js and sample.js into public/outage/ in the preview copy only. Visit /outage/board.html. Add ?view=timeline or ?q=North%20Anna to compare views. Keep these files out of the deployed public directory.
+The [private review files](outage-prototype/) live outside application routes. To reproduce in an isolated Crew Call preview, run `node build.cjs` in the prototype directory after editing board.template.html or the fixture, then copy board.html, board.css, board.js, records.js and sample.js into public/outage/ in the preview copy only. Visit /outage/board.html. Add ?view=timeline or ?q=North%20Anna to compare views. Keep these files out of the deployed public directory.
 
 - The Dec 18, 2026 sample includes 93 forecast windows and three outages in progress. Each group uses the midpoint month. Four-month timelines include overlapping windows and indicate when a range continues beyond the visible months. Typical lengths appear where supplied. The prototype links to statewide jobs without implying site vacancies.
 - The private Hatch profile returned HTTP 500 on a fleet fetch. A local dialog compares sibling units from the same report. Production integration still needs the existing profile links, full data, availability states, map, sort and season controls, alerts, methodology, metadata and other preservation checks in the audit.
 - Chromium checks passed at 320, 390, 768, 1024 and 1440px for view and period changes, Byron search and reload, clear, more rows, Virginia filtering, North Anna and empty results. The timeline had no horizontal document overflow with the root font at 200% across those widths. At 390px Enter expanded Hatch, Escape returned focus after comparing both units, and Back from Georgia jobs restored the search and expanded row.
 - Axe reported no violations in sampled default date views at 390 and 1440px and timeline at 390px after fixing a heading level. These are prototype checks only. Live data, cross-browser and field usability remain unverified.
+
+## Schedule introduction and discoverability
+
+Restored the approved “Nuclear Outage Schedule 2026–27” heading, US refueling and jobs introduction, source date and fleet summary. The build derives the season from the report year and counts estimated starts by forecast midpoint within 90 days. The fixed report shows 96 units, three outages and ten upcoming starts. Avoid a daily update claim until the feed supports it.
+
+The preview remains noindex. The HTML response contains all 96 records and statewide job links. With scripts disabled all 93 forecast summaries display and native disclosures work. In the enhanced default view Show More reveals ten at a time. Verify the same content and permanent plant destinations on the server-rendered production candidate. These checks do not establish search rankings or AI citations.
+
+Chromium verified both script modes at 320, 390, 768, 1024 and 1440px without document overflow at default and doubled root font sizes. On a fresh 390 × 844 visit the first forecast ends at 832px. On a 320px phone the first row extends below 844px. The earlier interaction checks and sampled axe scans passed again.
 
 ## Where to continue
 

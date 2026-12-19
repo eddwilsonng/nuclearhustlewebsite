@@ -646,3 +646,106 @@ dialog form button {
   width: 44px;
   font-size: 1.85rem;
 }
+body:not(.enhanced) :is(.filters, .switch, .line, #more, [data-plant]) {
+  display: none;
+}
+.title {
+  display: grid;
+  grid-template-columns: 1fr 17%;
+  gap: 10px 3%;
+  margin-bottom: 14px;
+}
+.title img {
+  grid-column: 2;
+  grid-row: 1/3;
+  width: 100%;
+  justify-self: end;
+}
+.title h1 {
+  margin: 0;
+  font-size: min(5.25vw, 4.35rem);
+}
+.title p {
+  margin: 0;
+  max-width: 81ch;
+  font-size: 1.075rem;
+  font-weight: 500;
+}
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin: 0 0 14px;
+  font-size: 0.94rem;
+  font-weight: 550;
+  align-items: baseline;
+}
+.totals b {
+  font-weight: 900;
+  font-size: 1.125em;
+}
+.totals span:last-child {
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+@media (max-width: 1000px) {
+  .totals span:last-child {
+    margin: 0;
+  }
+  .title p {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  .title {
+    grid-template-columns: 1fr 25%;
+    gap: 10px 2%;
+    margin-bottom: 10px;
+  }
+  .title img {
+    grid-row: 1;
+  }
+  .title h1 {
+    font-size: 8.2vw;
+  }
+  .title h1 span {
+    display: block;
+  }
+  .title p {
+    grid-column: 1/-1;
+    font-size: 0.96rem;
+    line-height: 1.4;
+  }
+  .totals {
+    font-size: 0.85rem;
+    gap: 2px 14px;
+    margin-bottom: 12px;
+  }
+  .totals span:last-child {
+    font-size: 0.8rem;
+  }
+  .hero .wrap {
+    padding: 16px 0 18px;
+  }
+}
+@media (max-width: 760px) {
+  .layout {
+    gap: 14px;
+  }
+  .tools + .line {
+    margin: 0;
+  }
+  .line button {
+    min-height: 40px;
+  }
+  #hint {
+    margin: 0 0 8px;
+    font-size: 0.88rem;
+  }
+  #rows summary {
+    padding-block: 11px;
+  }
+  .month {
+    padding-block: 6px;
+  }
+}

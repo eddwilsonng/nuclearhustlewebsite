@@ -34,75 +34,8 @@ let period = /^[0-6]$/.test(params.get("period"))
   ? Number(params.get("period"))
   : 1;
 let limit = Math.max(10, Math.min(100, parseInt(params.get("limit")) || 10));
-const date = (v, year = true) =>
-  new Date(v).toLocaleDateString("en-US", {
-    timeZone: "UTC",
-    month: "short",
-    day: "numeric",
-    year: year ? "numeric" : undefined,
-  });
-const month = (v, long = false) =>
-  new Date(v).toLocaleDateString("en-US", {
-    timeZone: "UTC",
-    month: long ? "long" : "short",
-    year: long ? "numeric" : undefined,
-  });
 const boundary = (i) =>
   new Date(Date.UTC(2027, 4 * (period - 1) + i, 1)).toISOString().slice(0, 10);
-const windowText = (r) =>
-  date(r.start, r.start.slice(0, 4) !== r.end.slice(0, 4)) +
-  " – " +
-  date(r.end);
-function detail(r) {
-  const jobs = "/jobs/" + r.state.toLowerCase().replaceAll(" ", "-");
-  const explanation = r.current
-    ? "Started " +
-      date(r.current[0]) +
-      ". Typically " +
-      r.current[2] +
-      " days. " +
-      (r.current[1] > r.current[2]
-        ? "Past the usual length. Return unknown."
-        : "Estimated return around Jan 3, 2027.")
-    : "Last refueling start: " + r.last + " · Cycle: " + r.cycle + ".";
-  return (
-    '<div class="detail"><p>' +
-    explanation +
-    "</p><p>Reported output · " +
-    r.units.join(" / ") +
-    '</p><div class="actions"><button data-plant="' +
-    r.href +
-    '" aria-haspopup="dialog">Plant details →</button><a href="' +
-    jobs +
-    '">All ' +
-    r.state +
-    ' jobs →</a></div><span class="meta">Statewide listings may include other sites.</span></div>'
-  );
-}
-function site(r) {
-  return (
-    "<span><strong>" +
-    r.name +
-    '</strong><span class="meta">' +
-    r.location +
-    " · " +
-    r.operator +
-    "</span></span>"
-  );
-}
-function active(r) {
-  return (
-    '<details class="units"><summary><span><strong>' +
-    r.name +
-    '</strong><span class="meta">' +
-    r.location +
-    " · Day " +
-    r.current[1] +
-    '</span><span class="meta">0% power · Likely refueling</span></span></summary>' +
-    detail(r) +
-    "</details>"
-  );
-}
 function band(r) {
   // Equal-width months, with the final day included.
   function position(day) {
@@ -138,23 +71,6 @@ function band(r) {
     (r.start < boundary(0) ? " · Starts earlier" : "") +
     (r.end >= boundary(4) ? " · Continues later" : "") +
     "</span></span>"
-  );
-}
-function row(r) {
-  const duration = r.typical ? "Typically " + r.typical.slice(1) : "";
-  const when =
-    '<span><span class="date">' +
-    windowText(r) +
-    '</span><span class="meta">' +
-    duration +
-    "</span></span>";
-  return (
-    '<details class="units"><summary>' +
-    (chart ? site(r) + band(r) : when + site(r)) +
-    "</summary>" +
-    (chart ? '<p class="detail">' + duration + "</p>" : "") +
-    detail(r) +
-    "</details>"
   );
 }
 function render() {
@@ -200,16 +116,11 @@ function render() {
     : "Grouped by the midpoint of each start window. Confirm dates before travel.";
   const rows = el("rows");
   rows.classList.toggle("chart", chart);
-  let result = "",
-    group = "";
-  for (const r of matching.slice(0, chart ? matching.length : limit)) {
-    const label = month((Date.parse(r.start) + Date.parse(r.end)) / 2, true);
-    if (!chart && group !== label) {
-      result += '<div class="month">' + label + " · Forecasts</div>";
-      group = label;
-    }
-    result += row(r);
-  }
+  const result = listings(
+    matching,
+    chart ? band : null,
+    chart ? Infinity : limit,
+  );
   rows.innerHTML =
     result ||
     (future.length
@@ -354,3 +265,5 @@ document.addEventListener("click", (event) => {
     ' jobs →</a><p class="meta">Includes jobs at other sites across the state.</p>';
   el("plant").showModal();
 });
+
+document.body.classList.add("enhanced");
