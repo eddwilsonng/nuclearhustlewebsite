@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. The owner chose date order. Review the [interactive prototype](outage-prototype/board.html) before integrating it. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. The owner chose date order. The [Section 23 critique](outage-critique.md) is complete. Refine the private prototype before integration. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -65,11 +65,15 @@ The preview remains noindex. The HTML response contains all 96 records and state
 
 Chromium verified both script modes at 320, 390, 768, 1024 and 1440px without document overflow at default and doubled root font sizes. On a fresh 390 × 844 visit the first forecast ends at 832px. On a 320px phone the first row extends below 844px. The earlier interaction checks and sampled axe scans passed again.
 
+## Section 23 outage review
+
+The [critique](outage-critique.md) compares the original, date-first prototype and compact study at five widths. The 390px study fits two full forecasts with the approved introduction. The compact controls are illustrative. The corrected private fixture and generated HTML match all 93 source ranges. See [the snapshot check](outage-prototype/verify-snapshot.cjs).
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review the date-first prototype, especially window interpretation, timeline comparisons and statewide job labels. Use the audit preservation list before integrating the selected design. The directories from 03fe13f remain available for review.
+1. Refine start and duration labels, timeline empty states, expanded rows and compact phone controls in the private prototype. Use the audit preservation list before integrating the selected design. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
