@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Nuclear outage schedule | Nuclear Hustle</title>
+    <link rel="stylesheet" href="board.css" />
+    <script defer src="sample.js"></script>
+    <script defer src="board.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a href="/"
+          ><img width="230" src="/crew/wordmark.svg" alt="Nuclear Hustle"
+        /></a>
+        <button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="links"
+          aria-label="Navigation"
+          data-icon="menu"
+        ></button>
+        <div id="links">
+          <a href="/jobs">Find work</a><a href="/companies">Companies</a
+          ><a href="/plants">Plants</a
+          ><a href="board.html" aria-current="page">Outages</a
+          ><a class="action" href="/signup/employer">Post a job</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <div class="title">
+            <div>
+              <small>US fleet &nbsp; / &nbsp; Preview · Dec 18, 2026</small>
+              <h1>Nuclear outages</h1>
+            </div>
+            <img src="/crew/helmet.svg" alt="" />
+          </div>
+          <div class="filters">
+            <label data-icon="search"
+              ><input
+                type="search"
+                aria-label="Find plant, city or unit"
+                placeholder="Find a plant, city or unit"
+                id="q"
+                autocomplete="off"
+            /></label>
+            <select id="state" aria-label="State">
+              <option value="">All states</option>
+            </select>
+            <select id="operator" aria-label="Operator">
+              <option value="">All operators</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="wrap layout">
+        <aside>
+          <details id="now" open>
+            <summary>
+              <span data-icon="activity">In outage <b id="n"></b></span>
+            </summary>
+            <div id="active"></div>
+          </details>
+          <div class="info">
+            <h2>Reading the schedule</h2>
+            <p>
+              The dates show when refueling could <strong>begin</strong>.
+              Typical length is a separate estimate based on past outages.
+            </p>
+            <p>
+              Confirm dates and work locations with the employer before booking
+              travel.
+            </p>
+            <a href="#method">How estimates work ↓</a>
+          </div>
+        </aside>
+        <section aria-labelledby="heading">
+          <div class="tools">
+            <h2 id="heading">Upcoming</h2>
+            <div class="switch">
+              <button id="list" data-icon="list">By date</button
+              ><button id="timeline" data-icon="timeline">Timeline</button>
+            </div>
+          </div>
+          <div class="line">
+            <span role="status" id="count"></span
+            ><button hidden id="reset">Clear filters</button
+            ><button id="copy" data-icon="share">Copy link</button>
+          </div>
+          <div id="period" hidden>
+            <button
+              id="prev"
+              aria-label="Previous four months"
+              data-icon="prev"
+            ></button
+            ><strong id="range"></strong
+            ><button
+              id="next"
+              aria-label="Next four months"
+              data-icon="next"
+            ></button>
+          </div>
+          <p id="hint"></p>
+          <div id="rows"></div>
+          <button class="action" id="more">Show more</button>
+        </section>
+      </div>
+      <footer class="wrap" id="method">
+        <h2>How estimates work</h2>
+        <p>
+          This preview uses the Dec 18, 2026
+          <a href="https://www.nuclearhustle.com/outages#methodology"
+            >Nuclear Hustle snapshot</a
+          >. Power levels come from the NRC report cited there. Nuclear Hustle
+          infers refueling status and estimates future starts from past cycles.
+          The schedule follows the report’s estimated start order. Wider ranges
+          indicate greater uncertainty.
+        </p>
+        <p>
+          These dates are forecasts. An outage does not guarantee vacancies. Job
+          links cover the whole state.
+        </p>
+      </footer>
+    </main>
+    <dialog id="plant" aria-labelledby="plantName">
+      <form method="dialog">
+        <button aria-label="Close plant details" autofocus>×</button>
+      </form>
+      <small>Plant snapshot · Dec 18, 2026</small>
+      <h2 id="plantName"></h2>
+      <div id="siblings"></div>
+    </dialog>
+  </body>
+</html>

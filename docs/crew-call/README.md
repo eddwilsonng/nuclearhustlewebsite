@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. Next, compare three private outage prototypes. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. The owner chose date order. Review the [interactive prototype](outage-prototype/board.html) before integrating it. Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -46,13 +46,22 @@ The [directory layout](../../src/components/CategoryJobsList.tsx) now shares [se
 
 ## Outage research milestone
 
-The [product audit](outage-audit.md) records four Chromium widths, the Byron lookup, 35 passing outage library tests and industry research. The private review board compares date order, timeline and plant lookup using a dated public capture. All three sketches switched without document overflow at 320, 390, 768 and 1440px. The development outage feed was unavailable. No direction has been selected.
+The [product audit](outage-audit.md) records four Chromium widths, the Byron lookup, 35 passing outage library tests and industry research. The private review board compares date order, timeline and plant lookup using a dated public capture. All three sketches switched without document overflow at 320, 390, 768 and 1440px. The development outage feed was unavailable. The owner subsequently chose A with timeline and plant lookup from B and C.
+
+## Date-first outage prototype
+
+The [private review files](outage-prototype/) live outside application routes. To reproduce in an isolated Crew Call preview, copy board.html, board.css, board.js and sample.js into public/outage/ in the preview copy only. Visit /outage/board.html. Add ?view=timeline or ?q=North%20Anna to compare views. Keep these files out of the deployed public directory.
+
+- The Dec 18, 2026 sample includes 93 forecast windows and three outages in progress. Each group uses the midpoint month. Four-month timelines include overlapping windows and indicate when a range continues beyond the visible months. Typical lengths appear where supplied. The prototype links to statewide jobs without implying site vacancies.
+- The private Hatch profile returned HTTP 500 on a fleet fetch. A local dialog compares sibling units from the same report. Production integration still needs the existing profile links, full data, availability states, map, sort and season controls, alerts, methodology, metadata and other preservation checks in the audit.
+- Chromium checks passed at 320, 390, 768, 1024 and 1440px for view and period changes, Byron search and reload, clear, more rows, Virginia filtering, North Anna and empty results. The timeline had no horizontal document overflow with the root font at 200% across those widths. At 390px Enter expanded Hatch, Escape returned focus after comparing both units, and Back from Georgia jobs restored the search and expanded row.
+- Axe reported no violations in sampled default date views at 390 and 1440px and timeline at 390px after fixing a heading level. These are prototype checks only. Live data, cross-browser and field usability remain unverified.
 
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Build three private interactive outage prototypes using the same dated sample and compare the worker tasks in the audit before implementation. The directories from 03fe13f remain available for review.
+1. Review the date-first prototype, especially window interpretation, timeline comparisons and statewide job labels. Use the audit preservation list before integrating the selected design. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
