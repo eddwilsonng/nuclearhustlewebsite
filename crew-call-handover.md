@@ -6,6 +6,12 @@ Earlier review target [432bc90](https://github.com/eddwilsonng/nuclearhustlewebs
 
 The owner confirmed completion of the validation tests. The [31-section review](docs/crew-call/brief-review.md) supersedes earlier testing priorities. The historical evidence below does not specify every device, participant result or assistive technology used. No repeat validation round is planned.
 
+## Outage integration on the redesign branch
+
+The date-first board is part of /outages. See the [implementation checkpoint](docs/crew-call/README.md#outage-route-integration). The source route uses the existing fleet and schedule readers. The separate preview workspace uses a dated sample and disables indexing. The compact prototype remains an archive.
+
+When reviewing integration on staging, compare the same day’s source records with the rendered start windows, typical lengths, overdue forecasts, current outages and last refueling dates. Check current and older report labels separately for fleet and schedule. Open a plant profile and verify its history against the connected feed. Exercise alert delivery only with the approved staging setup. Compare release-build performance with the same feed. No change to the original homepage validation decision.
+
 ## What changed
 
 The homepage pairs the A3 helmet with a search-first masthead, community links and a field filter. Paid listings sit in their own section with a promotion link. Published pay is a separate attribute. The FAQ uses native disclosures. At narrow widths, the search fields share an outline and Post a job stays in the signed-out header. Search, job details and company screens share these design rules. Private studies stay outside the public repository.

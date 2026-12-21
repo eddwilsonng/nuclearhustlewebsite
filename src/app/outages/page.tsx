@@ -1,43 +1,22 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import '../crew.css';
+import './outages.css';
+import { OutageBoard, type BoardUnit } from '@/components/outages/OutageBoard';
 import plantsData from '@/data/plants.json';
-import {
-  BrowseBreadcrumb,
-  BrowseBreadcrumbCurrent,
-  BrowseBreadcrumbLink,
-  BrowseLabel,
-  BrowseTitle,
-} from '@/components/BrowsePageHeader';
 import { CommunityBanner } from '@/components/CommunityBanner';
 import { JobAlertForm } from '@/components/JobAlertForm';
-import { SectionIndex } from '@/components/SectionIndex';
 import { ShareOutageButtons } from '@/components/outages/ShareOutageButtons';
 import { FleetSnapshot, type FleetFigure, type FleetSegment } from '@/components/outages/FleetSnapshot';
-import {
-  FORECAST_HORIZON_DAYS,
-  ForecastScale,
-  ForecastTrack,
-  OutageProgress,
-} from '@/components/outages/OutageTracks';
 import { PlantList } from '@/components/outages/PlantList';
-import { ScheduleTable, type ScheduleRow } from '@/components/outages/ScheduleTable';
 import MapLoader from '@/components/status/MapLoader';
-import { Badge } from '@/components/ui/Badge';
-import { cn } from '@/lib/cn';
 import { US_STATES } from '@/lib/states';
 import { getActiveStates } from '@/lib/data/static';
 import { NRC_POWER_STATUS_URL } from '@/lib/outages/config';
 import { calendarDays, shiftIsoDate } from '@/lib/outages/dates';
 import { getFleetReadings, unitsForPlant } from '@/lib/outages/fleet';
-import {
-  confidenceLabel,
-  cycleMonths,
-  formatCompactWindow,
-  formatLongDate,
-  outageTypeLabel,
-  seasonOf,
-} from '@/lib/outages/format';
-import { getOutageSchedule, type ScheduleUnit } from '@/lib/outages/schedule';
+import { cycleMonths, formatLongDate } from '@/lib/outages/format';
+import { getOutageSchedule } from '@/lib/outages/schedule';
 import { generateBreadcrumbSchema, generateDatasetSchema, generateFaqSchema } from '@/lib/seo/schema';
 import {
   countUnitStates,
@@ -50,7 +29,7 @@ import {
 export type UnitStatus = UnitSnapshot;
 
 const OUTAGES_DESCRIPTION =
-  "Which US nuclear reactors are in outage now and when each unit's next refueling outage is expected, updated daily from NRC data. Plus jobs near every outage.";
+  "Track US nuclear refueling outages, compare estimated start dates and typical durations using NRC power data, and browse nuclear jobs by state.";
 const OUTAGES_PATH = '/outages';
 
 const SECTIONS = [
@@ -65,7 +44,7 @@ function seasonSpan(date = new Date()): string {
   const year = Number(
     new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric' }).format(date),
   );
-  return `${year}-${String(year + 1).slice(2)}`;
+  return `${year}–${String(year + 1).slice(2)}`;
 }
 
 export function generateMetadata(): Metadata {
@@ -138,7 +117,17 @@ export interface FleetStats {
 
 
 export default async function OutagesPage() {
-  const [readings, schedule] = await Promise.all([getFleetReadings(), getOutageSchedule()]);
+  const [readings, result] = await Promise.all([
+    getFleetReadings().catch((error) => {
+      console.error('[outages] Fleet report unavailable', error);
+      return { reportDate: '', stored: null, live: null };
+    }),
+    getOutageSchedule().catch((error) => {
+      console.error('[outages] Schedule unavailable', error);
+      return null;
+    }),
+  ]);
+  const schedule = result?.reportDate && result.units.length ? result : null;
   const reportDate = readings.reportDate;
   const span = seasonSpan();
 
@@ -219,32 +208,23 @@ export default async function OutagesPage() {
   };
 
   const asOf = schedule?.reportDate ?? '';
-  const reportLabel = asOf ? formatLongDate(asOf) : reportDate.split(' ')[0];
-  const inOutage = (schedule?.units ?? [])
-    .filter((unit) => unit.current)
-    .sort((a, b) => {
-      const aRank = a.current?.type === 'refueling' ? 0 : 1;
-      const bRank = b.current?.type === 'refueling' ? 0 : 1;
-      if (aRank !== bRank) return aRank - bRank;
-      return (a.current?.startDate ?? '').localeCompare(b.current?.startDate ?? '');
-    });
+  const reportLabel = asOf ? formatLongDate(asOf) : reportDate || 'unavailable';
   const otherDown = stats.offline + stats.unplanned + stats.maintenance;
-  const upcoming = (schedule?.units ?? [])
-    .filter(
-      (unit) =>
-        !unit.current &&
-        unit.forecast &&
-        asOf &&
-        unit.forecast.forecastStart <= shiftIsoDate(asOf, FORECAST_HORIZON_DAYS),
-    )
-    .sort((a, b) => {
-      if (a.forecast?.dueNow !== b.forecast?.dueNow) return a.forecast?.dueNow ? -1 : 1;
-      return (a.forecast?.forecastStart ?? '').localeCompare(b.forecast?.forecastStart ?? '');
-    });
-  const startingNext30 = upcoming.filter(
-    (unit) => unit.forecast?.dueNow || (unit.forecast && unit.forecast.forecastStart <= shiftIsoDate(asOf, 30)),
-  ).length;
-  const scheduleRows = scheduleRowsFrom(schedule?.units ?? [], asOf);
+  const byPlant = new Map(plants.map(plant=>[plant.id,plant]));
+  const boardUnits: BoardUnit[] = (schedule?.units ?? []).map(unit=>{
+    const plant = byPlant.get(unit.plantSlug);
+    return {
+      unitId: unit.unitId, unitLabel: unit.unitLabel, plantName: unit.plantName,
+      plantSlug: unit.plantSlug, city: plant?.city ?? '', operator: unit.operator,
+      stateCode: unit.stateCode, stateName: unit.stateName, power: unit.power,
+      cycleDays: unit.cycleDays, last: unit.lastRefueling?.startDate ?? '',
+      forecast: unit.forecast, current: unit.current,
+      jobs: plant?.jobCount && plant.stateSlug ? '/jobs/'+plant.stateSlug : null
+    };
+  });
+  const upcomingCount = (days: number) => asOf ? boardUnits.filter(({current,forecast})=>
+    !current && forecast && (forecast.dueNow || forecast.forecastStart <= shiftIsoDate(asOf,days))
+  ).length : 0;
   const seasonalShare =
     schedule && schedule.refuelingCount > 0
       ? Math.round((schedule.seasonalRefuelingCount / schedule.refuelingCount) * 100)
@@ -268,8 +248,8 @@ export default async function OutagesPage() {
     },
     {
       label: 'Next 30 days',
-      value: String(startingNext30),
-      detail: 'Refueling windows opening',
+      value: schedule ? String(upcomingCount(30)) : 'n/a',
+      detail: 'Estimated refueling starts',
     },
   ];
   const segments: FleetSegment[] = [
@@ -287,7 +267,7 @@ export default async function OutagesPage() {
   const faqs = [
     {
       question: 'When is nuclear outage season?',
-      answer: `Refueling starts cluster in spring and fall. Of ${schedule?.refuelingCount ?? 0} refueling outages in this record, ${schedule?.seasonalRefuelingCount ?? 0}${seasonalShare !== null ? ` (${seasonalShare}%)` : ''} started in February through May or September through November.`,
+      answer: !schedule?.refuelingCount ? "US refueling starts typically cluster in spring and fall." : `Refueling starts cluster in spring and fall. Of ${schedule?.refuelingCount ?? 0} refueling outages in this record, ${schedule?.seasonalRefuelingCount ?? 0}${seasonalShare !== null ? ` (${seasonalShare}%)` : ''} started in February through May or September through November.`,
     },
     {
       question: 'How long does a refueling outage last?',
@@ -303,7 +283,7 @@ export default async function OutagesPage() {
         schedule?.medianCycleDays
           ? `Across units with at least two measured gaps, the median cycle is ${cycleMonths(schedule.medianCycleDays)} months.`
           : 'We need two measured gaps on a unit before we will quote a cycle.'
-      } The schedule uses each unit's own gaps, not this fleet median.`,
+      } The schedule uses each unit's own gaps.`,
     },
     {
       question: 'How are these dates forecast?',
@@ -321,11 +301,11 @@ export default async function OutagesPage() {
     seasonalShare !== null ? { value: `${seasonalShare}%`, label: 'Start in spring or fall' } : null,
   ].filter((figure) => figure !== null);
 
-  const dataset = generateDatasetSchema({
+  const dataset = asOf && generateDatasetSchema({
     name: `US nuclear outage schedule ${span}`,
     description: OUTAGES_DESCRIPTION,
-    temporalCoverage: asOf ? `1999-01-01/${asOf}` : '1999/2026',
-    dateModified: asOf || newYorkToday(),
+    temporalCoverage: `1999-01-01/${asOf}`,
+    dateModified: asOf,
     isBasedOn: NRC_POWER_STATUS_URL,
   });
   const breadcrumb = generateBreadcrumbSchema([
@@ -335,212 +315,23 @@ export default async function OutagesPage() {
   const faqSchema = generateFaqSchema(faqs);
 
   return (
-    <div className="min-h-screen bg-canvas">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />
+    <div className="crew outages min-h-screen bg-canvas">
+      {dataset && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dataset) }} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <header className="bg-surface pt-12">
-        <div className="mx-auto max-w-6xl px-6">
-          <BrowseBreadcrumb>
-            <BrowseBreadcrumbLink href="/">Home</BrowseBreadcrumbLink>
-            <span aria-hidden="true">/</span>
-            <BrowseBreadcrumbCurrent>Nuclear outage schedule</BrowseBreadcrumbCurrent>
-          </BrowseBreadcrumb>
-
-          <BrowseLabel>
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className="size-2 rounded-full bg-success" />
-              Live data · NRC report {reportLabel}
-            </span>
-          </BrowseLabel>
-          <BrowseTitle>Nuclear outage schedule {span}</BrowseTitle>
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-secondary text-pretty">
-            Which US reactors are down for refueling now, which go next, and how long each outage usually runs. Know where the work will be before the outage starts.
-          </p>
-
-          <FleetSnapshot figures={figures} segments={segments} />
-        </div>
-      </header>
-
+      <OutageBoard units={boardUnits} asOf={asOf} span={span} soon={upcomingCount(90)}
+        stale={!!asOf && calendarDays(asOf,newYorkToday()) > 2} />
+      <nav className="outage-links crew-wrap" aria-label="Schedule sections">
+        <Link href="/">Home</Link>
+        {SECTIONS.filter(item=>schedule||!['in-outage','upcoming'].includes(item.id)).map(item=><a key={item.id} href={'#'+item.id}>{item.label}</a>)}
+        <a href="#methodology">Methodology</a>
+      </nav>
       <CommunityBanner variant="outages" />
-
-      <SectionIndex items={SECTIONS} />
-
-      <Section
-        id="in-outage"
-        index={1}
-        eyebrow="Now"
-        title="In outage now"
-        intro={
-          <p>
-            Reactors currently offline for refueling or maintenance, how far through each outage they are, and when they&apos;re expected back online.
-          </p>
-        }
-      >
-        {inOutage.length === 0 ? (
-          <EmptyState>
-            No unit is at 0% power on this report. The next windows to open are{' '}
-            <a href="#upcoming" className="font-semibold text-ink underline underline-offset-2">
-              in the next 90 days
-            </a>
-            .
-          </EmptyState>
-        ) : (
-          <div className="overflow-x-auto border border-rule">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Reactors at zero power on the latest NRC report</caption>
-              <thead>
-                <tr className="border-b border-rule bg-surface">
-                  <ColumnHeader>Unit</ColumnHeader>
-                  <ColumnHeader className="hidden sm:table-cell">Type</ColumnHeader>
-                  <ColumnHeader className="sm:w-[38%]">Progress</ColumnHeader>
-                  <ColumnHeader className="hidden sm:table-cell">Expected return</ColumnHeader>
-                </tr>
-              </thead>
-              <tbody>
-                {inOutage.map((unit) => {
-                  const over = overrunDays(unit, asOf);
-                  const typical = typicalLength(unit);
-                  const day = unit.current?.dayOfOutage ?? 0;
-                  const type = outageTypeLabel(unit.current?.type ?? 'unknown');
-                  return (
-                    <tr key={unit.unitId} className="border-b border-rule align-top last:border-b-0">
-                      <th scope="row" className="px-3 py-4 font-normal sm:px-4">
-                        <UnitName href={`/plants/${unit.plantSlug}#outages`} plant={unit.plantName} unit={unit.unitLabel} />
-                        <p className="mt-0.5 font-mono text-xs text-secondary sm:hidden">{type}</p>
-                      </th>
-                      <td className="hidden px-3 py-4 sm:px-4 sm:table-cell">
-                        <Badge tone={unit.current?.type === 'unplanned' ? 'danger' : 'neutral'}>{type}</Badge>
-                      </td>
-                      <td className="px-3 py-4 sm:px-4">
-                        <p className="font-sans text-sm font-semibold tabular-nums text-ink">{progressLabel(unit)}</p>
-                        <OutageProgress day={over > 0 || !typical ? day : Math.min(day, typical)} typical={typical} />
-                        {unit.current && (
-                          <p className="mt-2 font-mono text-xs text-secondary">
-                            Started {formatLongDate(unit.current.startDate)}
-                          </p>
-                        )}
-                        <div className="mt-1 sm:hidden">
-                          <ReturnCell label={returnLabel(unit, asOf)} over={over} compact />
-                        </div>
-                      </td>
-                      <td className="hidden px-3 py-4 sm:px-4 sm:table-cell">
-                        <ReturnCell label={returnLabel(unit, asOf)} over={over} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Section>
-
-      <Section
-        id="upcoming"
-        index={2}
-        eyebrow="Forecast"
-        title="Starting in the next 90 days"
-        intro={
-          <p>
-            Refueling outages forecast to start in the next three months, based on each unit&apos;s past refueling cycle. Forecasts are estimates, not operator schedules.{' '}
-            <a href="#methodology" className="text-ink underline underline-offset-2 hover:no-underline">
-              How we forecast
-            </a>
-          </p>
-        }
-      >
-        {upcoming.length === 0 ? (
-          <EmptyState>
-            No refueling window opens in the next 90 days. Every unit&apos;s next window is in the{' '}
-            <a href="#schedule" className="font-semibold text-ink underline underline-offset-2">
-              full schedule
-            </a>
-            .
-          </EmptyState>
-        ) : (
-          <div className="overflow-x-auto border border-rule">
-            <table className="w-full border-collapse text-left">
-              <caption className="sr-only">Refueling forecasts inside 90 days</caption>
-              <thead>
-                <tr className="border-b border-rule bg-surface">
-                  <ColumnHeader>Unit</ColumnHeader>
-                  <ColumnHeader>Window</ColumnHeader>
-                  <ColumnHeader className="hidden w-[34%] md:table-cell">
-                    <span className="sr-only">Timeline</span>
-                    <ForecastScale />
-                  </ColumnHeader>
-                  <ColumnHeader>Confidence</ColumnHeader>
-                  <ColumnHeader className="hidden sm:table-cell">Typical length</ColumnHeader>
-                </tr>
-              </thead>
-              <tbody>
-                {upcoming.map((unit) => {
-                  const forecast = unit.forecast;
-                  return (
-                    <tr key={unit.unitId} className="border-b border-rule align-top last:border-b-0">
-                      <th scope="row" className="px-3 py-4 font-normal sm:px-4">
-                        <UnitName href={`/plants/${unit.plantSlug}#outages`} plant={unit.plantName} unit={unit.unitLabel} />
-                      </th>
-                      <td className="px-3 py-4 sm:px-4 font-sans text-sm text-ink">
-                        {forecast?.dueNow ? (
-                          <span className="font-semibold">Due now</span>
-                        ) : forecast ? (
-                          formatCompactWindow(forecast.windowStart, forecast.windowEnd)
-                        ) : (
-                          'n/a'
-                        )}
-                      </td>
-                      <td className="hidden px-4 py-5 md:table-cell">
-                        {forecast && (
-                          <ForecastTrack
-                            windowStart={calendarDays(asOf, forecast.windowStart)}
-                            windowEnd={calendarDays(asOf, forecast.windowEnd)}
-                            start={forecast.dueNow ? 0 : calendarDays(asOf, forecast.forecastStart)}
-                            emphasis={forecast.confidence === 'coastdown'}
-                          />
-                        )}
-                      </td>
-                      <td className="px-3 py-4 sm:px-4">
-                        {forecast?.confidence === 'coastdown' ? (
-                          <Badge tone="featured">{confidenceLabel(forecast.confidence)}</Badge>
-                        ) : (
-                          <span className="font-sans text-sm text-secondary">
-                            {confidenceLabel(forecast?.confidence ?? 'forecast')}
-                          </span>
-                        )}
-                      </td>
-                      <td className="hidden px-3 py-4 sm:px-4 font-mono text-xs tabular-nums text-ink sm:table-cell">
-                        {forecast ? `~${forecast.durationDays} days` : 'n/a'}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Section>
-
-      <Section
-        id="schedule"
-        index={3}
-        eyebrow="All units"
-        title="Full schedule"
-        intro={
-          <p>
-            The next refueling window for every operating unit. Look up a plant, or filter by season, state, or operator.
-          </p>
-        }
-      >
-        <ScheduleTable rows={scheduleRows} />
-      </Section>
 
       <Section
         id="fleet"
-        index={4}
-        eyebrow="Live fleet status"
+        eyebrow={reportDate ? "Fleet report · "+reportDate : "Fleet readings unavailable"}
         title="Operating units"
         intro={
           <p>
@@ -548,6 +339,7 @@ export default async function OutagesPage() {
           </p>
         }
       >
+        {knownPowers.length > 0 ? <FleetSnapshot figures={figures} segments={segments} /> : <p>Power readings are unavailable. Plant locations and job links remain available.</p>}
         {/* Hiring-now summary — links only to states that actually have openings */}
         {hiringChips.length > 0 && (
           <div className="mb-6 flex flex-col gap-3 border border-rule bg-surface py-4 sm:px-4">
@@ -556,7 +348,7 @@ export default async function OutagesPage() {
               <span className="mx-2" aria-hidden="true">
                 ·
               </span>
-              {hiringJobTotal} roles at plants in {hiringChips.length} states
+              {hiringJobTotal} statewide roles across {hiringChips.length} states
             </p>
             {/* One sideways row on phones; wraps from sm up. */}
             <ul className="flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
@@ -610,7 +402,7 @@ export default async function OutagesPage() {
         <div className="mx-auto grid max-w-6xl gap-10 px-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <div className="self-start lg:sticky lg:top-32">
             <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-              <span className="text-ink">05</span> · Questions
+              Frequently asked questions
             </p>
             <h2 id="faq-heading" className="mt-2 font-sans text-2xl font-bold tracking-tight text-ink sm:text-3xl text-balance">
               Outage season, length, and cycle
@@ -658,7 +450,7 @@ export default async function OutagesPage() {
           <div className="self-start border border-rule font-sans text-base leading-relaxed text-secondary">
             <MethodBlock title="Sources" open>
               <p>
-                Power figures come from the NRC daily reactor status report. We store one row per operating unit from 1999 through the report dated {reportLabel}. The reason text comes from the NRC&apos;s daily pages, which add a comment about 28 days after the power figure. Those comments cover the last five years.
+                Power figures come from the NRC daily reactor status report. We store one row per operating unit from 1999{asOf || reportDate ? ' through the report dated '+reportLabel : ''}. The reason text comes from the NRC&apos;s daily pages, which add a comment about 28 days after the power figure. Those comments cover the last five years.
               </p>
             </MethodBlock>
             <MethodBlock title="Detection">
@@ -700,12 +492,12 @@ export default async function OutagesPage() {
             </MethodBlock>
             <MethodBlock title="Forecasts">
               <p>
-                For a unit that is not in a refueling outage, the next start is the last refueling start plus the median gap between its last five refueling starts. The window is that date, plus or minus the larger of 21 days and the spread of those gaps. With fewer than two gaps, we use 18 months. If that date is already past and the unit is still up, we show &quot;Due now&quot; for up to 90 days, then step forward by whole cycles. We do not show a forecast date that has already passed.
+                For a unit that is not in a refueling outage, the next start is the last refueling start plus the median gap between its last five refueling starts. The month heading uses that estimated start. The window is that date, plus or minus the larger of 21 days and the spread of those gaps. With fewer than two gaps, we use 18 months. If that date is already past and the unit is still up, we show &quot;Due now&quot; for up to 90 days, then step forward by whole cycles. We do not show a forecast date that has already passed.
               </p>
             </MethodBlock>
             <MethodBlock title="Confidence">
               <p>
-                Forecast is the cycle estimate. Coasting down means the unit is already losing power in the pattern that usually comes before a refueling. Once the outage has started, the unit leaves the forecast table and appears under in outage now.
+                Forecast is the cycle estimate. Coasting down means the unit is already losing power in the pattern that usually comes before a refueling. Once the outage has started, the unit leaves the forecast list and appears under in outage now.
               </p>
             </MethodBlock>
             <MethodBlock title="Updates">
@@ -745,14 +537,12 @@ const CLASSIFICATION_SIGNALS: [string, number][] = [
 
 function Section({
   id,
-  index,
   eyebrow,
   title,
   intro,
   children,
 }: {
   id: string;
-  index?: number;
   eyebrow: string;
   title: string;
   intro?: React.ReactNode;
@@ -763,11 +553,6 @@ function Section({
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-widest text-secondary">
-            {index !== undefined && (
-              <>
-                <span className="text-ink">{String(index).padStart(2, '0')}</span> ·{' '}
-              </>
-            )}
             {eyebrow}
           </p>
           <h2
@@ -785,48 +570,6 @@ function Section({
         <div className="mt-8">{children}</div>
       </div>
     </section>
-  );
-}
-
-function ColumnHeader({ className, children }: { className?: string; children: React.ReactNode }) {
-  return (
-    <th scope="col" className={cn('px-3 py-3 font-mono text-xs font-normal sm:px-4 uppercase tracking-widest text-secondary', className)}>
-      {children}
-    </th>
-  );
-}
-
-function UnitName({ href, plant, unit }: { href: string; plant: string; unit: string }) {
-  return (
-    <>
-      <Link href={href} className="font-sans text-sm font-semibold text-ink hover:underline">
-        {plant}
-      </Link>
-      {unit !== plant && <p className="font-mono text-xs text-secondary">{unit}</p>}
-    </>
-  );
-}
-
-function ReturnCell({ label, over, compact }: { label: string; over: number; compact?: boolean }) {
-  const overText = over > 0 ? `${over} ${over === 1 ? 'day' : 'days'} over` : null;
-  if (compact) {
-    return (
-      <p className={cn('font-mono text-xs', over > 0 ? 'font-semibold text-danger' : 'text-secondary')}>
-        {label === 'n/a' ? null : over > 0 ? `${label}, ${overText}` : `Back ${label}`}
-      </p>
-    );
-  }
-  return (
-    <>
-      <p className={cn('font-sans text-sm', over > 0 ? 'font-semibold text-danger' : 'text-ink')}>{label}</p>
-      {overText && <p className="mt-0.5 font-mono text-xs tabular-nums text-secondary">{overText}</p>}
-    </>
-  );
-}
-
-function EmptyState({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="border border-rule px-6 py-8 font-sans text-base text-secondary">{children}</p>
   );
 }
 
@@ -854,75 +597,6 @@ function MethodBlock({
       <div className="max-w-prose px-5 pb-6">{children}</div>
     </details>
   );
-}
-
-function typicalLength(unit: ScheduleUnit): number | null {
-  if (unit.current?.type !== 'refueling' || !unit.current.expectedReturn) return null;
-  return calendarDays(unit.current.startDate, unit.current.expectedReturn);
-}
-
-function overrunDays(unit: ScheduleUnit, asOf: string): number {
-  const typical = typicalLength(unit);
-  const day = unit.current?.dayOfOutage;
-  if (!typical || !day || !asOf || !unit.current?.expectedReturn) return 0;
-  if (unit.current.expectedReturn >= asOf) return 0;
-  return Math.max(day - typical, 0);
-}
-
-function progressLabel(unit: ScheduleUnit): string {
-  if (unit.current?.type !== 'refueling' || !unit.current.expectedReturn || !unit.current.dayOfOutage) {
-    return unit.current?.dayOfOutage ? `Day ${unit.current.dayOfOutage}` : 'n/a';
-  }
-  const typical = calendarDays(unit.current.startDate, unit.current.expectedReturn);
-  return `Day ${unit.current.dayOfOutage} of ~${typical}`;
-}
-
-function returnLabel(unit: ScheduleUnit, asOf: string): string {
-  if (unit.current?.type !== 'refueling' || !unit.current.expectedReturn) return 'n/a';
-  if (asOf && unit.current.expectedReturn < asOf) return 'Past the usual length';
-  return `~${formatLongDate(unit.current.expectedReturn)}`;
-}
-
-function scheduleRowsFrom(units: ScheduleUnit[], asOf: string): ScheduleRow[] {
-  return units.map((unit) => {
-    const windowDate = unit.forecast?.dueNow ? asOf : unit.forecast?.forecastStart ?? '9999-12-31';
-    const season = seasonOf(unit.forecast?.forecastStart ?? '') ?? 'other';
-    const windowKind: ScheduleRow['windowKind'] = unit.current
-      ? 'in_outage'
-      : unit.forecast?.dueNow
-        ? 'due'
-        : unit.forecast
-          ? 'forecast'
-          : 'none';
-    return {
-      key: unit.unitId,
-      href: `/plants/${unit.plantSlug}#outages`,
-      unit: unit.unitLabel,
-      plant: unit.plantName,
-      state: unit.stateName,
-      operator: unit.operator,
-      lastRefueling: unit.lastRefueling ? formatLongDate(unit.lastRefueling.startDate) : 'None on record',
-      cycle: unit.cycleDays ? `${cycleMonths(unit.cycleDays)} months` : 'Default 18 months',
-      window: unit.current
-        ? 'In outage'
-        : unit.forecast?.dueNow
-          ? 'Due now'
-          : unit.forecast
-            ? formatCompactWindow(unit.forecast.windowStart, unit.forecast.windowEnd)
-            : 'n/a',
-      windowKind,
-      confidence: unit.current ? 'Started' : confidenceLabel(unit.forecast?.confidence ?? 'forecast'),
-      coasting: unit.forecast?.confidence === 'coastdown',
-      season: unit.current
-        ? (seasonOf(unit.current.startDate) ?? 'other')
-        : unit.forecast?.dueNow
-          ? (seasonOf(asOf) ?? 'other')
-          : season,
-      sortWindow: windowDate,
-      sortLast: unit.lastRefueling?.startDate ?? '',
-      sortCycle: unit.cycleDays ?? 548,
-    };
-  });
 }
 
 function newYorkToday(): string {

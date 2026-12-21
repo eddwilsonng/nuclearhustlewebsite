@@ -1,6 +1,6 @@
 # Nuclear Hustle · Crew Call project record
 
-**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. The owner chose date order. The [Section 23 critique](outage-critique.md) is complete. The [refined prototype](outage-prototype/board.html) is ready for visual review before integration. Release approval remains separate.
+**Resume here on `design/crew-call-search`.** The creative review and resulting homepage refinements are complete. The owner confirmed validation is complete. Following the [31-section review](brief-review.md), the role, state-and-role and engineering discipline directories are ready for review. The [outage audit and research](outage-audit.md) are complete. The owner chose date order. The [Section 23 critique](outage-critique.md) is complete. The approved date-first schedule is integrated at [/outages](../../src/app/outages/page.tsx). Release approval remains separate.
 
 [Original 31-section brief](original-brief.md) · [Design system](../../design.md) · [Verification and release notes](../../crew-call-handover.md) · [Homepage source](../../src/app/page.tsx)
 
@@ -25,7 +25,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Later work outside the homepage brief
 
-Search and location filters (eebb785, fdc7483), job detail, account stars and Copy link (153bc0a, fff2ca6), companies (7fe4b6b, 818e3e5) and plant directory and profiles (4108538, 91a3768) are implemented on this branch. The plant illustration has no vapour lines. Existing outage information remains on plant pages. The standalone outage page remains unchanged during research.
+Search and location filters (eebb785, fdc7483), job detail, account stars and Copy link (153bc0a, fff2ca6), companies (7fe4b6b, 818e3e5) and plant directory and profiles (4108538, 91a3768) are implemented on this branch. The plant illustration has no vapour lines. Existing outage information remains on plant pages. The standalone outage page was unchanged during research. See the subsequent integration below.
 
 ## State directory milestone
 
@@ -83,11 +83,19 @@ The working prototype keeps the full heading, introduction and report date. Plan
 
 The [browser checks](outage-prototype/check-prototype.cjs) exercise keyboard expansion and focus, selected Hatch unit, Byron timeline jump and reload, state and operator filtering, North Anna, no matches, enlarged text and script-free use. Run `node check-prototype.cjs http://localhost:3000/outage/board.html` from the prototype folder with the isolated preview running. Set CHROMIUM_PATH if using a system browser. The snapshot check verified all 93 windows against the dated source. Axe reported no violations in the sampled date and timeline views at 390 and 1440px. These are browser checks, not worker research. The private comparison is at /outage/review/refined.html while the preview workspace is available.
 
+## Outage route integration
+
+The [route](../../src/app/outages/page.tsx) now renders the [Crew Call board](../../src/components/outages/OutageBoard.tsx) with the application’s existing data sources and hourly revalidation. The private prototype and sample remain outside the application. Both the all-reactors list and the fleet map remain below the schedule. Restore a filtered view with the board’s Copy link. The social buttons at the bottom share the general schedule.
+
+The isolated preview uses the Dec 18, 2026 report for both schedule and fleet, labelled Preview. Its reconstructed window midpoints and available typical lengths are for interface review. Plant profiles in this preview lack the full history feed. No snapshot or database change was applied to the application branch.
+
+The populated HTML contained all 96 records, including the 93 matching forecast ranges, and all 149 distinct baseline main-link destinations. Checked the canonical, Dataset, FAQPage and BreadcrumbList. With the disconnected feed, the page returned 200 and an explicit unavailable message. See [route checks](../../e2e/outage-board.spec.ts) and the [handover](../../crew-call-handover.md).
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review the refined private date and timeline views with the owner. Use the audit preservation list before integrating the selected design. The directories from 03fe13f remain available for review.
+1. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 

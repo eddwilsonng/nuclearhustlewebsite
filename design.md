@@ -2,7 +2,7 @@
 
 ## Crew Call · Homepage and shared patterns
 
-The homepage, /jobs and its state, role, state-and-role and discipline directories, /job/[slug], /companies, /companies/[slug], /plants and /plants/[slug] use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
+The homepage, /jobs and its state, role, state-and-role and discipline directories, /job/[slug], /companies, /companies/[slug], /plants, /plants/[slug] and /outages use the following rules in preference to the earlier site guide below. Other routes retain their existing layouts. The small browser icon is shared across routes.
 
 ### Identity
 
@@ -69,6 +69,14 @@ The FAQ plus rotates into a minus over 160ms. Keep native details and summary be
 Use the amber masthead and the same gutters as the job board. Keep the company name readable in full beside its mark or initials. Show open jobs in the trailing count. Omit zero plant counts. Order by most openings by default and offer A–Z ordering. Filter company names without case sensitivity, announce the result count and provide Clear search on no matches.
 
 Use 25 vacancies per company page, a distinct canonical URL for each page and links back to the openings heading. Keep the company filter link, the empty state and links to plant locations. Resolve the legacy plant IDs nine-mile, vc-summer and ano to nine-mile-point, summer and arkansas-nuclear-one. Show city and state only when available.
+
+### Nuclear outage schedule
+
+Use the full schedule title and Eastern calendar season, the worker introduction, A3, report date and fleet totals. Keep the unit lookup visible. At 1000px and below put state, operator and season behind Filters and show how many are active. Keep date order as the default. Display current outages beside the schedule on desktop and in a disclosure above it on phones.
+
+Group by the estimated refueling start month. Label the range as possible starts and show typical length separately. A striped band in the four-month timeline represents uncertainty about the start. Repeat the dates in text, label clipped ranges and offer the nearest matching period when a search falls outside the visible months. Use the selected reactor first in the plant dialog. Retain a direct history link, and describe statewide job destinations accurately.
+
+Serve all available units and history links in HTML. Keep the canonical /outages route and carry the visitor's filters, view, sort order and expansion limit in the URL. Preserve the fleet report, map alternative, FAQ, methodology, community, alerts and sharing. Date the two reports independently and distinguish unavailable data from zero results.
 
 ### Mobile menu
 
