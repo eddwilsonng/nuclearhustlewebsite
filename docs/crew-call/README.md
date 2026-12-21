@@ -91,6 +91,13 @@ The isolated preview uses the Dec 18, 2026 report for both schedule and fleet, l
 
 The populated HTML contained all 96 records, including the 93 matching forecast ranges, and all 149 distinct baseline main-link destinations. Checked the canonical, Dataset, FAQPage and BreadcrumbList. With the disconnected feed, the page returned 200 and an explicit unavailable message. See [route checks](../../e2e/outage-board.spec.ts) and the [handover](../../crew-call-handover.md).
 
+## Integrated route verification · 13000c1
+
+- TypeScript, targeted ESLint and all 35 outage library tests passed. Both Playwright tests in e2e/outage-board.spec.ts passed in Chromium against the isolated Next preview with extended timeouts. The tests cover script-free access, selected-unit comparison, Escape, keyboard focus after expansion, filters and reload.
+- A development reload interrupted a responsive run. Replayed the integrated HTML and compiled assets without automatic reloads. With analytics dismissed, complete date rows at 320, 390, 768, 1024 and 1440px were 1, 2, 4, 3 and 3, respectively. No horizontal document overflow. The 390px timeline showed one complete row. The current-outage rail opened at desktop width.
+- Confirmed the Byron jump to May–August 2027 and reload, North Anna with Virginia, Dominion Energy and spring filters, descending plant sort, 56 map markers and the map skip destination. Axe reported no violations with the selected WCAG A/AA tags in the 390px date view and 1440px timeline view.
+- The cloud development server was slow. Release performance, production feed freshness, full history, alert delivery and actual worker use remain unverified. No merge or deployment.
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
