@@ -66,7 +66,7 @@ function active(r) {
   );
 }
 function row(r, timelineBand) {
-  const duration = r.typical ? "Typically " + r.typical.slice(1) : "";
+  const duration = r.typical ? "Typical length · " + r.typical.slice(1) : "";
   const when =
     '<span><span class="date">' +
     windowText(r) +
@@ -75,30 +75,24 @@ function row(r, timelineBand) {
     "</span></span>";
   return (
     '<details class="units"><summary>' +
-    (timelineBand ? site(r) + timelineBand(r) : when + site(r)) +
+    (timelineBand ? site(r) + timelineBand(r, duration) : when + site(r)) +
     "</summary>" +
-    (timelineBand ? '<p class="detail">' + duration + "</p>" : "") +
     detail(r) +
     "</details>"
   );
 }
 
-function listings(records, timelineBand, limit = Infinity) {
+function listings(records, timelineBand) {
   let group = "";
   return records
-    .map((r, i) => {
+    .map((r) => {
       const label = month((Date.parse(r.start) + Date.parse(r.end)) / 2, true);
       const heading =
         !timelineBand && group !== label
-          ? '<div class="month">' + label + " · Forecasts</div>"
+          ? '<div class="month">' + label + " · Possible starts</div>"
           : "";
       group = label;
-      const html = heading + row(r, timelineBand);
-      return i < limit
-        ? html
-        : html
-            .replace("<details ", "<details hidden ")
-            .replace('<div class="month"', '<div hidden class="month"');
+      return heading + row(r, timelineBand);
     })
     .join("\n");
 }

@@ -749,3 +749,104 @@ body:not(.enhanced) :is(.filters, .switch, .line, #more, [data-plant]) {
     padding-block: 6px;
   }
 }
+#filterToggle {
+  display: none;
+}
+#rows summary {
+  padding-block: 12px;
+}
+#rows .date {
+  font-size: 1.25rem;
+}
+#rows:not(.chart) summary > span:first-child {
+  gap: 2px 8px;
+}
+#empty {
+  padding: 18px 0;
+}
+#siblings article:first-of-type {
+  padding: 12px;
+  background: #f5ecde;
+  border-left: 4px solid var(--a);
+}
+#siblings article:first-of-type p {
+  margin: 8px 0;
+}
+#siblings article:first-of-type small {
+  display: block;
+  margin-bottom: 6px;
+}
+.line {
+  margin: 0 0 2px;
+  gap: 0 12px;
+}
+#count {
+  font-weight: 650;
+}
+#hint {
+  margin: 6px 0;
+}
+@media (max-width: 1000px) {
+  .hero .wrap {
+    padding: 12px 0 16px;
+  }
+  .title {
+    gap: 7px 2%;
+    margin-bottom: 6px;
+  }
+  .totals {
+    gap: 0 10px;
+    margin-bottom: 8px;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 0;
+  }
+  .filters > * {
+    width: 100%;
+    padding: 0 8px;
+  }
+  .filters label {
+    min-height: 46px;
+    border: 0;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  .filters #filterToggle {
+    display: flex;
+    font-size: 0.9rem;
+    padding-inline: 10px;
+    border-left: 1px solid var(--r);
+  }
+  #filterToggle[aria-expanded="false"] ~ select {
+    display: none;
+  }
+  .filters select {
+    grid-column: 1/-1;
+    border: 0;
+    border-top: 1px solid var(--r);
+    padding: 0 9px;
+    font-size: 1rem;
+  }
+  .layout {
+    gap: 12px;
+    padding-top: 12px;
+  }
+  #rows summary {
+    padding-block: 10px;
+    gap: 5px;
+  }
+  #count,
+  .line button {
+    font-size: 0.86rem;
+  }
+}
+@media (max-width: 380px) {
+  .filters label svg {
+    display: none;
+  }
+  .filters input {
+    font-size: 0.9rem;
+  }
+}

@@ -61,10 +61,17 @@
               ><input
                 type="search"
                 aria-label="Find plant, city or unit"
-                placeholder="Find a plant, city or unit"
+                placeholder="Plant, city or unit"
                 id="q"
                 autocomplete="off"
             /></label>
+            <button
+              id="filterToggle"
+              aria-expanded="false"
+              aria-controls="state operator"
+            >
+              Filters +
+            </button>
             <select id="state" aria-label="State">
               <option value="">All states</option>
             </select>
@@ -108,7 +115,9 @@
           <div class="line">
             <span role="status" id="count"></span
             ><button hidden id="reset">Clear filters</button
-            ><button id="copy" data-icon="share">Copy link</button>
+            ><button id="copy" data-icon="share" aria-live="polite">
+              Copy link
+            </button>
           </div>
           <div id="period" hidden>
             <button
@@ -123,11 +132,9 @@
               data-icon="next"
             ></button>
           </div>
-          <p id="hint">
-            Grouped by the midpoint of each start window. Confirm dates before
-            travel.
-          </p>
+          <p id="hint" hidden>Stripes show when refueling could start.</p>
           <div id="rows">{{rows}}</div>
+          <div id="empty" hidden></div>
           <button class="action" id="more">Show more</button>
         </section>
       </div>
@@ -139,8 +146,8 @@
             >Nuclear Hustle snapshot</a
           >. Power levels come from the NRC report cited there. Nuclear Hustle
           infers refueling status and estimates future starts from past cycles.
-          The schedule follows the report’s estimated start order. Wider ranges
-          indicate greater uncertainty.
+          The month heading uses the midpoint of each possible start range.
+          Forecasts extend into 2028. Wider ranges indicate greater uncertainty.
         </p>
         <p>
           These dates are forecasts. An outage does not guarantee vacancies. Job
