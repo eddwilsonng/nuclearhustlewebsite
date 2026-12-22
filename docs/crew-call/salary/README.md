@@ -1,5 +1,6 @@
 # Nuclear salary guide · Design review
 
+**Current review** · [Revised reference design](reference.html) and [retrieval audit](retrieval.md). The three original directions below are archived. Approval remains open.
 [Three interactive studies](index.html) for the public guide. Use the offline package or serve the file with /crew mapped to public/crew. Recommend A, Compare. It answers the cross-role question immediately. Consider bringing C’s interactive figure into A’s history section alongside the accessible data table. Await owner direction before integration.
 
 ## Page audit at 2641ce7

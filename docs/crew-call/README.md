@@ -8,7 +8,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Current decision · Public pages only
 
-The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. The owner approved the [combined account flow](auth/README.md). All six public routes now use Crew Call. Review the [three salary guide directions and source corrections](salary/README.md) next. Compare is recommended. Await approval before integration.
+The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. The owner approved the [combined account flow](auth/README.md). All six public routes now use Crew Call. Review the [revised salary guide and citation checks](salary/retrieval.md) before integration.
 
 ## Work already done
 

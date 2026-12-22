@@ -104,3 +104,9 @@ Review /study/auth.html?layout=flow#signup for the combined account study. Fixed
 ## Salary review after 2641ce7
 
 See the [audit, BLS comparison, critique and checks](docs/crew-call/salary/README.md). The offline package is /workspace/Nuclear-Hustle-Salary-Guide.html. Mobile comparison at /workspace/Salary-Guide-Mobile.jpg. The owner decision is the opening layout. Recommend Compare and retain the history chart further down. Reconcile employment, historical and state values before integration. The current public report is unchanged. The study is documentation only and uses a dated posting snapshot.
+
+## Salary reference revision after 744bd58
+
+The private /study/salary.html?v=2 now serves [reference.html](docs/crew-call/salary/reference.html). [Retrieval audit and release safeguards](docs/crew-call/salary/retrieval.md). The public route is unchanged. Compare supplied the working layout. Approval remains open.
+
+Checked four tables with scripts enabled and disabled at widths 320, 375, 390, 760, 768, 1024 and 1440. No document overflow. Inspected desktop and phone captures. Axe reported no violations at 320, 390, 768 and 1440 in the tested initial view. Tested state sorting, technician history, four clipboard citations, actual CSV downloads and all seven FAQ pairs. The script-free check also passed against the repository file. No real-world search or AI inclusion assessment was possible on the private preview.
