@@ -6,7 +6,7 @@
 | --- | --- |
 | Pricing and employer proposition | Approved Board integrated on the branch |
 | Login, registration, forgotten and reset password | [Approved combined flow integrated](auth/README.md) |
-| Salary and skills reports | Outstanding |
+| Salary and skills reports | [Salary directions ready for review](salary/README.md). Skills outstanding. |
 | Weekly picks, alerts and unsubscribe | Partial |
 | About, Contact, legal pages and HTML sitemap | Outstanding |
 | Public recovery states and share imagery | Partial |

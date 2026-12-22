@@ -100,3 +100,7 @@ The active isolated compiled copy is now /workspace/public-review on port 3000. 
 Review /study/auth.html?layout=compact#login and /study/auth.html?layout=split#employer. See [limitations and research](docs/crew-call/auth/README.md). Fields use fixed examples. No production authentication code changed.
 
 Review /study/auth.html?layout=flow#signup for the combined account study. Fixed examples only. No application or signed-in changes.
+
+## Salary review after 2641ce7
+
+See the [audit, BLS comparison, critique and checks](docs/crew-call/salary/README.md). The offline package is /workspace/Nuclear-Hustle-Salary-Guide.html. Mobile comparison at /workspace/Salary-Guide-Mobile.jpg. The owner decision is the opening layout. Recommend Compare and retain the history chart further down. Reconcile employment, historical and state values before integration. The current public report is unchanged. The study is documentation only and uses a dated posting snapshot.

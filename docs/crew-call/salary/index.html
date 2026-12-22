@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" /><title>
+    Nuclear Hustle · Salary guide design review
+  </title>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url("/crew/anton-latin-400-normal.woff2");
+    }
+    @font-face {
+      font-family: DM;
+      src: url("/crew/dm-sans-latin-wght-normal.woff2");
+      font-weight: 100 1000;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --p: #271339;
+      --a: #eeb85e;
+      --c: #fbf8f3;
+      --line: #cfc6c5;
+      --muted: #605269;
+      scroll-padding-top: 64px;
+    }
+    body {
+      margin: 0;
+      background: var(--c);
+      color: var(--p);
+      font:
+        17px/1.48 DM,
+        Arial,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    h1,
+    h2,
+    .panel-title,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    .number {
+      font:
+        400 clamp(54px, 6.4vw, 100px)/1.06 Anton,
+        sans-serif;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: clamp(36px, 4vw, 62px);
+      margin: 10px 0 16px;
+    }
+    .panel-title {
+      font-size: 23px;
+      letter-spacing: -0.04em;
+    }
+    a,
+    button,
+    select {
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-underline-offset: 4px;
+    }
+    button,
+    select {
+      background: transparent;
+      border: 0;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #2689ca;
+      outline-offset: 3px;
+    }
+    .wrap {
+      width: min(90%, 1240px);
+      margin: auto;
+    }
+    .row,
+    header .wrap,
+    nav,
+    .tools,
+    .labels,
+    .switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .tools {
+      justify-content: center;
+      background: #180d21;
+      color: white;
+      font-size: 14px;
+      padding: 7px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+    }
+    .tools button {
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .tools button[aria-pressed="true"] {
+      background: var(--a);
+      color: var(--p);
+    }
+    header,
+    .amber {
+      background: var(--a);
+      border-bottom: 2px solid;
+    }
+    header .wrap {
+      min-height: 79px;
+      font-size: 15px;
+    }
+    header img {
+      width: 215px;
+    }
+    nav {
+      gap: 28px;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--p);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 50px;
+      font-size: 16px;
+    }
+    .btn:hover {
+      background: #50305c;
+    }
+    .kicker {
+      display: block;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+    .lede {
+      font-size: clamp(17px, 1.55vw, 22px);
+      max-width: 62ch;
+      margin: 18px 0 24px;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+    section {
+      padding: 62px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero {
+      padding: 48px 0;
+    }
+    .hero h1 {
+      transform: skew(-5deg);
+      transform-origin: bottom left;
+    }
+    .hero img {
+      width: 18%;
+      margin-right: 3%;
+    }
+    .hero .lede {
+      margin-bottom: 0;
+    }
+    .jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 23px;
+      margin-top: 24px;
+      font-size: 15px;
+    }
+    .ink {
+      background: var(--p);
+      color: var(--c);
+    }
+    .ink .kicker,
+    .ink .number {
+      color: var(--a);
+    }
+    .ink .btn {
+      background: var(--a);
+      color: var(--p);
+    }
+    .ink .btn:hover {
+      background: var(--c);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6%;
+      align-items: center;
+    }
+    .switch {
+      justify-content: flex-start;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .switch button {
+      border-radius: 30px;
+      border: 1px solid;
+      padding: 10px 18px;
+      font-size: 15px;
+    }
+    .switch button[aria-pressed="true"] {
+      background: var(--p);
+      color: white;
+      border-color: var(--p);
+    }
+    .ink .switch button[aria-pressed="true"] {
+      background: var(--a);
+      color: var(--p);
+    }
+    .focus {
+      background: var(--c);
+      color: var(--p);
+      border-radius: 20px;
+      padding: 32px;
+      position: relative;
+    }
+    .focus .number {
+      font-size: clamp(64px, 7.4vw, 110px);
+      color: var(--p);
+      margin: 10px 0;
+    }
+    .focus .kicker {
+      color: var(--muted);
+    }
+    .focus img {
+      width: 20%;
+      position: absolute;
+      right: 3%;
+      top: 5%;
+    }
+    .focus .panel-title {
+      max-width: 75%;
+    }
+    .focus .btn {
+      background: var(--p);
+      color: white;
+      margin-top: 22px;
+    }
+    .focus .btn:hover {
+      background: #4c3164;
+    }
+    .muted,
+    small {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .chart {
+      padding: 40px 0 55px;
+    }
+    .legend {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 650;
+      margin: 14px 0 22px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend i {
+      width: 26px;
+      height: 3px;
+      background: var(--p);
+    }
+    .legend span:nth-child(2) i {
+      background: var(--a);
+      height: 13px;
+      border: 1px solid;
+      border-radius: 5px;
+    }
+    .legend span:last-child i,
+    .pin {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--p);
+    }
+    .band {
+      position: relative;
+      height: 28px;
+      margin: 12px 0 0;
+      background: repeating-linear-gradient(
+        to right,
+        #d7cdd0 0 1px,
+        transparent 1px 20%
+      );
+      border-right: 1px solid #d7cdd0;
+    }
+    .band i {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--p);
+      height: 3px;
+    }
+    .band i:nth-child(2) {
+      background: var(--a);
+      height: 17px;
+      border: 1.5px solid;
+      border-radius: 6px;
+    }
+    .band .pin {
+      height: 17px;
+      width: 17px;
+      box-shadow: 0 0 0 3px var(--c);
+      transform: translate(-50%, -50%);
+    }
+    .labels {
+      font-size: 13px;
+      color: var(--muted);
+      gap: 0;
+      margin-top: 5px;
+    }
+    summary {
+      cursor: pointer;
+      list-style: none;
+      font-weight: 700;
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    details {
+      border-top: 1px solid var(--line);
+    }
+    summary:after {
+      content: "+";
+      font-size: 24px;
+      justify-self: end;
+    }
+    details[open] summary:after {
+      content: "−";
+    }
+    summary {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 0;
+    }
+    .pay summary {
+      grid-template-columns: 25% 1fr 16% 24px;
+      gap: 3%;
+    }
+    .pay summary strong {
+      font: 400 clamp(29px, 3vw, 46px) Anton;
+      text-align: right;
+    }
+    .pay summary b {
+      font-size: clamp(18px, 1.6vw, 24px);
+      letter-spacing: -0.03em;
+    }
+    .pay summary small {
+      display: block;
+      font-weight: 500;
+    }
+    .pay summary:hover b {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    .pay .band {
+      margin: 0;
+    }
+    .inside {
+      padding: 0 0 24px;
+      max-width: 78ch;
+    }
+    .values {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .values b {
+      display: block;
+    }
+    .side {
+      border-top: 3px solid;
+      padding: 18px 0;
+    }
+    .side .number {
+      font-size: clamp(44px, 5vw, 80px);
+    }
+    .side a {
+      display: block;
+      margin-top: 20px;
+    }
+    .list {
+      margin-top: 30px;
+    }
+    .entry {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 14px;
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+    .entry > :last-child {
+      text-align: right;
+    }
+    .entry b {
+      font-size: 20px;
+    }
+    .entry small {
+      display: block;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 18px;
+      font-size: 16px;
+    }
+    td,
+    th {
+      text-align: right;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    tr > :first-child {
+      text-align: left;
+    }
+    .graph {
+      width: 100%;
+      display: block;
+      margin-top: 12px;
+    }
+    .source {
+      max-width: 78ch;
+    }
+    .source p {
+      margin: 14px 0;
+    }
+    select {
+      border: 1.5px solid;
+      background: white;
+      padding: 11px;
+      border-radius: 9px;
+      max-width: 100%;
+      margin-top: 8px;
+    }
+    footer {
+      padding: 36px 0;
+      font-size: 15px;
+    }
+    @media (max-width: 980px) {
+      nav {
+        display: none;
+      }
+      .grid {
+        gap: 30px;
+      }
+      .hero img {
+        margin: 0;
+      }
+      .focus {
+        padding: 20px;
+      }
+      .focus img {
+        width: 16%;
+      }
+      .tools {
+        gap: 5px;
+      }
+    }
+    @media (max-width: 760px) {
+      body {
+        font-size: 16px;
+      }
+      .grid {
+        grid-template-columns: 100%;
+      }
+      .tools span {
+        display: none;
+      }
+      .tools button {
+        font-size: 13px;
+        padding: 9px 11px;
+      }
+      header .wrap {
+        min-height: 64px;
+        gap: 8px;
+      }
+      header img {
+        width: min(46vw, 184px);
+      }
+      header .btn {
+        font-size: 14px;
+        padding: 10px 15px;
+      }
+      section,
+      .hero,
+      .chart {
+        padding: 34px 0;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 11vw, 74px);
+      }
+      .hero .row {
+        position: relative;
+      }
+      .hero .row img {
+        position: absolute;
+        right: 0;
+        top: -17px;
+        width: 67px;
+      }
+      .hero .row h1 {
+        max-width: 8em;
+      }
+      .hero .row .kicker {
+        max-width: 74%;
+        font-size: 11px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .legend {
+        font-size: 12px;
+        gap: 8px 13px;
+      }
+      .legend i {
+        width: 16px;
+      }
+      .pay summary {
+        grid-template-columns: 1fr auto 16px;
+        gap: 10px;
+      }
+      .pay summary div:nth-child(2) {
+        grid-column: 1/-1;
+        grid-row: 2;
+      }
+      .pay summary strong {
+        font-size: 28px;
+      }
+      .pay summary small {
+        font-size: 13px;
+      }
+      .pay summary b {
+        font-size: 17px;
+      }
+      .entry {
+        grid-template-columns: 1fr auto;
+        gap: 5px;
+      }
+      .entry > :nth-child(2) {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .entry > :last-child {
+        grid-row: 1/3;
+        grid-column: 2;
+      }
+      .entry b {
+        font-size: 17px;
+      }
+      .switch button {
+        font-size: 14px;
+        padding: 9px 11px;
+      }
+      .values {
+        font-size: 14px;
+      }
+      .values small {
+        font-size: 13px;
+      }
+      table {
+        font-size: clamp(12px, 3.5vw, 16px);
+      }
+      .jump {
+        gap: 8px 15px;
+      }
+      .focus .number {
+        font-size: clamp(54px, 15vw, 80px);
+      }
+      .focus .panel-title {
+        font-size: 20px;
+      }
+    }
+    .panel-title {
+      font:
+        750 23px/1.2 DM,
+        sans-serif;
+      text-transform: none;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+    .pay summary strong small {
+      font:
+        600 13px/1 DM,
+        sans-serif;
+    }
+    .labels {
+      position: relative;
+      height: 20px;
+    }
+    .labels span {
+      position: absolute;
+      transform: translateX(-50%);
+    }
+    .labels span:first-child {
+      left: 0;
+      transform: none;
+    }
+    .labels span:nth-child(2) {
+      left: 20%;
+    }
+    .labels span:nth-child(3) {
+      left: 40%;
+    }
+    .labels span:nth-child(4) {
+      left: 60%;
+    }
+    .labels span:nth-child(5) {
+      left: 80%;
+    }
+    .labels span:last-child {
+      right: 0;
+      transform: none;
+    }
+    @media (min-width: 761px) {
+      .hero {
+        padding: 32px 0;
+      }
+      .hero .jump {
+        margin-top: 18px;
+      }
+      .chart {
+        padding-top: 28px;
+      }
+      .pay summary {
+        padding: 15px 0;
+      }
+      .chart h2 {
+        margin: 0;
+      }
+      .hero .lede {
+        margin-top: 12px;
+      }
+      .hero .row img {
+        width: 16%;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero .lede {
+        margin-top: 12px;
+      }
+      .hero .jump {
+        margin-top: 16px;
+      }
+      .chart h2 {
+        margin: 0;
+      }
+      .hero,
+      .chart {
+        padding: 26px 0;
+      }
+      .pay summary {
+        padding: 16px 0;
+      }
+      .labels {
+        font-size: 12px;
+      }
+      .tools button {
+        padding: 9px;
+      }
+    }
+  </style>
+  <div class="tools" role="region" aria-label="Design direction">
+    <span>Design review</span><button data-view="0">A · Compare</button
+    ><button data-view="1">B · My role</button
+    ><button data-view="2">C · Report</button>
+  </div>
+  <header>
+    <div class="wrap">
+      <a href="https://www.nuclearhustle.com/"
+        ><img src="/crew/wordmark.svg" alt="Nuclear Hustle"
+      /></a>
+      <nav>
+        <a href="https://www.nuclearhustle.com/jobs">Find work</a
+        ><a href="https://www.nuclearhustle.com/outages">Outages</a
+        ><a href="https://www.nuclearhustle.com/companies">Companies</a>
+      </nav>
+      <a class="btn" href="https://www.nuclearhustle.com/signup/employer"
+        >Post a job</a
+      >
+    </div>
+  </header>
+  <main></main>
+  <footer class="wrap">
+    Design study · The charts work offline. Job links and sources open online.
+  </footer>
+  <script>
+    const releases = {
+      "21nat": {
+        "17-2161": [75460, 93840, 120380, 136240, 169000, 12670],
+        "19-4051": [60490, 78810, 99340, 106260, 126600, 5360],
+        "51-8011": [79720, 98390, 104260, 126950, 132960, 4820],
+      },
+      "22nat": {
+        "17-2161": [79440, 98320, 122480, 137810, 169580, 12250],
+        "19-4051": [63500, 78410, 100420, 107470, 126050, 5880],
+        "51-8011": [85580, 100190, 115870, 131030, 146100, 5450],
+      },
+      "23nat": {
+        "17-2161": [82150, 100500, 125460, 142700, 174020, 12710],
+        "19-4051": [62700, 76280, 101740, 111420, 128700, 5400],
+        "51-8011": [92270, 103880, 120350, 134100, 151980, 5760],
+      },
+      "24nat": {
+        "17-2161": [88290, 103010, 127520, 157600, 187430, 14740],
+        "19-4051": [64370, 83330, 104240, 113710, 126890, 5990],
+        "51-8011": [99300, 107170, 122610, 131520, 152690, 5720],
+      },
+      "25nat": {
+        "17-2161": [92960, 108690, 133970, 163630, 196290, 15280],
+        "19-4051": [73150, 99110, 110240, 123990, 133600, 6470],
+        "51-8011": [98640, 109440, 122890, 130490, 149310, 5150],
+      },
+      "25st": {
+        Alabama: [97950, 125870, 132570, 154920, 161290, 290],
+        California: [109990, 135400, 172400, 176390, 207740, 1070],
+        "District of Columbia": [128960, 164050, 195190, 204940, 207480, 230],
+        Florida: [90000, 110810, 135400, 160990, 188720, 120],
+        Georgia: [81800, 104870, 132440, 158130, 173100, 200],
+        Idaho: [104070, 107030, 133970, 136500, 176840, "**"],
+        Illinois: [102890, 112260, 134510, 162440, 171060, 1040],
+        Maine: [78440, 110410, 123780, 139240, 147200, 420],
+        Maryland: [103990, 127870, 157960, 190470, 207480, 180],
+        Massachusetts: [67750, 103790, 145760, 161620, 174710, 210],
+        Michigan: [80570, 103680, 129940, 156590, 159030, 330],
+        "New Mexico": [126780, 134370, 164300, 199020, 242730, 500],
+        "New York": [114610, 137260, 141200, 162690, 204940, 150],
+        "North Carolina": [96300, 123720, 131850, 161310, 166200, 460],
+        Ohio: ["*", "*", "*", "*", "*", 190],
+        Pennsylvania: [83250, 103680, 133250, 162100, 167110, 340],
+        "South Carolina": [83970, 104730, 126570, 138250, 159740, 1440],
+        Tennessee: ["*", "*", "*", "*", "*", 720],
+        Texas: [83250, 101980, 128340, 155830, 170600, 190],
+        Virginia: [81480, 98920, 128890, 164010, 192350, "**"],
+        Washington: [83100, 109550, 129480, 153960, 200930, 1380],
+      },
+    };
+    const roles = ["17-2161", "51-8011", "19-4051"].map((code, i) => ({
+      name: ["Nuclear engineer", "Reactor operator", "Nuclear technician"][i],
+      slug: ["engineering", "operations", "health-physics"][i],
+      desc: [
+        "Designs nuclear equipment and directs research, operations or maintenance.",
+        "Monitors and adjusts reactor controls to operate a nuclear power plant.",
+        "Supports research and radiation monitoring, and operates test equipment.",
+      ][i],
+      code,
+      p: releases["25nat"][code],
+      series: [21, 22, 23, 24, 25].map((y) => releases[y + "nat"][code][2]),
+    }));
+    const jobs = "https://www.nuclearhustle.com/jobs/",
+      usd = (n) => "$" + n.toLocaleString("en-US"),
+      k = (n) => "$" + Math.round(n / 1000) + "k";
+    const legend =
+      '<div class="legend"><span><i></i>10th–90th percentile</span><span><i></i>Middle 50%</span><span><i></i>Median</span></div>';
+    const hat = '<img src="/crew/helmet.svg" alt="">';
+    const jump =
+      '<div class="jump"><a href="#roles">Pay by role</a><a href="#posted">Posted pay</a><a href="#state">By state</a><a href="#history">History</a><a href="#faq">FAQ</a><a href="#method">Sources</a></div>';
+    let active = 0,
+      view = 0;
+    function band(r) {
+      const [a, b, c, d, e] = r.p,
+        pos = (v) => (v - 50000) / 1500;
+      return `<div aria-hidden="true"><div class="band"><i style="left:${pos(a)}%;width:${(e - a) / 1500}%"></i><i style="left:${pos(b)}%;width:${(d - b) / 1500}%"></i><i class="pin" style="left:${pos(c)}%"></i></div><div class="labels">${[50, 80, 110, 140, 170, 200].map((n) => "<span>$" + n + "k</span>").join("")}</div></div>`;
+    }
+    function values(r) {
+      return (
+        '<div class="values">' +
+        ["10th", "25th", "Median", "75th", "90th"]
+          .map((v, i) => `<div><small>${v}</small><b>${usd(r.p[i])}</b></div>`)
+          .join("") +
+        "</div>"
+      );
+    }
+    function compare() {
+      return `<section class="chart" id="roles"><div class="wrap"><div class="row"><h2>Pay by role</h2><span class="muted">US annual wages · BLS, May 2025</span></div>${legend}
+ ${roles.map((r) => `<details class="pay"><summary><div><b>${r.name}</b><small>10th–90th · ${k(r.p[0])}–${k(r.p[4])}</small></div>${band(r)}<strong><small>Median</small>${usd(r.p[2])}</strong></summary><div class="inside">${r.desc} BLS estimates ${r.p[5].toLocaleString("en-US")} US jobs in this occupation (SOC ${r.code}).${values(r)}<a href="${jobs}role/${r.slug}">Explore ${r.slug.replace("-", " ")} jobs →</a></div></details>`).join("")}
+ <p class="muted">Select a role for exact percentiles and related jobs.</p></div></section>`;
+    }
+    const tabs = () =>
+      '<div class="switch" role="group" aria-label="Occupation">' +
+      roles
+        .map(
+          (r, i) =>
+            `<button data-role="${i}" aria-pressed="${i === active}">${["Engineer", "Operator", "Technician"][i]}</button>`,
+        )
+        .join("") +
+      "</div>";
+    function focusRole() {
+      const r = roles[active];
+      return `${hat}<h2 class="panel-title">${r.name}</h2><div class="number">${usd(r.p[2])}</div><span class="kicker">US annual median · May 2025</span>${band(r)}<p class="muted" style="margin-top:8px">Line shows the 10th to 90th percentile. The dot marks the median.</p><p style="margin-top:16px">The middle half earned <b>${usd(r.p[1])} to ${usd(r.p[3])}</b> per year.</p><a class="btn" href="${jobs}role/${r.slug}">Explore ${r.slug.replace("-", " ")} jobs →</a>`;
+    }
+    function graph() {
+      const r = roles[active],
+        y = (n) => 218 - (n - 90000) / 250;
+      return `<svg class="graph" viewBox="0 0 460 268" role="img" aria-label="${r.name} median wages, 2021 through 2025, ${r.series.map(usd).join(", ")}">
+ ${[100000, 110000, 120000, 130000].map((n) => `<path d="M15 ${y(n)}H445" stroke="#b6996c" stroke-dasharray="4 4"/>`).join("")}
+ <polyline points="${r.series.map((n, i) => 39 + 95 * i + "," + y(n)).join(" ")}" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+ ${r.series.map((n, i) => `<g transform="translate(${39 + i * 95} 0)" fill="currentColor" text-anchor="middle" font-weight="750"><circle cy="${y(n)}" r="8" stroke="#eeb85e" stroke-width="3"/><text y="${y(n) - 17}">${usd(n)}</text><text y="249">${2021 + i}</text></g>`).join("")}</svg>`;
+    }
+    function hero() {
+      if (view === 0)
+        return `<section class="hero amber"><div class="wrap"><div class="row"><div><span class="kicker">United States / 2026 edition</span><h1>Nuclear salary guide</h1><p class="lede">Compare annual wages for three nuclear occupations, then see what employers advertised on Nuclear Hustle.</p></div>${hat}</div>${jump}</div></section>`;
+      if (view === 1)
+        return `<section class="ink"><div class="wrap"><div class="grid"><div><span class="kicker">Nuclear salary guide / 2026</span><h1>What does<br>your role pay?</h1><p class="lede">Pick a job to see the US median and the range earned by the middle half of workers.</p>${tabs()}</div><div class="focus" aria-live="polite">${focusRole()}</div></div>${jump}</div></section>`;
+      return `<section><div class="wrap"><div class="grid"><div><span class="kicker">Nuclear Hustle / Research / 2026</span><h1>Nuclear salary report</h1><p class="lede">Nuclear engineers earned a median of <b>$133,970</b> in May 2025. Reactor operators were $11,080 behind, but their pay clustered in a much narrower range.</p><a class="btn" href="#roles">Compare the ranges ↓</a></div><div class="focus" style="background:var(--a)"><h2 class="panel-title">Five years of US medians</h2><p style="margin:6px 0 18px">Annual wages in nominal dollars</p>${tabs()}<div id="plot" aria-live="polite">${graph()}</div><small style="color:inherit">BLS annual estimates · <a href="#history">Read the data notes</a></small></div></div>${jump}</div></section>`;
+    }
+    const postings = [
+      ["Operations", 51, 133, 142, 146],
+      ["Administrative", 334, 118, 133, 146],
+      ["Training & Licensing", 35, 102, 118, 139],
+      ["Engineering", 544, 94, 116, 129],
+      ["Health Physics", 32, 76, 90, 96],
+      ["Maintenance", 131, 76, 83, 88],
+      ["Security", 5, 56, 60, 64],
+    ];
+    const states = Object.keys(releases["25st"]).filter(
+      (s) => s !== "District of Columbia",
+    );
+    function statePay(s) {
+      const v = releases["25st"][s][2],
+        diff = v - 133970;
+      return `<p class="kicker">${s} · May 2025</p><div class="number">${v === "*" ? "Unavailable" : usd(v)}</div><p>${v === "*" ? "BLS did not publish a median for this state." : usd(Math.abs(diff)) + " " + (diff > 0 ? "above" : diff < 0 ? "below" : "difference from") + " the US median of $133,970."}</p><a href="${jobs}${s.toLowerCase().replaceAll(" ", "-")}">Browse jobs in ${s} →</a>`;
+    }
+    const more = `<section id="posted" class="ink"><div class="wrap"><span class="kicker">Nuclear Hustle / November 25, 2026 snapshot</span><h2>What employers advertised</h2>
+<p class="lede">1,220 of 3,196 listings disclosed pay. Westinghouse Electric supplied 45% of those listings. These categories cover a wider mix of jobs than the three BLS occupations.</p>
+<p>Each row shows the typical advertised range and the median of the posted midpoints. <a href="#method">How we calculated it</a></p>
+<div class="list">${postings.map(([name, n, lo, mid, hi]) => `<div class="entry"><div><a href="${jobs}role/${name.split(" &")[0].toLowerCase().replace(" ", "-")}">${name} →</a> · ${n} listings</div><span>$${lo}k – $${hi}k</span><span>Median <b>$${mid}k</b></span></div>`).join("")}</div></div></section>
+<section id="state" class="amber"><div class="wrap grid"><div><span class="kicker">BLS / Nuclear engineers only</span><h2>Pay by state</h2><p>Choose a state in the May 2025 table to compare annual medians. Local living costs vary.</p><label style="display:block;margin-top:14px"><b>State</b><br><select>${states.map((s) => `<option ${s === "Illinois" ? "selected" : ""}>${s}</option>`).join("")}</select></label></div><div class="side" aria-live="polite">${statePay("Illinois")}</div></div></section>
+<section id="history"><div class="wrap"><span class="kicker">May 2021 – May 2025</span><h2>How pay changed</h2><p class="source">These national estimates are in each year’s dollars. Survey samples overlap, so differences between years are only a rough guide. Individual raises can vary.</p>
+<table aria-label="Median US annual wages by year"><thead><tr><th>Year</th><th>Engineer</th><th>Operator</th><th>Technician</th></tr></thead><tbody>${[0, 1, 2, 3, 4].map((i) => `<tr><th>${2021 + i}</th>${roles.map((r) => "<td>" + usd(r.series[i]) + "</td>").join("")}</tr>`).join("")}</tbody></table></div></section>
+<section id="faq"><div class="wrap"><h2>Salary questions</h2>${roles.map((r) => `<details><summary>What does a ${r.name.toLowerCase()} earn?</summary><p class="inside">The May 2025 US median was ${usd(r.p[2])} a year. The 10th and 90th percentiles were ${usd(r.p[0])} and ${usd(r.p[4])}. These figures cover all experience levels.</p></details>`).join("")}<details><summary>How should I compare two job offers?</summary><p class="inside">Compare base pay for the same number of hours. Ask about shift premiums, per diem, travel, overtime eligibility and benefits separately. For temporary work, check the number of guaranteed weeks.</p></details></div></section>
+<section id="method"><div class="wrap"><h2>Sources and methods</h2><div class="source"><p>US wages and employment come from the <a href="https://www.bls.gov/oes/tables.htm">BLS Occupational Employment and Wage Statistics tables</a>. Half of workers earn less than the median and half earn more. The 10th percentile is a wage threshold across all workers, including experienced staff. <a href="https://www.bls.gov/oes/oes_ques.htm">Survey limitations</a>.</p><p>For advertised pay, we multiply hourly rates by 2,080 and take the midpoint of each range. Single rates count as posted. We show the median of each category’s minimums, midpoints and maximums separately, rounded to thousands. The table excludes 88 uncategorized postings and requires four listings per category. Small samples can change quickly.</p><a class="btn" href="${jobs}">Find nuclear jobs →</a></div></div></section>`;
+    function draw() {
+      document
+        .querySelectorAll("[data-view]")
+        .forEach((b) =>
+          b.setAttribute("aria-pressed", Number(b.dataset.view) === view),
+        );
+      document.querySelector("main").innerHTML = hero() + compare() + more;
+      document.querySelector("select").onchange = (e) =>
+        (document.querySelector(".side").innerHTML = statePay(e.target.value));
+      document.querySelectorAll("[data-role]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            active = Number(b.dataset.role);
+            document
+              .querySelectorAll("[data-role]")
+              .forEach((el) => el.setAttribute("aria-pressed", el === b));
+            if (view === 1)
+              document.querySelector(".focus").innerHTML = focusRole();
+            else document.querySelector("#plot").innerHTML = graph();
+          }),
+      );
+    }
+    document.querySelectorAll("[data-view]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          view = Number(b.dataset.view);
+          draw();
+          scrollTo(0, 0);
+        }),
+    );
+    draw();
+  </script>
+</html>
