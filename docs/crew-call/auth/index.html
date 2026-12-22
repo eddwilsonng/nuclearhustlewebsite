@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="form-action 'none'; connect-src 'none'"
+  />
+  <title>Public accounts · Nuclear Hustle design study</title>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url(/crew/anton-latin-400-normal.woff2);
+    }
+    @font-face {
+      font-family: DM;
+      src: url(/crew/dm-sans-latin-wght-normal.woff2);
+      font-weight: 100 900;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      --ink: #271339;
+      --gold: #eeb85e;
+      --paper: #fbf8f3;
+      color: var(--ink);
+      background: var(--paper);
+      font:
+        16px/1.45 DM,
+        sans-serif;
+      margin: 0;
+    }
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+      font-weight: 750;
+    }
+    button,
+    select {
+      font: inherit;
+      font-weight: 750;
+      color: inherit;
+      cursor: pointer;
+    }
+    aside,
+    header,
+    .row,
+    .buttons,
+    .title,
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    aside {
+      background: var(--ink);
+      color: white;
+      padding: 8px 5%;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+    select {
+      color: var(--ink);
+      padding: 6px;
+      background: white;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    header {
+      background: var(--gold);
+      height: 76px;
+      border-bottom: 2px solid;
+      padding: 0 5%;
+    }
+    header img {
+      width: 218px;
+      display: block;
+    }
+    header a:last-child {
+      text-decoration: none;
+    }
+    main {
+      max-width: 510px;
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+    }
+    h1,
+    h2 {
+      margin: 0;
+      font:
+        400 clamp(46px, 5vw, 66px)/1.08 Anton,
+        sans-serif;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    h1:focus {
+      outline: none;
+    }
+    .title img {
+      width: 25%;
+      max-width: 114px;
+    }
+    p {
+      margin: 12px 0 22px;
+    }
+    label {
+      display: block;
+      font-weight: 750;
+      margin-top: 16px;
+    }
+    .field,
+    .wide,
+    .option {
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      background: white;
+      padding: 0 14px;
+      min-height: 50px;
+      width: 100%;
+    }
+    .field {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-weight: 450;
+      overflow-wrap: anywhere;
+    }
+    .field button {
+      background: none;
+      border: none;
+      min-height: 44px;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+    .wide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .wide svg {
+      width: 20px;
+    }
+    .primary {
+      background: var(--ink);
+      color: white;
+      margin-top: 22px;
+    }
+    button:disabled {
+      cursor: default;
+      background: #e6ded7;
+      color: #594e5d;
+      border-color: #867c83;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      margin: 20px 0 0;
+    }
+    .divider:after,
+    .divider:before {
+      content: "";
+      height: 1px;
+      background: #cfc6c5;
+      flex: 1;
+    }
+    .links {
+      border-top: 1px solid #cfc6c5;
+      margin-top: 24px;
+      padding-top: 16px;
+      display: grid;
+      gap: 14px;
+    }
+    .agree {
+      display: flex;
+      align-items: center;
+      font-size: 15px;
+      margin: 0 0 18px;
+      gap: 10px;
+      font-weight: 500;
+    }
+    input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--ink);
+      flex-shrink: 0;
+    }
+    .option {
+      background: none;
+      border: none;
+      border-radius: 0;
+      border-top: 2px solid;
+      padding: 22px 0;
+      text-decoration: none;
+    }
+    .option b {
+      font-size: 22px;
+    }
+    .option small {
+      display: block;
+      font-size: 16px;
+      font-weight: 450;
+      margin-top: 6px;
+      max-width: 34ch;
+    }
+    .option span:last-child {
+      font-size: 30px;
+    }
+    .option:last-child {
+      border-bottom: 2px solid;
+    }
+    .right {
+      display: block;
+      text-align: right;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+    #message:not(:empty) {
+      padding: 12px 14px;
+      border-left: 4px solid var(--ink);
+      background: #fbe9cc;
+      margin: 18px 0;
+    }
+    #message.error:not(:empty) {
+      background: #ffe3db;
+      color: #791b15;
+      border-color: currentColor;
+    }
+    :focus-visible {
+      outline: 3px solid #87501a;
+      outline-offset: 4px;
+    }
+    aside :focus-visible {
+      outline-color: white;
+    }
+    @media (hover: hover) {
+      .option:hover b,
+      header a:hover {
+        text-decoration: underline;
+      }
+      .wide:enabled:hover {
+        box-shadow: 0 3px 0 var(--gold);
+      }
+    }
+    @media (min-width: 900px) {
+      .split main {
+        display: grid;
+        max-width: none;
+        grid-template-columns: 44% 56%;
+        padding: 0;
+        min-height: calc(100vh - 129px);
+      }
+      .split .lead {
+        background: var(--gold);
+        padding: 8vh 5vw;
+      }
+      .split .title {
+        flex-direction: column-reverse;
+        align-items: start;
+        gap: 30px;
+      }
+      .split .title img {
+        width: 58%;
+        max-width: 270px;
+      }
+      .split h1 {
+        font-size: min(6.2vw, 97px);
+      }
+      .split .lead p {
+        max-width: 34ch;
+        font-size: 21px;
+      }
+      .split .content {
+        width: min(80%, 470px);
+        margin: 9vh auto;
+      }
+    }
+    @media (max-width: 650px) {
+      aside {
+        font-size: 12px;
+        gap: 6px;
+      }
+      aside span {
+        width: 100%;
+      }
+      select {
+        max-width: 48%;
+      }
+      header {
+        height: 60px;
+        font-size: 14px;
+      }
+      header img {
+        width: 45vw;
+      }
+      main {
+        padding: 26px 5%;
+      }
+      h1 {
+        font-size: clamp(34px, 9.8vw, 49px);
+      }
+      .title img {
+        max-width: 22%;
+      }
+      .field {
+        font-size: 15px;
+      }
+      .row {
+        display: block;
+      }
+    }
+  </style>
+  <aside aria-label="Study controls">
+    <span>Private study · Fixed examples · No data sent</span>
+    <select aria-label="Layout">
+      <option value="compact">A · Compact</option>
+      <option value="split">B · Split desktop</option>
+    </select>
+    <select aria-label="Screen"></select>
+  </aside>
+  <header>
+    <a href="/"><img src="/crew/wordmark.svg" alt="Nuclear Hustle" /></a
+    ><a href="/jobs">Browse jobs →</a>
+  </header>
+  <main></main>
+  <script>
+    const screens = {
+      login: ["Log in", "Welcome back. Use your Nuclear Hustle account."],
+      signup: [
+        "Join the crew",
+        "Choose how you’ll use Nuclear Hustle. Both accounts are free.",
+      ],
+      seeker: [
+        "Find work",
+        "Save jobs, reuse your resume and track your applications.",
+      ],
+      employer: [
+        "Start hiring",
+        "Post a US nuclear job for free for 60 days. You can add Featured later.",
+      ],
+      forgot: ["Reset password", "Enter your email to request a reset link."],
+      sent: [
+        "Check your inbox",
+        "If an account exists for that address, we’ve sent a reset link. Check your spam folder too.",
+      ],
+      expired: [
+        "Link expired",
+        "This link has expired or has already been used. Request another one to continue.",
+      ],
+      reset: ["New password", "Choose a password with at least 8 characters."],
+    };
+    const [layout, screen] = document.querySelectorAll("select");
+    for (const [key, [title]] of Object.entries(screens))
+      screen.add(new Option(title, key));
+    const link = (key, copy) => '<a href="#' + key + '">' + copy + "</a>";
+    const option = (key, title, copy) =>
+      '<a class="option" href="#' +
+      key +
+      '"><span><b>' +
+      title +
+      "</b><small>" +
+      copy +
+      '</small></span><span aria-hidden="true">→</span></a>';
+    const field = (name, value) =>
+      "<div><label>" +
+      name +
+      '</label><div class="field">' +
+      value +
+      "</div></div>";
+    const password = (name) =>
+      field(
+        name,
+        '<span>•••••••••••</span><button aria-label="Show ' +
+          name +
+          ' " data-show>Show</button>',
+      );
+    const primary = (label) =>
+      '<button class="wide primary" data-go>' + label + " →</button>";
+    const main = document.querySelector("main");
+    function draw() {
+      const key = location.hash.slice(1);
+      const k = Object.hasOwn(screens, key) ? key : "login";
+      screen.value = k;
+      layout.value =
+        new URLSearchParams(location.search).get("layout") === "split"
+          ? "split"
+          : "compact";
+      document.body.className = layout.value;
+      const [title, intro] = screens[k];
+      const hire = k === "employer",
+        join = hire || k === "seeker";
+      const email = field(hire ? "Work email" : "Email", "alex@example.com");
+      let html = "",
+        more = "";
+      if (k === "signup") {
+        html =
+          option(
+            "seeker",
+            "I’m looking for a job",
+            "Save vacancies, apply with your resume and track applications.",
+          ) +
+          option(
+            "employer",
+            "I’m hiring",
+            "List a role for 60 days for free and manage applicants.",
+          );
+      } else if (k === "forgot") html = email + primary("Send reset link");
+      else if (k === "sent")
+        html =
+          option(
+            "reset",
+            "Preview a valid link",
+            "Example recovery email destination",
+          ) + link("expired", "Preview an expired link");
+      else if (k === "expired") html = link("forgot", "Request a new link →");
+      else if (k === "reset")
+        html =
+          password("New password") +
+          password("Confirm password") +
+          primary("Update password");
+      else {
+        if (join)
+          html =
+            '<label class="agree"><input type="checkbox"><span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</span></label>';
+        html +=
+          '<button class="wide" data-google>Continue with Google</button><div class="divider">or use email</div>';
+        if (join)
+          html += field(hire ? "Your name" : "Full name", "Alex Morgan");
+        if (hire) html += field("Company name", "Example Engineering");
+        html += email + password("Password");
+        if (join) html += "<small>At least 8 characters</small>";
+        else
+          html +=
+            '<div class="right">' +
+            link("forgot", "Forgot password?") +
+            "</div>";
+        html += primary(join ? "Create account" : "Log in");
+        if (join) more = link("signup", "Change account type");
+      }
+      if (k === "login")
+        more = "<div>New here? " + link("signup", "Create a free account") + "</div>";
+      else more += "<div>" + link("login", "Back to login") + "</div>";
+      main.innerHTML =
+        '<div class="lead"><div class="title"><h1 tabindex="-1">' +
+        title +
+        '</h1><img src="/crew/helmet.svg" alt=""></div><p>' +
+        intro +
+        '</p></div><div class="content">' +
+        html +
+        '<div role="status" id="message"></div><div class="links">' +
+        more +
+        "</div></div>";
+      const box = main.querySelector("input");
+      if (box) {
+        box.onchange = () =>
+          main
+            .querySelectorAll(".wide")
+            .forEach((el) => (el.disabled = !box.checked));
+        box.onchange();
+      }
+    }
+    main.onclick = (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.hasAttribute("data-show")) {
+        const visible = btn.textContent === "Show";
+        btn.previousElementSibling.textContent = visible
+          ? "Example123!"
+          : "•••••••••••";
+        btn.textContent = visible ? "Hide" : "Show";
+        btn.setAttribute(
+          "aria-label",
+          btn.textContent +
+            " " +
+            btn.parentNode.previousElementSibling.textContent,
+        );
+        return;
+      }
+      if (screen.value === "forgot") {
+        location.hash = "sent";
+        return;
+      }
+      const m = document.querySelector("#message");
+      const error =
+        screen.value === "login" &&
+        !btn.hasAttribute("data-google") &&
+        !m.textContent;
+      m.classList.toggle("error", error);
+      m.textContent = error
+        ? "Email or password incorrect. Try again or reset your password."
+        : "End of the public demo. No account or password was changed.";
+    };
+    screen.onchange = () => (location.hash = screen.value);
+    layout.onchange = () => {
+      history.replaceState(null, "", "?layout=" + layout.value + location.hash);
+      draw();
+    };
+    window.onhashchange = () => {
+      draw();
+      main.querySelector("h1").focus({ preventScroll: true });
+      scrollTo(0, 0);
+    };
+    draw();
+  </script>
+</html>

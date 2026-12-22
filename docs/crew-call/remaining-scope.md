@@ -1,11 +1,11 @@
 # Crew Call · Remaining website scope
 
-**Owner decision after 3332b92** — Public pages only. Include public login, registration for both roles, password recovery and public prompts. Stop at authentication. Signed-in onboarding, posting, payment, account and dashboard screens belong to another project. The [pricing studies](pricing/README.md) await selection.
+**Owner decision after 3332b92** — Public pages only. Include public login, registration for both roles, password recovery and public prompts. Stop at authentication. Signed-in onboarding, posting, payment, account and dashboard screens belong to another project. The approved pricing page is integrated.
 
 | Public sequence | Current status |
 | --- | --- |
 | Pricing and employer proposition | Approved Board integrated on the branch |
-| Login, registration, forgotten and reset password | Outstanding |
+| Login, registration, forgotten and reset password | [Two private layouts ready for review](auth/README.md) |
 | Salary and skills reports | Outstanding |
 | Weekly picks, alerts and unsubscribe | Partial |
 | About, Contact, legal pages and HTML sitemap | Outstanding |

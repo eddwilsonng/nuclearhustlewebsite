@@ -82,3 +82,9 @@ Use /study/pricing.html?v=1&solo for the revised Board. Switch Standard and Feat
 The branch now serves Board at /pricing. The former study remains an archive. TypeScript and targeted ESLint passed. Both Chromium cases in e2e/pricing.spec.ts passed with scripts enabled and disabled against the isolated compiled Next copy. Verified Standard and Featured at 320, 390, 768, 1024 and 1440px with no document overflow. At 390px the main CTA began at 364px including the preview notice. Reviewed desktop and mobile captures. Registration opened with its encoded posting destination. No signup was submitted.
 
 Compared the old and new signed-out pages on the same private preview. All four original main destinations remained, with #featured and /contact added. Title, description, canonical, Open Graph and four parsed JSON-LD blocks matched. The H1 now names nuclear job posting directly. The isolated build omits connected services and skips type validation of mocks. Branch type checking ran separately. Signed-in rendering, payments and release checks remain deferred.
+
+## Private preview after 0e33df4
+
+The active isolated compiled copy is now /workspace/public-review on port 3000. The prior fixture limitations still apply. The final pricing comparison again matched all metadata and schema. Axe at 390 and 1440px in both placement states reported a region best-practice finding on the shared skip link outside a landmark after labelling the preview notice. Keep skip access first and check source order across the shell at consistency review. No other findings in those scans.
+
+Review /study/auth.html?layout=compact#login and /study/auth.html?layout=split#employer. See [limitations and research](docs/crew-call/auth/README.md). Fields use fixed examples. No production authentication code changed.

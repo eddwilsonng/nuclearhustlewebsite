@@ -8,7 +8,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Current decision · Public pages only
 
-The owner separated all signed-in experiences into another project. Follow the [revised public sequence](remaining-scope.md). The [pricing research, three studies and Section 23 review](pricing/README.md) are ready for selection. Board is recommended. Preserve direct employer registration and stop at the public handoff. No pricing integration until owner approval. Public authentication pages follow.
+The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. Review [Compact and Split](auth/README.md) for public account screens next. No auth implementation until owner review.
 
 ## Work already done
 
@@ -110,7 +110,7 @@ See the [remaining scope and priorities](remaining-scope.md) before any new desi
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review the three pricing studies with the owner before integration. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
+1. Review the authentication layouts with the owner before integration. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 

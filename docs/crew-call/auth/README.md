@@ -1,0 +1,30 @@
+# Public authentication · Design decision
+
+Recommend **Compact** for login and recovery. Compare Split on desktop for registration, especially the employer path from pricing. Below 900px both deliberately use the same compact flow. Await selection before changing the application.
+
+## Audit and evidence
+
+The existing [public routes](../../../src/app/%28auth%29) already share [fields and forms](../../../src/components/auth) and [server actions](../../../src/lib/auth/actions.ts). They use the earlier centered account shell. Pricing now promises a free listing before opening employer registration. Keep that promise visible. A worker entering from Save should retain the safe return to the intended job. An existing account holder needs login without choosing a role. Preserve the direct links between signup types, role-specific Google flow, safe redirects, server errors and the employer setup progress indicator in integration. The study simplifies navigation and progress to isolate layout.
+
+- Login accepts Google or email and password. Retain the show control, forgot link, failure feedback and registration redirect.
+- /signup separates intent before collecting information. Keep both free options. Job seekers enter their name, email and password. Employers add company and work email. Acceptance of Terms and Privacy gates both account creation paths.
+- /forgot-password keeps the same conditional confirmation regardless of whether the address exists. /reset-password needs a recovery session. Preserve the eight-character minimum, confirmation, mismatch and expired-link recovery. The preview simulates both destinations. Stop before authenticated onboarding, employer verification and dashboard.
+- [web.dev on sign-in](https://web.dev/articles/sign-in-form-best-practices) supports visible labels, appropriate keyboards and password reveal. [Its signup guidance](https://web.dev/articles/sign-up-form-best-practices) supports clear account creation, minimal fields, autofill and federated access. Keep current password manager attributes and paste support. Do not introduce new account requirements.
+- Public forms have a utility purpose. Check titles, descriptions, inherited canonical and robots behavior, return query privacy and links to help, legal pages and public browsing before integration. Keep private states out of indexable content.
+
+## Section 23 critique
+
+| Perspective | Compact | Split |
+| --- | --- | --- |
+| Art direction | Small A3 punctuates the heading. One reading column. | A larger helmet and amber panel carry the page at desktop size. |
+| Brand | Familiar header keeps frequently used tasks quiet. | Stronger transition from pricing but considerable empty space during recovery. |
+| Product | Help and identity stay together. Keep the signup prompt on one line where possible. | Employer context stays beside longer forms. Eye travel increases for login. |
+| Engineering | Best fit for existing primitives and current source order. | Test reflow at the transition, keyboard focus, errors and browser zoom. |
+| Search | Direct, descriptive page headings. | Same content order. Avoid splitting headings or adding promotional copy to fill the panel. |
+| Visitor walkthrough | Quickest visual path to a returning login by inspection. | Clear entry proposition for hiring. No visitor preference or speed claim. |
+
+## Private review
+
+Copy index.html to public/study/auth.html in the isolated preview only. Select layout and screen or use ?layout=compact#login and ?layout=split#employer. No real inputs for credentials, storage, account actions or email. The first example login shows a retry message. The password control reveals only example text. The desktop layouts and common mobile flow are visual studies, not functional auth tests.
+
+Chromium checked eight states per layout at 320, 390 and 1440px without document overflow. Inspected desktop and phone captures. Exercised consent gating, demo sign-up, reveal, login error, recovery confirmation, expired link and retry. The fixed examples cannot validate autofill, mobile keyboards, real error focus, redirects or delivery. No worker interviews.
