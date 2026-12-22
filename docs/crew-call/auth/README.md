@@ -1,6 +1,8 @@
 # Public authentication · Design decision
 
-Recommend **Compact** for login and recovery. Compare Split on desktop for registration, especially the employer path from pricing. Below 900px both deliberately use the same compact flow. Await selection before changing the application.
+**Approved and integrated after c0bc3b4.** Use Split for account choice and registration from 900px, Compact for login and password recovery, and one column below 900px. The studies below document the earlier review.
+
+[PublicAuth](../../../src/components/auth/PublicAuth.tsx) scopes layout and messaging to the six public routes. Google’s light button artwork supplies the local G. The existing actions, consent check, progress indicator and direct links between roles remain. The job duration follows the same source as pricing. Authenticated onboarding keeps its existing layout. See the [handover](../../../crew-call-handover.md) for verification.
 
 ## Audit and evidence
 
@@ -35,4 +37,4 @@ Select Suggested flow or open /study/auth.html?layout=flow#signup. Use Split on 
 
 The existing AuthShared button has a multicolour G. The study previously omitted it. The study now embeds the G rendered from the light Android + Web SVG in [Google’s button assets](https://developers.google.com/identity/branding-guidelines). Use Sign in with Google on login and Sign up with Google on registration. Terms still gate both signup methods.
 
-Checked all eight states at 320, 390 and 1440px, logo loading, consent gating, simulated failure and recovery in Chromium. No horizontal document overflow observed. Fixed examples only. Await owner selection before implementation.
+Checked all eight states at 320, 390 and 1440px, logo loading, consent gating, simulated failure and recovery in Chromium. No horizontal document overflow observed. Fixed examples only. The owner subsequently selected this flow.

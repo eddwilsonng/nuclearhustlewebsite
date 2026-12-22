@@ -1,7 +1,12 @@
+import { JOB_DURATION_DAYS } from "@/lib/jobs/expiry";
+import { PublicAuth } from "@/components/auth/PublicAuth";
 import Link from "next/link";
 import { EmployerSignupForm } from "@/components/auth/EmployerSignupForm";
 import { AuthError } from "@/components/auth/AuthShared";
-import { EMPLOYER_SETUP_STEPS, OnboardingSteps } from "@/components/auth/OnboardingSteps";
+import {
+  EMPLOYER_SETUP_STEPS,
+  OnboardingSteps,
+} from "@/components/auth/OnboardingSteps";
 import { withRedirect } from "@/lib/redirects";
 
 export const metadata = {
@@ -17,20 +22,17 @@ export default async function EmployerSignupPage({
   const { redirect, error } = await searchParams;
 
   return (
-    <div className="w-full max-w-lg">
+    <PublicAuth
+      panel="employer"
+      title="Start hiring"
+      intro={`List a US nuclear job for ${JOB_DURATION_DAYS} days, free. Choose where applications go.`}
+    >
+      <h2 className="auth-subtitle">Create an employer account</h2>
       <OnboardingSteps
-        className="mb-6"
+        className="mb-4"
         steps={EMPLOYER_SETUP_STEPS}
         current={0}
       />
-      <h1 className="mb-1 font-sans text-3xl font-bold leading-tight text-ink md:text-4xl">
-        Post jobs, find talent.
-      </h1>
-      <p className="mb-8 font-sans text-sm leading-relaxed text-secondary">
-        Posting is free. Listings reach operators, engineers, health physics and
-        maintenance crews looking for plant work.
-      </p>
-
       {error ? (
         <div className="mb-6">
           <AuthError>{error}</AuthError>
@@ -39,20 +41,26 @@ export default async function EmployerSignupPage({
 
       <EmployerSignupForm redirect={redirect} />
 
-      <div className="mt-8 space-y-2 border-t border-rule pt-6">
+      <div className="mt-5 space-y-1">
         <p className="font-sans text-sm text-secondary">
           Looking for a job?{" "}
-          <Link href={withRedirect("/signup/job-seeker", redirect)} className="font-semibold text-ink underline underline-offset-2">
+          <Link
+            href={withRedirect("/signup/job-seeker", redirect)}
+            className="font-semibold text-ink underline underline-offset-2"
+          >
             Job seeker sign up →
           </Link>
         </p>
         <p className="font-sans text-sm text-secondary">
           Have an account?{" "}
-          <Link href={withRedirect("/login", redirect)} className="font-semibold text-ink underline underline-offset-2">
+          <Link
+            href={withRedirect("/login", redirect)}
+            className="font-semibold text-ink underline underline-offset-2"
+          >
             Log in →
           </Link>
         </p>
       </div>
-    </div>
+    </PublicAuth>
   );
 }

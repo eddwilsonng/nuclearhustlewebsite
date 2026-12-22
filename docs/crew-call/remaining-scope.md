@@ -5,7 +5,7 @@
 | Public sequence | Current status |
 | --- | --- |
 | Pricing and employer proposition | Approved Board integrated on the branch |
-| Login, registration, forgotten and reset password | [Two private layouts ready for review](auth/README.md) |
+| Login, registration, forgotten and reset password | [Approved combined flow integrated](auth/README.md) |
 | Salary and skills reports | Outstanding |
 | Weekly picks, alerts and unsubscribe | Partial |
 | About, Contact, legal pages and HTML sitemap | Outstanding |

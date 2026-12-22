@@ -1,7 +1,11 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { signUpJobSeeker, signInWithGoogle, type ActionState } from "@/lib/auth/actions";
+import {
+  signUpJobSeeker,
+  signInWithGoogle,
+  type ActionState,
+} from "@/lib/auth/actions";
 import { Button } from "@/components/ui/Button";
 import { FieldError, TextField } from "@/components/ui/Field";
 import { TermsAcceptance } from "@/components/legal/TermsAcceptance";
@@ -17,19 +21,38 @@ export function JobSeekerSignupForm({ redirect }: { redirect?: string }) {
 
   return (
     <div className="space-y-5">
-      <TermsAcceptance id="seeker-terms" checked={accepted} onChange={setAccepted} />
-      {state.fieldErrors?.acceptedTerms ? <FieldError>{state.fieldErrors.acceptedTerms}</FieldError> : null}
+      <TermsAcceptance
+        inlineLinks
+        id="seeker-terms"
+        checked={accepted}
+        onChange={setAccepted}
+      />
+      {state.fieldErrors?.acceptedTerms ? (
+        <FieldError>{state.fieldErrors.acceptedTerms}</FieldError>
+      ) : null}
 
       <form action={signInWithGoogle}>
-        <input type="hidden" name="acceptedTerms" value={accepted ? "on" : ""} />
-        <GoogleAuthButton role="job_seeker" redirect={redirect} disabled={!accepted} />
+        <input
+          type="hidden"
+          name="acceptedTerms"
+          value={accepted ? "on" : ""}
+        />
+        <GoogleAuthButton
+          role="job_seeker"
+          redirect={redirect}
+          disabled={!accepted}
+        />
       </form>
 
       <AuthDivider />
 
       <form action={formAction} className="space-y-5" noValidate>
         {redirect && <input type="hidden" name="redirect" value={redirect} />}
-        <input type="hidden" name="acceptedTerms" value={accepted ? "on" : ""} />
+        <input
+          type="hidden"
+          name="acceptedTerms"
+          value={accepted ? "on" : ""}
+        />
         {state.error && <AuthError>{state.error}</AuthError>}
 
         <TextField
@@ -60,7 +83,12 @@ export function JobSeekerSignupForm({ redirect }: { redirect?: string }) {
           error={state.fieldErrors?.password}
         />
 
-        <Button type="submit" variant="primary" fullWidth disabled={isPending || !accepted}>
+        <Button
+          type="submit"
+          variant="primary"
+          fullWidth
+          disabled={isPending || !accepted}
+        >
           {isPending ? "Creating account…" : "Create account"}
         </Button>
       </form>

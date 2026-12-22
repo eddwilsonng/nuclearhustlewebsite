@@ -6,6 +6,16 @@ Earlier review target [432bc90](https://github.com/eddwilsonng/nuclearhustlewebs
 
 The owner confirmed completion of the validation tests. The [31-section review](docs/crew-call/brief-review.md) supersedes earlier testing priorities. The historical evidence below does not specify every device, participant result or assistive technology used. No repeat validation round is planned.
 
+## Public accounts after c0bc3b4
+
+The owner approved the combined account flow. The six public routes use Crew Call. Existing auth actions, redirects, signed-in onboarding, dashboards and payment code remain unchanged. The next creative review is the Nuclear Salary Guide. Keep release and connected service testing separate.
+
+Branch TypeScript and targeted ESLint passed. All five Chromium cases in e2e/public-auth.spec.ts and e2e/pricing.spec.ts passed on the isolated compiled preview. These exercise the pricing handoff with scripts enabled and disabled, both role choices, Google and email consent, return paths, password visibility, login error and recovery navigation. No credentials, real signups, OAuth exchanges or email sends were tested.
+
+All eight states rendered without document overflow at 320, 390, 768, 899, 900, 1024 and 1440px. Compared titles, descriptions, robots, canonicals, Open Graph and JSON-LD where present against the previous fixture build. All matched. Axe at 390 and 1440px reported only the existing shared skip-link landmark finding. Revisit the shared shell at consistency review. Verified all six public routes returned HTTP 200 after switching the preview.
+
+The current private snapshot is /workspace/accounts on port 3000. It supersedes older preview locations below. Only this disposable copy simulates email confirmation at /forgot-password?demo=sent and a valid recovery session at /reset-password?demo=valid. It skips type checks on fixtures and blocks auth submissions. The build completed with a dynamic font fetch warning for star and arrow glyphs during static generation. Check generated share imagery before release.
+
 ## Pricing review after 3332b92
 
 The owner limited the project to public pages, including public authentication. Exclude all signed-in work. Review [Board, Rates and Calendar](docs/crew-call/pricing/README.md) at /study/pricing.html?v=1, 2 or 3 in the private Cloud copy. The live application route /pricing remains unchanged. Board is recommended pending owner review. The study links to signup for inspection only. No account actions were exercised.

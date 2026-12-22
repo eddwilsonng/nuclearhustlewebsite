@@ -1,3 +1,4 @@
+import { PublicAuth } from "@/components/auth/PublicAuth";
 import Link from "next/link";
 import { getUser } from "@/lib/auth/actions";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
@@ -9,35 +10,21 @@ export const metadata = {
 export default async function ResetPasswordPage() {
   const user = await getUser();
 
-  if (!user) {
+  if (!user)
     return (
-      <div className="w-full max-w-md">
-        <h1 className="mb-2 font-sans text-3xl font-bold leading-tight text-ink md:text-4xl">
-          Link expired.
-        </h1>
-        <p className="mb-8 font-sans text-sm text-secondary">
-          This reset link is invalid or has already been used. Request a new one.
-        </p>
-        <Link
-          href="/forgot-password"
-          className="font-sans text-sm font-semibold text-ink underline underline-offset-2"
-        >
-          Request a new link →
-        </Link>
-      </div>
+      <PublicAuth
+        title="Link expired"
+        intro="This link is invalid, expired or already used. Request another one to continue."
+      >
+        <Link href="/forgot-password">Request a new link →</Link>
+      </PublicAuth>
     );
-  }
-
   return (
-    <div className="w-full max-w-md">
-      <h1 className="mb-2 font-sans text-3xl font-bold leading-tight text-ink md:text-4xl">
-        Choose a new password.
-      </h1>
-      <p className="mb-8 font-mono text-xs uppercase tracking-widest text-secondary">
-        Then you can sign in as usual
-      </p>
-
+    <PublicAuth
+      title="New password"
+      intro="Choose a password with at least 8 characters."
+    >
       <ResetPasswordForm />
-    </div>
+    </PublicAuth>
   );
 }

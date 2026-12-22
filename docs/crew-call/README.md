@@ -8,7 +8,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Current decision · Public pages only
 
-The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. Review [Compact and Split](auth/README.md) for public account screens next. No auth implementation until owner review.
+The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. The owner approved the [combined account flow](auth/README.md). All six public routes now use Crew Call. Next, audit the Nuclear Salary Guide and develop alternatives for review.
 
 ## Work already done
 
@@ -110,7 +110,7 @@ See the [remaining scope and priorities](remaining-scope.md) before any new desi
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review the authentication layouts with the owner before integration. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
+1. Review the public account implementation. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
@@ -118,10 +118,10 @@ Update this record as work is verified. Keep the original brief unchanged. No me
 
 ### Board revision
 
-Owner feedback focused on Board's pricing hierarchy and indistinct placement toggle. [Revised Board](pricing/README.md#board-revision-after-c71b0d6) leads with free posting and gives Featured the first dedicated comparison section. Review before integration. Rates and Calendar remain available.
+Owner feedback focused on Board's pricing hierarchy and indistinct placement toggle. [Revised Board](pricing/README.md#board-revision-after-c71b0d6) leads with free posting and gives Featured the first dedicated comparison section. Integrated in 0e33df4. Rates and Calendar remain available.
 
 ## Board approved and integrated after 0a75d28
 
-The owner selected revised Board and authorised integration. /pricing now uses the shared Crew Call shell and a script-free placement comparison. This supersedes the earlier selection pause. See the [handover](../../crew-call-handover.md) for checks. Next study covers public authentication only. No signed-in screens or production services are in scope.
+The owner selected revised Board and authorised integration. /pricing now uses the shared Crew Call shell and a script-free placement comparison. This supersedes the earlier selection pause. See the [handover](../../crew-call-handover.md) for checks. No signed-in screens or production services are in scope.
 
-The [suggested account flow](auth/README.md#suggested-flow-after-a50aa56) combines the two layouts and restores Google branding in the private study. Review before integration.
+The [suggested account flow](auth/README.md#suggested-flow-after-a50aa56) combines the two layouts and restores Google branding in the private study. The owner approved this direction after c0bc3b4. The application now uses it.

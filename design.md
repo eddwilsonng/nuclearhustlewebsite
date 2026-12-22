@@ -401,3 +401,9 @@ recipes, or a second headless component library.
 The approved Board revision supersedes the earlier guide for /pricing. Lead with the free listing and its duration, then link separately to the one-time upgrade. Give Featured the first comparison section in plum. Follow it with the standard benefits and native FAQ. Pull both durations and the paid price from the shared offer and expiry modules.
 
 Keep the demonstration clearly labelled as a sample. In Standard the role looks like its neighbours. In Featured it joins the pinned group with an amber edge, badge, homepage and digest explanation. Native radios work without scripts. Preserve the real site header and footer, employer signup return target, signed-out login, invoice contact and both USD offers.
+
+## Crew Call · Public accounts
+
+Use the shared PublicAuth layout for account choice, signup, login and password recovery. From 900px, give registration a 44% amber panel with the helmet, purpose and one relevant group of links. Account choice points to the community, job seekers to outages and employers to listing options. Below 900px keep the title, helmet and benefit above a single form column. Login and recovery stay compact at every size.
+
+Keep the form column at most 470px wide. Use visible labels, white fields, plum actions and the official multicolour G on white. Link Terms and Privacy in the agreement and require consent for both signup methods. Keep password reveal, field errors, recovery links and the employer setup indicator. The existing signed-in layout remains separate.
