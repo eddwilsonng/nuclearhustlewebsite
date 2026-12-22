@@ -1,0 +1,1834 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex,nofollow" /><title>
+    Nuclear Hustle · Skills report design review
+  </title>
+  <style>
+    @font-face {
+      font-family: Anton;
+      src: url("/crew/anton-latin-400-normal.woff2");
+    }
+    @font-face {
+      font-family: DM;
+      src: url("/crew/dm-sans-latin-wght-normal.woff2");
+      font-weight: 100 1000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-padding-top: 72px;
+    }
+    body {
+      --p: #271339;
+      --a: #eeb85e;
+      --bg: #fbf8f3;
+      --l: #d6cec9;
+      margin: 0;
+      background: var(--bg);
+      color: var(--p);
+      font:
+        17px/1.46 DM,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .wrap {
+      width: min(90%, 1150px);
+      margin: auto;
+    }
+    a,
+    button,
+    select {
+      font: inherit;
+      font-weight: 700;
+      color: inherit;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+    :focus-visible {
+      outline: 3px solid #158ac9;
+      outline-offset: 3px;
+    }
+    .row,
+    .tabs,
+    header .wrap,
+    nav,
+    .links,
+    .pick {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: #1a0e26;
+      color: white;
+      justify-content: center;
+      padding: 7px;
+      gap: 9px;
+      font-size: 14px;
+    }
+    button {
+      border: 0;
+      background: transparent;
+      border-radius: 8px;
+      padding: 9px 16px;
+    }
+    button[aria-pressed="true"] {
+      background: var(--a);
+      color: var(--p);
+    }
+    header,
+    .yellow {
+      background: var(--a);
+      border-bottom: 2px solid var(--p);
+    }
+    header .wrap {
+      min-height: 76px;
+      font-size: 15px;
+    }
+    header img {
+      width: 202px;
+      display: block;
+    }
+    .btn {
+      background: var(--p);
+      color: white;
+      border-radius: 40px;
+      padding: 12px 20px;
+      text-decoration: none;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2 {
+      font:
+        400 clamp(48px, 6.2vw, 88px)/1.08 Anton,
+        sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.025em;
+    }
+    h1 {
+      transform: skew(-5deg);
+      transform-origin: bottom left;
+    }
+    h2 {
+      font-size: clamp(33px, 3.7vw, 54px);
+    }
+    h3 {
+      font-size: 22px;
+      letter-spacing: -0.03em;
+    }
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--l);
+    }
+    .tag {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: block;
+      margin-bottom: 14px;
+    }
+    p {
+      max-width: 69ch;
+      margin-top: 14px;
+    }
+    .lead {
+      font-size: clamp(18px, 1.55vw, 21px);
+      max-width: 61ch;
+    }
+    .yellow img {
+      width: 17%;
+    }
+    .links {
+      justify-content: flex-start;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+      font-size: 15px;
+      margin-top: 22px;
+    }
+    .dark {
+      background: var(--p);
+      color: var(--bg);
+    }
+    .dark .tag {
+      color: var(--a);
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: 38% 56%;
+      gap: 6%;
+      align-items: center;
+    }
+    .board {
+      background: var(--bg);
+      color: var(--p);
+      padding: 26px;
+      border-radius: 16px;
+    }
+    .pick {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    label,
+    small {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    select {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      margin-top: 6px;
+      background: white;
+      padding: 10px;
+      border: 1.5px solid var(--p);
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    label {
+      min-width: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      text-align: right;
+      margin-top: 20px;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 0 0 12px;
+    }
+    th,
+    td {
+      padding: 12px 9px;
+      border-bottom: 1px solid var(--l);
+    }
+    th:first-child {
+      text-align: left;
+    }
+    thead {
+      font-size: 14px;
+      background: var(--p);
+      color: white;
+    }
+    .bar {
+      width: 37%;
+    }
+    .bar div {
+      height: 13px;
+      background: #ede3d6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar i {
+      display: block;
+      background: var(--a);
+      box-shadow: inset 0 0 0 1px #965d15;
+      border-radius: 4px;
+      height: 100%;
+    }
+    .share {
+      font-weight: 800;
+    }
+    tbody tr:hover {
+      background: #f8ebcf;
+    }
+    .board tbody td {
+      width: 28%;
+    }
+    .board tbody td.best {
+      background: #f9dba5;
+      font-weight: 800;
+    }
+    .board small {
+      display: block;
+      margin-top: 12px;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5%;
+    }
+    .split .bar {
+      display: none;
+    }
+    .cream {
+      background: #f3e9db;
+    }
+    details {
+      margin-top: 16px;
+      border-top: 1px solid var(--l);
+    }
+    summary {
+      font-weight: 700;
+      padding: 14px 0;
+      cursor: pointer;
+    }
+    details .split {
+      margin-bottom: 30px;
+    }
+    footer {
+      padding: 30px 0;
+      font-size: 15px;
+    }
+    #ranking details {
+      margin-top: 4px;
+    }
+    #ranking summary {
+      font-size: 15px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+      .compare,
+      .split {
+        grid-template-columns: 100%;
+        gap: 24px;
+      }
+      .compare h1 br {
+        display: none;
+      }
+      .yellow img {
+        width: 15%;
+      }
+      .board {
+        padding: 18px;
+      }
+    }
+    @media (max-width: 630px) {
+      section {
+        padding: 32px 0;
+      }
+      .tabs span,
+      .yellow img,
+      .bar {
+        display: none;
+      }
+      .tabs button {
+        font-size: 13px;
+        padding: 9px 11px;
+      }
+      header img {
+        width: 46vw;
+      }
+      header .wrap {
+        min-height: 62px;
+      }
+      .btn {
+        font-size: 13px;
+        padding: 10px 14px;
+      }
+      body {
+        font-size: 16px;
+      }
+      .links {
+        gap: 8px 15px;
+      }
+      .tag {
+        font-size: 11px;
+      }
+      table,
+      thead,
+      caption {
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 10px 4px;
+      }
+      .board {
+        padding: 15px 12px;
+      }
+      .board table,
+      .board thead,
+      .board small {
+        font-size: 13px;
+      }
+      .pick {
+        gap: 8px;
+      }
+      .board th {
+        overflow-wrap: anywhere;
+      }
+      .board th:first-child {
+        width: 40%;
+      }
+      .board td,
+      .board th {
+        padding: 10px 3px;
+      }
+      select {
+        padding: 8px 3px;
+      }
+    }
+    .board td span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .board table {
+      table-layout: fixed;
+    }
+    .board th {
+      overflow-wrap: anywhere;
+    }
+    .board th:first-child {
+      width: 36%;
+    }
+    @media (max-width: 420px) {
+      .pick {
+        grid-template-columns: 100%;
+      }
+      .pick label {
+        display: grid;
+        grid-template-columns: 30% 70%;
+        align-items: center;
+      }
+      .pick select {
+        margin: 0;
+      }
+    }
+  </style>
+  <div class="tabs" role="region" aria-label="Choose a design">
+    <span>Design review</span><button aria-pressed="true">A · Rankings</button
+    ><button aria-pressed="false">B · Compare roles</button>
+  </div>
+  <header>
+    <div class="wrap">
+      <a href="https://www.nuclearhustle.com/"
+        ><img src="/crew/wordmark.svg" alt="Nuclear Hustle"
+      /></a>
+      <nav>
+        <a href="https://www.nuclearhustle.com/jobs">Find work</a
+        ><a href="https://www.nuclearhustle.com/outages">Outages</a
+        ><a href="https://www.nuclearhustle.com/companies">Companies</a>
+      </nav>
+      <a class="btn" href="https://www.nuclearhustle.com/signup/employer"
+        >Post a job</a
+      >
+    </div>
+  </header>
+  <main>
+    <section class="yellow" id="a">
+      <div class="wrap">
+        <div class="row">
+          <div>
+            <span class="tag">Nuclear Hustle research / November 25, 2026</span>
+            <h1>Nuclear skills report</h1>
+            <p class="lead">
+              <b>NRC regulations</b> appeared in 524 of 2,253 tagged listings.
+              ASME codes followed with 299 mentions, then instrumentation and
+              control systems with 285.
+            </p>
+          </div>
+          <img src="/crew/helmet.svg" alt="" />
+        </div>
+        <div class="links">
+          <a href="#ranking">Top 20 skills</a
+          ><a href="#credentials">Licenses &amp; access</a
+          ><a href="#categories">By role</a><a href="#methods">Method</a>
+        </div>
+      </div>
+    </section>
+    <section class="dark" id="b" hidden>
+      <div class="wrap compare">
+        <div>
+          <span class="tag">Nuclear skills report / 2026</span>
+          <h1>Compare <br />two roles</h1>
+          <p class="lead">
+            Which skills come up more often in your line of work? Compare the
+            share of tagged listings that mention each skill.
+          </p>
+          <p>November 25, 2026 · Nuclear Hustle</p>
+          <div class="links">
+            <a href="#categories">All roles</a><a href="#methods">Method</a>
+          </div>
+        </div>
+        <div class="board">
+          <div class="pick">
+            <label
+              >First role<select>
+                <option value="engineering" selected>Engineering</option>
+                <option value="operations">Operations</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="health-physics">Health physics</option>
+                <option value="administrative">Administration</option>
+                <option value="training">Training & licensing</option>
+              </select></label
+            ><label
+              >Second role<select>
+                <option value="engineering">Engineering</option>
+                <option value="operations">Operations</option>
+                <option value="maintenance" selected>Maintenance</option>
+                <option value="health-physics">Health physics</option>
+                <option value="administrative">Administration</option>
+                <option value="training">Training & licensing</option>
+              </select></label
+            >
+          </div>
+          <div aria-live="polite" id="comparison"></div>
+          <small
+            >Amber marks the higher share. Each column uses its own tagged
+            listing count.</small
+          >
+        </div>
+      </div>
+    </section>
+    <section id="ranking">
+      <div class="wrap">
+        <span class="tag">01 / Technical and workplace skills</span>
+        <h2>Top 20 nuclear skills</h2>
+        <p>
+          We found skill tags on 2,253 of 3,196 listings (70.5%). A mention can
+          describe the work, a preference or a requirement. Check the original
+          posting for the distinction.
+        </p>
+        <table>
+          <caption>
+            Most frequent skills · 2,253 tagged listings
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Mention</th>
+              <th class="bar" scope="col">Share of listings</th>
+              <th scope="col">Listings</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">NRC Regulations</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 23.257878384376387%"></i>
+                </div>
+              </td>
+              <td>524</td>
+              <td class="share">23.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">ASME Codes</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 13.271193963604084%"></i>
+                </div>
+              </td>
+              <td>299</td>
+              <td class="share">13.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">I&amp;C Systems</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 12.649800266311583%"></i>
+                </div>
+              </td>
+              <td>285</td>
+              <td class="share">12.6%</td>
+            </tr>
+            <tr>
+              <th scope="row">PWR</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 7.412339103417666%"></i>
+                </div>
+              </td>
+              <td>167</td>
+              <td class="share">7.4%</td>
+            </tr>
+            <tr>
+              <th scope="row">10 CFR</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 7.0128717265867735%"></i>
+                </div>
+              </td>
+              <td>158</td>
+              <td class="share">7.0%</td>
+            </tr>
+            <tr>
+              <th scope="row">Radiation Protection</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 6.835330670217488%"></i>
+                </div>
+              </td>
+              <td>154</td>
+              <td class="share">6.8%</td>
+            </tr>
+            <tr>
+              <th scope="row">SAP</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 5.459387483355526%"></i>
+                </div>
+              </td>
+              <td>123</td>
+              <td class="share">5.5%</td>
+            </tr>
+            <tr>
+              <th scope="row">INPO</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 5.370616955170883%"></i>
+                </div>
+              </td>
+              <td>121</td>
+              <td class="share">5.4%</td>
+            </tr>
+            <tr>
+              <th scope="row">BWR</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 5.326231691078561%"></i>
+                </div>
+              </td>
+              <td>120</td>
+              <td class="share">5.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">Project Management</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 5.326231691078561%"></i>
+                </div>
+              </td>
+              <td>120</td>
+              <td class="share">5.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">AP1000</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 4.660452729693742%"></i>
+                </div>
+              </td>
+              <td>105</td>
+              <td class="share">4.7%</td>
+            </tr>
+            <tr>
+              <th scope="row">NDE / NDT</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 4.61606746560142%"></i>
+                </div>
+              </td>
+              <td>104</td>
+              <td class="share">4.6%</td>
+            </tr>
+            <tr>
+              <th scope="row">ALARA</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 4.438526409232136%"></i>
+                </div>
+              </td>
+              <td>100</td>
+              <td class="share">4.4%</td>
+            </tr>
+            <tr>
+              <th scope="row">10 CFR 50</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 4.349755881047492%"></i>
+                </div>
+              </td>
+              <td>98</td>
+              <td class="share">4.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">ASME NQA-1</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 4.1278295605858855%"></i>
+                </div>
+              </td>
+              <td>93</td>
+              <td class="share">4.1%</td>
+            </tr>
+            <tr>
+              <th scope="row">Quality Assurance</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 3.151353750554816%"></i>
+                </div>
+              </td>
+              <td>71</td>
+              <td class="share">3.2%</td>
+            </tr>
+            <tr>
+              <th scope="row">Nuclear Safety</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 2.840656901908566%"></i>
+                </div>
+              </td>
+              <td>64</td>
+              <td class="share">2.8%</td>
+            </tr>
+            <tr>
+              <th scope="row">Maximo</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 2.263648468708389%"></i>
+                </div>
+              </td>
+              <td>51</td>
+              <td class="share">2.3%</td>
+            </tr>
+            <tr>
+              <th scope="row">Health Physics</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 2.174877940523746%"></i>
+                </div>
+              </td>
+              <td>49</td>
+              <td class="share">2.2%</td>
+            </tr>
+            <tr>
+              <th scope="row">Electrical Engineering</th>
+              <td class="bar">
+                <div aria-hidden="true">
+                  <i style="width: 2.0861074123391035%"></i>
+                </div>
+              </td>
+              <td>47</td>
+              <td class="share">2.1%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="credentials" class="cream">
+      <div class="wrap">
+        <span class="tag">02 / Qualifications</span>
+        <h2>Licenses and site access</h2>
+        <p>
+          A senior reactor operator (SRO) license appeared in 259 listings.
+          Unescorted access appeared in 277. Access to a plant is a separate
+          issue from a license to operate a reactor.
+        </p>
+        <div class="split">
+          <div>
+            <table>
+              <caption>
+                Training and certifications · 2,253 tagged listings
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mention</th>
+                  <th class="bar" scope="col">Share of listings</th>
+                  <th scope="col">Listings</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">SRO License</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 11.495783399911229%"></i>
+                    </div>
+                  </td>
+                  <td>259</td>
+                  <td class="share">11.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">RO License</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 7.23479804704838%"></i>
+                    </div>
+                  </td>
+                  <td>163</td>
+                  <td class="share">7.2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">PE License</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 2.041722148246782%"></i>
+                    </div>
+                  </td>
+                  <td>46</td>
+                  <td class="share">2.0%</td>
+                </tr>
+                <tr>
+                  <th scope="row">PMP</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 1.3759431868619618%"></i>
+                    </div>
+                  </td>
+                  <td>31</td>
+                  <td class="share">1.4%</td>
+                </tr>
+                <tr>
+                  <th scope="row">NRC License</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.5326231691078562%"></i>
+                    </div>
+                  </td>
+                  <td>12</td>
+                  <td class="share">0.5%</td>
+                </tr>
+                <tr>
+                  <th scope="row">EIT Certification</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.2663115845539281%"></i>
+                    </div>
+                  </td>
+                  <td>6</td>
+                  <td class="share">0.3%</td>
+                </tr>
+                <tr>
+                  <th scope="row">NRRPT</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.17754105636928538%"></i>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="share">0.2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Instructor Certification</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.13315579227696406%"></i>
+                    </div>
+                  </td>
+                  <td>3</td>
+                  <td class="share">0.1%</td>
+                </tr>
+                <tr>
+                  <th scope="row">CHP</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.08877052818464269%"></i>
+                    </div>
+                  </td>
+                  <td>2</td>
+                  <td class="share">&lt;0.1%</td>
+                </tr>
+                <tr>
+                  <th scope="row">HAZWOPER</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.044385264092321346%"></i>
+                    </div>
+                  </td>
+                  <td>1</td>
+                  <td class="share">&lt;0.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table>
+              <caption>
+                Clearance and access · 2,253 tagged listings
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mention</th>
+                  <th class="bar" scope="col">Share of listings</th>
+                  <th scope="col">Listings</th>
+                  <th scope="col">Share</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Unescorted Access</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 12.294718153573015%"></i>
+                    </div>
+                  </td>
+                  <td>277</td>
+                  <td class="share">12.3%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Security Clearance</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.887705281846427%"></i>
+                    </div>
+                  </td>
+                  <td>20</td>
+                  <td class="share">0.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">DOE L Clearance</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.22192632046160676%"></i>
+                    </div>
+                  </td>
+                  <td>5</td>
+                  <td class="share">0.2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">DOE Q Clearance</th>
+                  <td class="bar">
+                    <div aria-hidden="true">
+                      <i style="width: 0.17754105636928538%"></i>
+                    </div>
+                  </td>
+                  <td>4</td>
+                  <td class="share">0.2%</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>
+              See the separate federal rules for
+              <a href="https://www.law.cornell.edu/cfr/text/10/part-55"
+                >operator licensing</a
+              >
+              and
+              <a href="https://www.law.cornell.edu/cfr/text/10/73.56"
+                >plant access authorization</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="categories">
+      <div class="wrap">
+        <span class="tag">03 / Job categories</span>
+        <h2>Skills by role</h2>
+        <p>
+          Radiation protection appears in 59 of 78 tagged health physics
+          listings. In maintenance, instrumentation and control (I&amp;C)
+          systems lead with 46 of 256.
+        </p>
+        <details id="engineering" open>
+          <summary>Engineering · 996 of 1,403 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Engineering skills · 996 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 22.289156626506024%"></i>
+                      </div>
+                    </td>
+                    <td>222</td>
+                    <td class="share">22.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ASME Codes</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 21.78714859437751%"></i>
+                      </div>
+                    </td>
+                    <td>217</td>
+                    <td class="share">21.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">I&amp;C Systems</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 15.060240963855422%"></i>
+                      </div>
+                    </td>
+                    <td>150</td>
+                    <td class="share">15.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PWR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 8.53413654618474%"></i>
+                      </div>
+                    </td>
+                    <td>85</td>
+                    <td class="share">8.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">10 CFR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 7.228915662650602%"></i>
+                      </div>
+                    </td>
+                    <td>72</td>
+                    <td class="share">7.2%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 996 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 7.530120481927711%"></i>
+                      </div>
+                    </td>
+                    <td>75</td>
+                    <td class="share">7.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PE License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 4.518072289156627%"></i>
+                      </div>
+                    </td>
+                    <td>45</td>
+                    <td class="share">4.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 2.0080321285140563%"></i>
+                      </div>
+                    </td>
+                    <td>20</td>
+                    <td class="share">2.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="operations">
+          <summary>Operations · 103 of 126 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Operations skills · 103 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 35.92233009708738%"></i>
+                      </div>
+                    </td>
+                    <td>37</td>
+                    <td class="share">35.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">BWR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 24.271844660194176%"></i>
+                      </div>
+                    </td>
+                    <td>25</td>
+                    <td class="share">24.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PWR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 23.300970873786408%"></i>
+                      </div>
+                    </td>
+                    <td>24</td>
+                    <td class="share">23.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Radiation Protection</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 15.53398058252427%"></i>
+                      </div>
+                    </td>
+                    <td>16</td>
+                    <td class="share">15.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">10 CFR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 9.70873786407767%"></i>
+                      </div>
+                    </td>
+                    <td>10</td>
+                    <td class="share">9.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 103 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 47.57281553398058%"></i>
+                      </div>
+                    </td>
+                    <td>49</td>
+                    <td class="share">47.6%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 46.601941747572816%"></i>
+                      </div>
+                    </td>
+                    <td>48</td>
+                    <td class="share">46.6%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NRC License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 2.912621359223301%"></i>
+                      </div>
+                    </td>
+                    <td>3</td>
+                    <td class="share">2.9%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="maintenance">
+          <summary>Maintenance · 256 of 337 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Maintenance skills · 256 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">I&amp;C Systems</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 17.96875%"></i>
+                      </div>
+                    </td>
+                    <td>46</td>
+                    <td class="share">18.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 16.015625%"></i>
+                      </div>
+                    </td>
+                    <td>41</td>
+                    <td class="share">16.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NDE / NDT</th>
+                    <td class="bar">
+                      <div aria-hidden="true"><i style="width: 12.5%"></i></div>
+                    </td>
+                    <td>32</td>
+                    <td class="share">12.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ASME Codes</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 10.9375%"></i>
+                      </div>
+                    </td>
+                    <td>28</td>
+                    <td class="share">10.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ALARA</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 9.375%"></i>
+                      </div>
+                    </td>
+                    <td>24</td>
+                    <td class="share">9.4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 256 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 4.296875%"></i>
+                      </div>
+                    </td>
+                    <td>11</td>
+                    <td class="share">4.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 2.734375%"></i>
+                      </div>
+                    </td>
+                    <td>7</td>
+                    <td class="share">2.7%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">HAZWOPER</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 0.390625%"></i>
+                      </div>
+                    </td>
+                    <td>1</td>
+                    <td class="share">0.4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="health-physics">
+          <summary>Health physics · 78 of 81 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Health physics skills · 78 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Radiation Protection</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 75.64102564102564%"></i>
+                      </div>
+                    </td>
+                    <td>59</td>
+                    <td class="share">75.6%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ALARA</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 41.02564102564102%"></i>
+                      </div>
+                    </td>
+                    <td>32</td>
+                    <td class="share">41.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Health Physics</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 35.8974358974359%"></i>
+                      </div>
+                    </td>
+                    <td>28</td>
+                    <td class="share">35.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Dosimetry</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 28.205128205128204%"></i>
+                      </div>
+                    </td>
+                    <td>22</td>
+                    <td class="share">28.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 24.358974358974358%"></i>
+                      </div>
+                    </td>
+                    <td>19</td>
+                    <td class="share">24.4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 78 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 6.41025641025641%"></i>
+                      </div>
+                    </td>
+                    <td>5</td>
+                    <td class="share">6.4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">NRRPT</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 5.128205128205128%"></i>
+                      </div>
+                    </td>
+                    <td>4</td>
+                    <td class="share">5.1%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 3.8461538461538463%"></i>
+                      </div>
+                    </td>
+                    <td>3</td>
+                    <td class="share">3.8%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="administrative">
+          <summary>Administration · 521 of 775 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Administration skills · 521 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 20.537428023032632%"></i>
+                      </div>
+                    </td>
+                    <td>107</td>
+                    <td class="share">20.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Project Management</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 15.930902111324377%"></i>
+                      </div>
+                    </td>
+                    <td>83</td>
+                    <td class="share">15.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SAP</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 13.24376199616123%"></i>
+                      </div>
+                    </td>
+                    <td>69</td>
+                    <td class="share">13.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">I&amp;C Systems</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 9.021113243761997%"></i>
+                      </div>
+                    </td>
+                    <td>47</td>
+                    <td class="share">9.0%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">ASME Codes</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 7.677543186180421%"></i>
+                      </div>
+                    </td>
+                    <td>40</td>
+                    <td class="share">7.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 521 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 11.324376199616124%"></i>
+                      </div>
+                    </td>
+                    <td>59</td>
+                    <td class="share">11.3%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 6.525911708253358%"></i>
+                      </div>
+                    </td>
+                    <td>34</td>
+                    <td class="share">6.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PMP</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 5.182341650671785%"></i>
+                      </div>
+                    </td>
+                    <td>27</td>
+                    <td class="share">5.2%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details id="training">
+          <summary>Training & licensing · 99 of 113 tagged</summary>
+          <div class="split">
+            <div>
+              <table>
+                <caption>
+                  Training & licensing skills · 99 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">NRC Regulations</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 47.474747474747474%"></i>
+                      </div>
+                    </td>
+                    <td>47</td>
+                    <td class="share">47.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">INPO</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 35.35353535353536%"></i>
+                      </div>
+                    </td>
+                    <td>35</td>
+                    <td class="share">35.4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">PWR</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 18.181818181818183%"></i>
+                      </div>
+                    </td>
+                    <td>18</td>
+                    <td class="share">18.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SAT</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 17.17171717171717%"></i>
+                      </div>
+                    </td>
+                    <td>17</td>
+                    <td class="share">17.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">I&amp;C Systems</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 12.121212121212121%"></i>
+                      </div>
+                    </td>
+                    <td>12</td>
+                    <td class="share">12.1%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table>
+                <caption>
+                  Credentials · 99 tagged listings
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Mention</th>
+                    <th class="bar" scope="col">Share of listings</th>
+                    <th scope="col">Listings</th>
+                    <th scope="col">Share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">SRO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 47.474747474747474%"></i>
+                      </div>
+                    </td>
+                    <td>47</td>
+                    <td class="share">47.5%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">RO License</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 36.36363636363637%"></i>
+                      </div>
+                    </td>
+                    <td>36</td>
+                    <td class="share">36.4%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Instructor Certification</th>
+                    <td class="bar">
+                      <div aria-hidden="true">
+                        <i style="width: 2.0202020202020203%"></i>
+                      </div>
+                    </td>
+                    <td>2</td>
+                    <td class="share">2.0%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <p>
+          Security had tags on only 13 of 14 listings, below the 20-listing
+          threshold for a ranking.
+        </p>
+      </div>
+    </section>
+    <section class="cream" id="methods">
+      <div class="wrap">
+        <h2>How we counted</h2>
+        <p>
+          Source · Nuclear Hustle job index, November 25, 2026. We group related
+          terms, then count a tag once per listing. A listing can mention
+          several skills. Percentages use the tagged listings in the selected
+          group. The overall results include listings outside these six ranked
+          categories.
+        </p>
+        <p>
+          Employer mix and missing tags can affect the ranking. These numbers
+          describe the listings in this snapshot. They cannot tell us how many
+          employers require each qualification.
+        </p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    Design study ·
+    <a href="https://www.nuclearhustle.com/nuclear-salary">Salary guide</a> ·
+    <a href="https://www.nuclearhustle.com/jobs">Find nuclear jobs</a>
+  </footer>
+  <script>
+    const groups = {
+      engineering: {
+        name: "Engineering",
+        count: 996,
+        skills: {
+          "NRC Regulations": 222,
+          "ASME Codes": 217,
+          "I&C Systems": 150,
+          PWR: 85,
+          BWR: 55,
+          "NDE / NDT": 43,
+          SAP: 30,
+          "Project Management": 20,
+          INPO: 15,
+          "Radiation Protection": 13,
+          ALARA: 9,
+          "Health Physics": 1,
+        },
+      },
+      operations: {
+        name: "Operations",
+        count: 103,
+        skills: {
+          "NRC Regulations": 37,
+          BWR: 25,
+          PWR: 24,
+          "Radiation Protection": 16,
+          "I&C Systems": 4,
+          INPO: 4,
+          "Health Physics": 3,
+          "NDE / NDT": 2,
+          "Project Management": 2,
+          ALARA: 1,
+        },
+      },
+      maintenance: {
+        name: "Maintenance",
+        count: 256,
+        skills: {
+          "I&C Systems": 46,
+          "NRC Regulations": 41,
+          "NDE / NDT": 32,
+          "ASME Codes": 28,
+          ALARA: 24,
+          INPO: 23,
+          "Radiation Protection": 13,
+          BWR: 9,
+          "Project Management": 7,
+          PWR: 6,
+          SAP: 6,
+        },
+      },
+      "health-physics": {
+        name: "Health physics",
+        count: 78,
+        skills: {
+          "Radiation Protection": 59,
+          ALARA: 32,
+          "Health Physics": 28,
+          "NRC Regulations": 19,
+          INPO: 9,
+          BWR: 5,
+          PWR: 4,
+          SAP: 1,
+        },
+      },
+      administrative: {
+        name: "Administration",
+        count: 521,
+        skills: {
+          "NRC Regulations": 107,
+          "Project Management": 83,
+          SAP: 69,
+          "I&C Systems": 47,
+          "ASME Codes": 40,
+          INPO: 28,
+          ALARA: 23,
+          "Radiation Protection": 21,
+          PWR: 17,
+          "NDE / NDT": 13,
+          BWR: 10,
+          "Health Physics": 6,
+        },
+      },
+      training: {
+        name: "Training & licensing",
+        count: 99,
+        skills: {
+          "NRC Regulations": 47,
+          INPO: 35,
+          PWR: 18,
+          "I&C Systems": 12,
+          BWR: 10,
+          "Radiation Protection": 10,
+          "Health Physics": 5,
+          ALARA: 1,
+          "ASME Codes": 1,
+        },
+      },
+    };
+    const selects = [...document.querySelectorAll("select")];
+    function compare() {
+      const [a, b] = selects.map((s) => groups[s.value]);
+      for (const [i, s] of selects.entries())
+        for (const o of s.options)
+          o.disabled = o.value === selects[1 - i].value;
+      const names = [
+        ...new Set([a, b].flatMap((c) => Object.keys(c.skills).slice(0, 3))),
+      ];
+      const box = document.getElementById("comparison");
+      box.replaceChildren();
+      const t = document.createElement("table");
+      t.createCaption().textContent = "Top three skills from each role";
+      const head = t.createTHead().insertRow();
+      for (const name of [
+        "Skill",
+        a.name + " (" + a.count + ")",
+        b.name + " (" + b.count + ")",
+      ]) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = name;
+        head.append(th);
+      }
+      const body = t.createTBody();
+      for (const name of names) {
+        const tr = body.insertRow(),
+          th = document.createElement("th");
+        th.scope = "row";
+        th.textContent = name;
+        tr.append(th);
+        const values = [a, b].map(
+          (c) => (100 * (c.skills[name] || 0)) / c.count,
+        );
+        values.forEach((v, i) => {
+          const td = tr.insertCell();
+          td.textContent = v.toFixed(1) + "%";
+          const count = document.createElement("span");
+          count.textContent = ([a, b][i].skills[name] || 0) + " ads";
+          td.append(count);
+          if (v > values[1 - i]) td.className = "best";
+        });
+      }
+      box.append(t);
+    }
+    selects.forEach((s) => (s.onchange = compare));
+    compare();
+    const buttons = [...document.querySelectorAll(".tabs button")];
+    buttons.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          buttons.forEach((x) => x.setAttribute("aria-pressed", x === b));
+          document.getElementById("a").hidden = !!i;
+          document.getElementById("b").hidden = !i;
+          scrollTo(0, 0);
+        }),
+    );
+  </script>
+</html>

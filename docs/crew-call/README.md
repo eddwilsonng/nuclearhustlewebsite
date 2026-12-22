@@ -8,7 +8,7 @@ The original brief is preserved verbatim. Its Stage 1 instruction describes the 
 
 ## Current decision · Public pages only
 
-The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. The owner approved the [combined account flow](auth/README.md). All six public routes now use Crew Call. The owner approved the [revised salary reference](salary/retrieval.md). The branch now implements it at /nuclear-salary. Skills is the next design review.
+The owner limited work to [public pages](remaining-scope.md). Revised Board was approved and integrated in 0e33df4. The owner approved the [combined account flow](auth/README.md). All six public routes now use Crew Call. The owner approved the [revised salary reference](salary/retrieval.md). The branch now implements it at /nuclear-salary. Review the [Skills Report options and audit](skills/README.md) before implementation.
 
 ## Work already done
 

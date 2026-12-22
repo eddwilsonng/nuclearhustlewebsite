@@ -129,3 +129,9 @@ The audit-page action reports cover only the isolated private build. Coverage is
 | Inventory | URLs returned | Disposition |
 | --- | --- | --- |
 | Both page action reports | None | No inventory rows or pagination. Review real host and Search Console after an authorized release. |
+
+## Skills study after 9c873b7
+
+Open /study/skills.html or the standalone /workspace/Nuclear-Hustle-Skills-Review.html. [Audit, sources and critique](docs/crew-call/skills/README.md). Switch between Rankings and Compare roles. The live /nuclear-skills route remains unchanged. No signed-in work.
+
+Checked both openings at 320, 390, 768, 1024, 1280 and 1440px with Chromium. Exercised category selection, distinct roles, row counts and disclosure controls. No document overflow observed. Inspected phone and desktop captures. Axe reported no violations on the initial views at 390 and 1440px. Verified the offline fonts and an Operations versus Maintenance comparison. The study uses the November 25, 2026 snapshot. Verify sample bias, the dynamic pipeline, URLs, exports and non-script fallback as part of integration.
