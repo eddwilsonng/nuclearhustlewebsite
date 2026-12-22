@@ -88,3 +88,5 @@ Compared the old and new signed-out pages on the same private preview. All four 
 The active isolated compiled copy is now /workspace/public-review on port 3000. The prior fixture limitations still apply. The final pricing comparison again matched all metadata and schema. Axe at 390 and 1440px in both placement states reported a region best-practice finding on the shared skip link outside a landmark after labelling the preview notice. Keep skip access first and check source order across the shell at consistency review. No other findings in those scans.
 
 Review /study/auth.html?layout=compact#login and /study/auth.html?layout=split#employer. See [limitations and research](docs/crew-call/auth/README.md). Fields use fixed examples. No production authentication code changed.
+
+Review /study/auth.html?layout=flow#signup for the combined account study. Fixed examples only. No application or signed-in changes.

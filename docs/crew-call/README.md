@@ -123,3 +123,5 @@ Owner feedback focused on Board's pricing hierarchy and indistinct placement tog
 ## Board approved and integrated after 0a75d28
 
 The owner selected revised Board and authorised integration. /pricing now uses the shared Crew Call shell and a script-free placement comparison. This supersedes the earlier selection pause. See the [handover](../../crew-call-handover.md) for checks. Next study covers public authentication only. No signed-in screens or production services are in scope.
+
+The [suggested account flow](auth/README.md#suggested-flow-after-a50aa56) combines the two layouts and restores Google branding in the private study. Review before integration.

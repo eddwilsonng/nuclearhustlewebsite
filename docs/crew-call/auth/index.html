@@ -317,10 +317,67 @@
         display: block;
       }
     }
+    [data-google],
+    [data-google]:disabled {
+      background: white;
+      gap: 10px;
+    }
+    [data-google]:disabled {
+      border-color: #aaa1a6;
+      color: #655d66;
+    }
+    .proof,
+    .form-title {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .split .proof {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        border-top: 2px solid;
+        padding-top: 20px;
+        margin-top: 32px;
+        max-width: 450px;
+      }
+      .proof b,
+      .proof span {
+        width: 100%;
+      }
+      .proof b {
+        font-size: 20px;
+      }
+      .split .lead {
+        padding: 5vh 5vw;
+      }
+      .split .title img {
+        max-width: 214px;
+      }
+      .split .content {
+        margin: 4vh auto;
+      }
+      .split .names {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 14px;
+      }
+      .split .links {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .split .form-title {
+        display: block;
+        font: 400 30px/1.2 Anton;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+      }
+    }
   </style>
   <aside aria-label="Study controls">
     <span>Private study · Fixed examples · No data sent</span>
     <select aria-label="Layout">
+      <option value="flow">Suggested flow</option>
       <option value="compact">A · Compact</option>
       <option value="split">B · Split desktop</option>
     </select>
@@ -332,6 +389,14 @@
   </header>
   <main></main>
   <script>
+    const proof = {
+      signup:
+        '<b>Meet the community</b><a href="https://www.facebook.com/groups/1086918477294291">Facebook group ↗</a><a href="https://www.linkedin.com/showcase/129954376">LinkedIn ↗</a>',
+      seeker:
+        '<b>Looking for your next outage?</b><span>Compare estimated refueling dates before planning your next move.</span><a href="/outages">Explore the outage schedule →</a>',
+      employer:
+        '<b>Where your job appears</b><span>On the board and matching state and role pages. Featured placement is optional.</span><a href="/pricing">Compare free and Featured listings →</a>',
+    };
     const screens = {
       login: ["Log in", "Welcome back. Use your Nuclear Hustle account."],
       signup: [
@@ -344,7 +409,7 @@
       ],
       employer: [
         "Start hiring",
-        "Post a US nuclear job for free for 60 days. You can add Featured later.",
+        "List a US nuclear job for 60 days, free. Choose where applications go.",
       ],
       forgot: ["Reset password", "Enter your email to request a reset link."],
       sent: [
@@ -389,11 +454,17 @@
       const key = location.hash.slice(1);
       const k = Object.hasOwn(screens, key) ? key : "login";
       screen.value = k;
-      layout.value =
-        new URLSearchParams(location.search).get("layout") === "split"
-          ? "split"
-          : "compact";
-      document.body.className = layout.value;
+      const requested = new URLSearchParams(location.search).get("layout");
+      layout.value = ["compact", "split"].includes(requested)
+        ? requested
+        : "flow";
+      const registration = ["signup", "seeker", "employer"].includes(k);
+      document.body.className =
+        layout.value === "flow"
+          ? registration
+            ? "split"
+            : "compact"
+          : layout.value;
       const [title, intro] = screens[k];
       const hire = k === "employer",
         join = hire || k === "seeker";
@@ -431,10 +502,16 @@
           html =
             '<label class="agree"><input type="checkbox"><span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</span></label>';
         html +=
-          '<button class="wide" data-google>Continue with Google</button><div class="divider">or use email</div>';
-        if (join)
-          html += field(hire ? "Your name" : "Full name", "Alex Morgan");
-        if (hire) html += field("Company name", "Example Engineering");
+          '<button class="wide" data-google><img width="20" height="20" alt="" src="data:image/png;base64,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">' +
+          (join ? "Sign up with Google" : "Sign in with Google") +
+          '</button><div class="divider">or use email</div>';
+        if (hire)
+          html +=
+            '<div class="names">' +
+            field("Your name", "Alex Morgan") +
+            field("Company name", "Example Engineering") +
+            "</div>";
+        else if (join) html += field("Full name", "Alex Morgan");
         html += email + password("Password");
         if (join) html += "<small>At least 8 characters</small>";
         else
@@ -446,14 +523,26 @@
         if (join) more = link("signup", "Change account type");
       }
       if (k === "login")
-        more = "<div>New here? " + link("signup", "Create a free account") + "</div>";
+        more =
+          "<div>New here? " +
+          link("signup", "Create a free account") +
+          "</div>";
       else more += "<div>" + link("login", "Back to login") + "</div>";
       main.innerHTML =
         '<div class="lead"><div class="title"><h1 tabindex="-1">' +
         title +
         '</h1><img src="/crew/helmet.svg" alt=""></div><p>' +
         intro +
-        '</p></div><div class="content">' +
+        "</p>" +
+        (registration ? '<div class="proof">' + proof[k] + "</div>" : "") +
+        '</div><div class="content">' +
+        (join
+          ? '<h2 class="form-title">' +
+            (hire
+              ? "Create an employer account"
+              : "Create a job seeker account") +
+            "</h2>"
+          : "") +
         html +
         '<div role="status" id="message"></div><div class="links">' +
         more +

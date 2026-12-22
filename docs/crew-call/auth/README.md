@@ -28,3 +28,11 @@ The existing [public routes](../../../src/app/%28auth%29) already share [fields 
 Copy index.html to public/study/auth.html in the isolated preview only. Select layout and screen or use ?layout=compact#login and ?layout=split#employer. No real inputs for credentials, storage, account actions or email. The first example login shows a retry message. The password control reveals only example text. The desktop layouts and common mobile flow are visual studies, not functional auth tests.
 
 Chromium checked eight states per layout at 320, 390 and 1440px without document overflow. Inspected desktop and phone captures. Exercised consent gating, demo sign-up, reveal, login error, recovery confirmation, expired link and retry. The fixed examples cannot validate autofill, mobile keyboards, real error focus, redirects or delivery. No worker interviews.
+
+## Suggested flow after a50aa56
+
+Select Suggested flow or open /study/auth.html?layout=flow#signup. Use Split on desktop for account choice and both registration paths, Compact for login and recovery, and a single column below 900px. The left panel points to the community, the outage tool or pricing, according to intent. Verify community destinations before release. No endorsement, reach or testimonial is implied.
+
+The existing AuthShared button has a multicolour G. The study previously omitted it. The study now embeds the G rendered from the light Android + Web SVG in [Google’s button assets](https://developers.google.com/identity/branding-guidelines). Use Sign in with Google on login and Sign up with Google on registration. Terms still gate both signup methods.
+
+Checked all eight states at 320, 390 and 1440px, logo loading, consent gating, simulated failure and recovery in Chromium. No horizontal document overflow observed. Fixed examples only. Await owner selection before implementation.
