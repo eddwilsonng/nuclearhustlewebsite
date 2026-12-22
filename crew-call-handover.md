@@ -110,3 +110,22 @@ See the [audit, BLS comparison, critique and checks](docs/crew-call/salary/READM
 The private /study/salary.html?v=2 now serves [reference.html](docs/crew-call/salary/reference.html). [Retrieval audit and release safeguards](docs/crew-call/salary/retrieval.md). The public route is unchanged. Compare supplied the working layout. Approval remains open.
 
 Checked four tables with scripts enabled and disabled at widths 320, 375, 390, 760, 768, 1024 and 1440. No document overflow. Inspected desktop and phone captures. Axe reported no violations at 320, 390, 768 and 1440 in the tested initial view. Tested state sorting, technician history, four clipboard citations, actual CSV downloads and all seven FAQ pairs. The script-free check also passed against the repository file. No real-world search or AI inclusion assessment was possible on the private preview.
+
+## Salary Guide integration after 5111ca2
+
+The approved guide is integrated at /nuclear-salary. [Retrieval decisions](docs/crew-call/salary/retrieval.md) include citation and snapshot limits. The prior location-by-location reactor counts are excluded pending verification. Occupation and state wages are dated BLS estimates. The advertising table uses the job index. The current private build in /workspace/report-preview on port 3000 uses November 25, 2026 listings and the earlier preview-only restrictions. It is configured to restart on wake. No production deployment.
+
+Branch TypeScript and targeted lint passed separately from the isolated Next build, which skips validation of its local mocks. Both e2e/salary-guide.spec.ts cases passed, with and without JS, on the final build. Inspected the 1200×630 generated share image. Static generation logged a font request failure for star and arrow glyphs. The salary card rendered with the correct wordmark and all three dollar amounts. On the integrated report checked document width at 320, 375, 390, 760, 768, 1024 and 1440px, and visually inspected mobile and desktop. Axe at 320, 390, 768 and 1440 reported the existing skip-link landmark warning. All 31 internal article destinations returned 200. Downloaded four CSVs and matched their numeric content to the tables, tested clipboard output and checked FAQ schema parity. No real alert was submitted.
+
+### Local SEO CLI evidence
+
+The audit-page action reports cover only the isolated private build. Coverage is marked unknown. These results cannot establish indexing, search demand or visibility.
+
+| Local route | Findings before / after | Disposition and checks |
+| --- | --- | --- |
+| /nuclear-salary | 0 / 0 | No finding IDs returned. Verified canonical, redirect and FAQ parity by browser. The tool excluded four non-HTTP links, the four downloadable data URLs checked separately. |
+| /nuclear-skills | 0 / 0 | No finding IDs returned. Existing public route preserved. Private study under /study only. |
+
+| Inventory | URLs returned | Disposition |
+| --- | --- | --- |
+| Both page action reports | None | No inventory rows or pagination. Review real host and Search Console after an authorized release. |

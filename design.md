@@ -407,3 +407,9 @@ Keep the demonstration clearly labelled as a sample. In Standard the role looks 
 Use the shared PublicAuth layout for account choice, signup, login and password recovery. From 900px, give registration a 44% amber panel with the helmet, purpose and one relevant group of links. Account choice points to the community, job seekers to outages and employers to listing options. Below 900px keep the title, helmet and benefit above a single form column. Login and recovery stay compact at every size.
 
 Keep the form column at most 470px wide. Use visible labels, white fields, plum actions and the official multicolour G on white. Link Terms and Privacy in the agreement and require consent for both signup methods. Keep password reveal, field errors, recovery links and the employer setup indicator. The existing signed-in layout remains separate.
+
+## Crew Call · Public reference reports
+
+The approved salary guide uses an amber summary with the source period in the first paragraph, followed by direct links to the report sections. Show exact values in server-rendered tables with scoped headings and captions. Put source links, table anchors, citation controls and CSV downloads next to the numbers. Keep units, geography and sample boundaries explicit. The report edition and the dates of its evidence can differ.
+
+Keep the shared wage scale for the three occupations and pair the state comparison with signed text differences. Missing state medians stay unavailable. Pair interactive history with a complete five-year table. Separate job-index observations from national survey evidence. Keep job discovery in a compact group after the report.
