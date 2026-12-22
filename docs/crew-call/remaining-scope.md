@@ -1,6 +1,20 @@
 # Crew Call · Remaining website scope
 
-**Decision for review** — Start with the employer's first posting, from the two public entry points through confirmation. Prototype pricing and the signup handoff first. Keep the existing direct route to the free post. Await owner review before starting design and approval of a prototype before integration.
+**Owner decision after 3332b92** — Public pages only. Include public login, registration for both roles, password recovery and public prompts. Stop at authentication. Signed-in onboarding, posting, payment, account and dashboard screens belong to another project. The [pricing studies](pricing/README.md) await selection.
+
+| Public sequence | Current status |
+| --- | --- |
+| Pricing and employer proposition | Three private studies ready for review |
+| Login, registration, forgotten and reset password | Outstanding |
+| Salary and skills reports | Outstanding |
+| Weekly picks, alerts and unsubscribe | Partial |
+| About, Contact, legal pages and HTML sitemap | Outstanding |
+| Public recovery states and share imagery | Partial |
+| Public consistency and verification | After design |
+
+## Earlier inventory at 3332b92
+
+The following records the original whole-site audit. The public sequence above supersedes its priorities and suggested first-post scope.
 
 ## What is counted
 

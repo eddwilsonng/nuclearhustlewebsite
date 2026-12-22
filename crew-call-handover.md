@@ -6,6 +6,10 @@ Earlier review target [432bc90](https://github.com/eddwilsonng/nuclearhustlewebs
 
 The owner confirmed completion of the validation tests. The [31-section review](docs/crew-call/brief-review.md) supersedes earlier testing priorities. The historical evidence below does not specify every device, participant result or assistive technology used. No repeat validation round is planned.
 
+## Pricing review after 3332b92
+
+The owner limited the project to public pages, including public authentication. Exclude all signed-in work. Review [Board, Rates and Calendar](docs/crew-call/pricing/README.md) at /study/pricing.html?v=1, 2 or 3 in the private Cloud copy. The live application route /pricing remains unchanged. Board is recommended pending owner review. The study links to signup for inspection only. No account actions were exercised.
+
 ## Private scope review after cb71af9
 
 The [route inventory](docs/crew-call/remaining-scope.md) is the current decision point. The private Cloud review runs a compiled copy outside Git on port 3000. In this workspace the copy is /workspace/stable. Its launcher restarts on wake. It is disposable and must never be used as a release build. The branch contains no preview overrides.
