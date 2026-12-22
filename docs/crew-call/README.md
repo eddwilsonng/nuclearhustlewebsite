@@ -98,11 +98,15 @@ The populated HTML contained all 96 records, including the 93 matching forecast 
 - Confirmed the Byron jump to May–August 2027 and reload, North Anna with Virginia, Dominion Energy and spring filters, descending plant sort, 56 map markers and the map skip destination. Axe reported no violations with the selected WCAG A/AA tags in the 390px date view and 1440px timeline view.
 - The cloud development server was slow. Release performance, production feed freshness, full history, alert delivery and actual worker use remain unverified. No merge or deployment.
 
+## Website scope review after cb71af9
+
+See the [remaining scope and priorities](remaining-scope.md) before any new design. The inventory covers all 55 page files including redirects and internal tools. Public shortlisting is implemented, while the account list retains dashboard components. The proposed next study pairs pricing with direct employer signup and follows the first listing to publication and optional promotion. No direction for that journey has been approved. Preserve the current route boundaries in design.md.
+
 ## Where to continue
 
 **Sections 24–25 after fd156ef.** The fixed analytics notice obscured keyboard focus on short screens. The homepage now puts the notice after the footer while keyboard focus moves through content. Seven targeted Chromium checks passed, including new coverage for focus obstruction and simulated alert errors and retry. See the [keyboard and zoom evidence](../../crew-call-handover.md#keyboard-and-zoom-after-fd156ef). The original brief and approved design are unchanged.
 
-1. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
+1. Review the proposed priorities with the owner before beginning another design. Review /outages on the branch. Keep the connected-feed and history checks for staging. The directories from 03fe13f remain available for review.
 2. Keep the completed validation round closed. The handover preserves the earlier protocol and limits on what can be claimed.
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 

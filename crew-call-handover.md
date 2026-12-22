@@ -6,6 +6,16 @@ Earlier review target [432bc90](https://github.com/eddwilsonng/nuclearhustlewebs
 
 The owner confirmed completion of the validation tests. The [31-section review](docs/crew-call/brief-review.md) supersedes earlier testing priorities. The historical evidence below does not specify every device, participant result or assistive technology used. No repeat validation round is planned.
 
+## Private scope review after cb71af9
+
+The [route inventory](docs/crew-call/remaining-scope.md) is the current decision point. The private Cloud review runs a compiled copy outside Git on port 3000. In this workspace the copy is /workspace/stable. Its launcher restarts on wake. It is disposable and must never be used as a release build. The branch contains no preview overrides.
+
+The checkout supplied no database credentials. Use the Nov 25, 2026 job index and matching descriptions, one simulated featured placement and a browser-session shortlist seeded with two Illinois jobs. The star bypasses authentication in this copy. The older dashboard uses fallback type in place of remote Geist. Local Crew Call fonts remain. The Dec 18, 2026 archive provides 96 units and 93 forecast windows. Midpoints and fleet states are reconstructed and full history is absent. No live hiring, payment, application, email or account claim follows. Other dashboard pages and backend actions are outside this preview. External destinations may leave it.
+
+Development compilation produced intermittent manifest and script errors. The replacement compiled preview uses request rendering and skips TypeScript validation of local mocks. HTTP checks on the Cloud network address returned 200, noindex and the expected headings for all 14 requested examples, plus pricing and employer signup. Both outage responses contained 96 unit rows. In Chromium at 390px the timeline opened from its query string, Byron jumped to May–August 2027, and removing the Site Reactor Engineer from Saved then saving it on detail restored both rows. The hosted gateway required owner authentication. These checks cover the server behind it. They do not repeat the homepage validation round.
+
+Use /job/site-reactor-engineer-byron-illinois-7412, /companies/constellation and /plants/byron as matching review examples for this snapshot. Recheck slugs on a different feed. Keep the next decision with the owner.
+
 ## Outage integration on the redesign branch
 
 The date-first board is part of /outages. See the [implementation checkpoint](docs/crew-call/README.md#outage-route-integration). The source route uses the existing fleet and schedule readers. The separate preview workspace uses a dated sample and disables indexing. The compact prototype remains an archive.
