@@ -119,3 +119,7 @@ Update this record as work is verified. Keep the original brief unchanged. No me
 ### Board revision
 
 Owner feedback focused on Board's pricing hierarchy and indistinct placement toggle. [Revised Board](pricing/README.md#board-revision-after-c71b0d6) leads with free posting and gives Featured the first dedicated comparison section. Review before integration. Rates and Calendar remain available.
+
+## Board approved and integrated after 0a75d28
+
+The owner selected revised Board and authorised integration. /pricing now uses the shared Crew Call shell and a script-free placement comparison. This supersedes the earlier selection pause. See the [handover](../../crew-call-handover.md) for checks. Next study covers public authentication only. No signed-in screens or production services are in scope.

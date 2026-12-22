@@ -395,3 +395,9 @@ Before implementing a new public component:
 
 Do not introduce raw colour values, arbitrary type sizes, new radius/shadow
 recipes, or a second headless component library.
+
+## Crew Call · Public pricing
+
+The approved Board revision supersedes the earlier guide for /pricing. Lead with the free listing and its duration, then link separately to the one-time upgrade. Give Featured the first comparison section in plum. Follow it with the standard benefits and native FAQ. Pull both durations and the paid price from the shared offer and expiry modules.
+
+Keep the demonstration clearly labelled as a sample. In Standard the role looks like its neighbours. In Featured it joins the pinned group with an amber edge, badge, homepage and digest explanation. Native radios work without scripts. Preserve the real site header and footer, employer signup return target, signed-out login, invoice contact and both USD offers.

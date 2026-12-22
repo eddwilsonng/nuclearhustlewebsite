@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LinkButton } from "@/components/ui/LinkButton";
+import Image from "next/image";
+import { ArrowRight, Mail, PanelsTopLeft, ListStart } from "lucide-react";
+import "../crew.css";
+import "./pricing.css";
 import { createClient } from "@/lib/supabase/server";
 import { JOB_DURATION_DAYS } from "@/lib/jobs/expiry";
 import {
@@ -34,19 +37,11 @@ const STANDARD_INCLUDES = [
   "You manage the listing from the employer dashboard",
 ];
 
-const FEATURED_INCLUDES = [
-  "Pinned to the top of the jobs board",
-  "Shown on the homepage",
-  "Featured badge on the listing",
-  `Included in every Monday digest sent during those ${FEATURED_DURATION_DAYS} days`,
-];
-
 export default async function PricingPage() {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const postHref = POST_JOB_HREF;
 
   const breadcrumb = generateBreadcrumbSchema([
     { name: "Home", url: `${SITE}/` },
@@ -89,7 +84,7 @@ export default async function PricingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="crew pricing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -99,120 +94,208 @@ export default async function PricingPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(offers) }}
       />
 
-      <section className="border-b border-rule py-20 md:py-28">
-        <div className="mx-auto max-w-4xl px-6">
-          <p className="mb-4 font-mono text-xs tracking-widest text-secondary uppercase">
-            Employers
-          </p>
-          <h1 className="max-w-2xl font-sans text-3xl leading-tight font-bold text-ink md:text-4xl">
-            Post for free. Get more visibility with Featured.
-          </h1>
-          <p className="mt-6 max-w-xl font-sans text-lg leading-relaxed text-secondary">
-            List your job for free for {JOB_DURATION_DAYS} days. For {PRICE},
-            get {FEATURED_DURATION_DAYS} days of priority placement on the job
-            board and homepage.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="border-b border-rule py-20"
-        aria-labelledby="listing-options"
-      >
-        <div className="mx-auto max-w-4xl px-6">
-          <h2 id="listing-options" className="sr-only">
-            Listing options
-          </h2>
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-            <article className="border border-rule p-8">
-              <p className="font-mono text-xs tracking-widest text-secondary uppercase">
-                Free listing
-              </p>
-              <p className="mt-4 font-sans text-4xl font-bold text-ink">$0</p>
-              <p className="mt-1 font-sans text-sm text-secondary">
-                {JOB_DURATION_DAYS} days
-              </p>
-              <ul className="mt-8 space-y-3 font-sans text-sm leading-relaxed text-secondary">
-                {STANDARD_INCLUDES.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      className="shrink-0 font-mono text-ink"
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="border border-rule border-l-2 border-l-signal p-8">
-              <p className="font-mono text-xs tracking-widest text-secondary uppercase">
-                Featured
-              </p>
-              <p className="mt-4 font-sans text-4xl font-bold text-ink">
-                {PRICE}
-              </p>
-              <p className="mt-1 font-sans text-sm text-secondary">
-                {FEATURED_DURATION_DAYS} days
-              </p>
-              <p className="mt-8 font-sans text-sm leading-relaxed text-secondary">
-                Your free listing also gets the following benefits.
-              </p>
-              <ul className="mt-3 space-y-3 font-sans text-sm leading-relaxed text-secondary">
-                {FEATURED_INCLUDES.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      className="shrink-0 font-mono text-ink"
-                      aria-hidden="true"
-                    >
-                      —
-                    </span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-
-          <div className="mt-12">
-            <LinkButton href={postHref} variant="primary">
-              Post a job for free
-            </LinkButton>
-            {!user ? (
-              <p className="mt-4 font-sans text-sm text-secondary">
-                <Link
-                  href="/login"
-                  className="text-ink underline underline-offset-2"
-                >
-                  Log in
-                </Link>{" "}
-                if you already have an employer account.
-              </p>
-            ) : null}
-            <p className="mt-6 max-w-xl font-sans text-base leading-relaxed text-secondary">
-              Choose Featured when you post or upgrade later from your
-              dashboard. You pay {PRICE} at a separate checkout.{" "}
-              <Link
-                href="/terms"
-                className="text-ink underline underline-offset-2"
-              >
-                Terms and conditions
+      <section className="pricing-hero">
+        <div className="wrap split">
+          <div>
+            <div className="eyebrow">Employers &nbsp; / &nbsp; Pricing</div>
+            <h1>
+              Post a nuclear <br />
+              job for free.
+            </h1>
+            <p className="intro">
+              List your US opening for <b>{JOB_DURATION_DAYS} days</b> on the
+              job board and matching state and role pages.
+            </p>
+            <div className="actions">
+              <Link className="cta" href={POST_JOB_HREF}>
+                Post a job for free <ArrowRight aria-hidden size={22} />
               </Link>
-            </p>
-            <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-secondary">
-              Hiring more than one role, or need an invoice before you pay?{" "}
-              <a
-                href={`mailto:${LEGAL_EMAIL}`}
-                className="text-ink underline underline-offset-2"
-              >
-                {LEGAL_EMAIL}
-              </a>
-            </p>
+              {!user && <Link href="/login">Log in</Link>}
+            </div>
+            <a className="pitch" href="#featured">
+              <span>★ &nbsp; Get featured</span>
+              <span>
+                {PRICE} once · {FEATURED_DURATION_DAYS} days ↓
+              </span>
+            </a>
           </div>
+          <PlacementSample />
         </div>
       </section>
+      <section id="featured" className="upgrade">
+        <div className="wrap">
+          <div className="offer">
+            <div>
+              <div className="eyebrow">Optional upgrade</div>
+              <h2>★ Featured listing</h2>
+            </div>
+            <div className="price">
+              <b>{PRICE}</b>
+              <span>
+                One payment
+                <br />
+                {FEATURED_DURATION_DAYS} days of promotion
+              </span>
+            </div>
+          </div>
+          <div className="perks">
+            <div>
+              <ListStart aria-hidden />
+              <h3>Top of the job board</h3>
+              <p>
+                Your job stays in the pinned group with a Featured badge as new
+                roles arrive.
+              </p>
+            </div>
+            <div>
+              <PanelsTopLeft aria-hidden />
+              <h3>Homepage spotlight</h3>
+              <p>
+                Your opening appears in Featured jobs, above the latest
+                listings.
+              </p>
+            </div>
+            <div>
+              <Mail aria-hidden />
+              <h3>Every Monday digest</h3>
+              <p>
+                Reach subscribers by email each Monday while your job is
+                featured.
+              </p>
+            </div>
+          </div>
+          <p className="how">
+            Choose Featured when you post or upgrade later from your dashboard.
+            You pay separately at checkout.
+          </p>
+        </div>
+      </section>
+      <section className="wrap standard">
+        <div>
+          <h2>Standard listing</h2>
+          <b>Free for {JOB_DURATION_DAYS} days</b>
+        </div>
+        <div>
+          <h3>Included with every post</h3>
+          <ul>
+            {STANDARD_INCLUDES.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="wrap faq">
+        <h2>Before you post</h2>
+        <div>
+          <details>
+            <summary>When do I pay?</summary>
+            <p>
+              Posting is free. You can add Featured when you post or later from
+              your dashboard. You pay {PRICE} once at a separate Stripe
+              checkout. The {FEATURED_DURATION_DAYS} days start when the job is
+              marked Featured. There’s no subscription.
+            </p>
+          </details>
+          <details>
+            <summary>What if I fill the job early?</summary>
+            <p>
+              Once the job is featured, the fee is nonrefundable even if you
+              close the listing early. If you pay and it never goes live as
+              Featured, you get a full refund.
+            </p>
+          </details>
+          <details>
+            <summary>Can I get an invoice or post multiple roles?</summary>
+            <p>
+              Email <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a> for help
+              with multiple openings or an invoice before payment.
+            </p>
+          </details>
+          <p>
+            <Link href="/terms">Terms and conditions</Link> &nbsp; · &nbsp;{" "}
+            <Link href="/contact">Contact us</Link>
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function PlacementSample() {
+  return (
+    <div className="sample">
+      <Image
+        className="hat"
+        src="/crew/helmet.svg"
+        width={184}
+        height={138}
+        alt=""
+        unoptimized
+      />
+      <div className="paper">
+        <fieldset>
+          <legend className="eyebrow">Sample job board</legend>
+          <div className="choices">
+            <label>
+              <input
+                type="radio"
+                className="sr-only"
+                name="placement"
+                value="standard"
+              />
+              Standard · $0
+            </label>
+            <label>
+              <input
+                type="radio"
+                className="sr-only"
+                name="placement"
+                value="featured"
+                defaultChecked
+              />
+              Featured · {PRICE}
+            </label>
+          </div>
+        </fieldset>
+        <div className="jobs" aria-hidden="true">
+          <div className="job yours">
+            <span className="mark">Y</span>
+            <div>
+              <b>Site Reactor Engineer</b>
+              <small>Your company · Byron, IL</small>
+            </div>
+            <strong>★ Featured</strong>
+          </div>
+          <div className="job">
+            <span className="mark">R</span>
+            <div>
+              <b>Radiation Protection Technician</b>
+              <small>Richland, WA</small>
+            </div>
+          </div>
+          <div className="job">
+            <span className="mark">E</span>
+            <div>
+              <b>Electrical Designer</b>
+              <small>Charlotte, NC</small>
+            </div>
+          </div>
+        </div>
+        <div className="channels paid">
+          <span>Homepage spotlight</span>
+          <span>Monday digest</span>
+        </div>
+        <div className="channels free">
+          <span>State page</span>
+          <span>Role page</span>
+        </div>
+      </div>
+      <div className="note" role="status">
+        <span className="paid">
+          Featured · Pinned, plus homepage and email placement.
+        </span>
+        <span className="free">Standard · Newer jobs appear above yours.</span>
+      </div>
     </div>
   );
 }

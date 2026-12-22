@@ -1,0 +1,518 @@
+.crew.pricing {
+  font: 17px/1.48 var(--crew-text);
+  overflow-wrap: anywhere;
+}
+.pricing .wrap {
+  width: min(90%, 1190px);
+  margin: auto;
+}
+.pricing a {
+  font-weight: 700;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.pricing .pricing-hero {
+  background: var(--signal);
+}
+.pricing .split {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 42px 0 44px;
+}
+.pricing .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 850;
+}
+.crew.pricing h1 {
+  font-size: clamp(52px, 6.65vw, 96px);
+  line-height: 1.06;
+  transform: none;
+  margin: 20px 0;
+  letter-spacing: -0.014em;
+}
+.crew.pricing h2 {
+  font-size: clamp(34px, 3.6vw, 52px);
+}
+.pricing h3 {
+  font-weight: 700;
+  font-size: 22px;
+  margin: 8px 0 5px;
+}
+.pricing .intro {
+  font-size: clamp(18px, 1.52vw, 22px);
+  max-width: 39ch;
+  margin-bottom: 28px;
+}
+.pricing .actions,
+.pricing .cta,
+.pricing .pitch,
+.pricing .offer,
+.pricing .price,
+.pricing .job {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.pricing .actions {
+  gap: 26px;
+}
+.pricing .actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pricing .actions .cta {
+  justify-content: center;
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 18px;
+  padding: 11px 24px;
+  text-decoration: none;
+  border-radius: 6px;
+  min-height: 52px;
+}
+.pricing .pitch {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-top: 1px solid #79552f;
+  padding: 16px 0 4px;
+  margin-top: 28px;
+  max-width: 450px;
+  text-decoration: none;
+}
+.pricing .pitch span:first-child {
+  font-size: 20px;
+  font-weight: 850;
+}
+.pricing .pitch span:last-child {
+  font-size: 16px;
+}
+/* The placement sample works before hydration and without scripts. */
+.pricing .sample {
+  position: relative;
+  padding-top: 48px;
+  max-width: 510px;
+  width: 100%;
+  justify-self: end;
+}
+.pricing .hat {
+  width: 36%;
+  height: auto;
+  position: absolute;
+  right: -4%;
+  top: -35px;
+  pointer-events: none;
+  transform: rotate(17deg);
+}
+.pricing .paper {
+  background: var(--canvas);
+  border: 2px solid;
+  border-radius: 9px;
+  box-shadow: 6px 6px var(--ink);
+  padding: 25px;
+}
+.pricing .choices {
+  margin: 18px 0 12px;
+  display: flex;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 3px;
+}
+.pricing .choices label {
+  display: grid;
+  place-items: center;
+  font-weight: 750;
+  font-size: 16px;
+  flex: 1;
+  min-height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.pricing .choices label:has(:checked) {
+  background: var(--ink);
+  color: white;
+}
+.pricing .choices label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.pricing .jobs {
+  display: flex;
+  flex-direction: column;
+}
+.pricing .job {
+  min-height: 64px;
+  padding: 10px;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.pricing .job:last-child {
+  border-top: 1px solid var(--rule);
+}
+.pricing .mark {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  font-weight: 800;
+  border-radius: 50%;
+  background: white;
+}
+.pricing .job small {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+}
+.pricing .job strong {
+  margin-left: auto;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 4px 7px;
+  background: var(--ink);
+  color: var(--signal);
+  border-radius: 4px;
+}
+.pricing .channels {
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 750;
+  padding-top: 14px;
+}
+.pricing .channels span:before {
+  content: "✓ ";
+  font-weight: 900;
+}
+.pricing .note {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 3em;
+}
+.pricing .sample:has([value="featured"]:checked) {
+  .free {
+    display: none;
+  }
+  .yours {
+    background: #fbe9cc;
+    border-left: 5px solid var(--signal);
+  }
+  .yours .mark {
+    background: var(--ink);
+    color: white;
+  }
+}
+.pricing .sample:has([value="standard"]:checked) {
+  .paid,
+  .yours strong {
+    display: none;
+  }
+  .yours {
+    order: 2;
+    border-top: 1px solid var(--rule);
+  }
+}
+.pricing {
+  .standard li {
+    position: relative;
+    padding: 5px 0 5px 28px;
+  }
+  .standard li:before {
+    content: "✓";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+  }
+  .faq {
+    display: grid;
+    gap: 6%;
+    padding: 56px 0;
+    border-top: 2px solid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 750;
+    padding: 17px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:after {
+    content: "+";
+    font-size: 24px;
+    line-height: 1;
+  }
+  details[open] summary:after {
+    content: "−";
+  }
+  details {
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq p {
+    margin: 16px 0;
+  }
+  @media (hover: hover) {
+    .pitch:hover span:first-child,
+    summary:hover {
+      text-decoration: underline;
+    }
+    .cta:hover {
+      box-shadow: 0 3px 0 #8b4b17;
+    }
+    .choices label:not(:has(:checked)):hover {
+      background: #fbe9cc;
+    }
+  }
+  @media (max-width: 950px) {
+    .split {
+      gap: 4%;
+      grid-template-columns: 1fr 1.1fr;
+    }
+    .paper {
+      padding: 16px;
+    }
+    .job {
+      font-size: 14px;
+      gap: 8px;
+      padding: 7px;
+    }
+    .mark {
+      display: none;
+    }
+    .hat {
+      top: -9px;
+    }
+    .job strong {
+      font-size: 12px;
+    }
+  }
+  @media (max-width: 760px) {
+    .split,
+    .faq {
+      display: block;
+    }
+    .faq {
+      padding: 32px 0;
+    }
+    .eyebrow {
+      font-size: 12px;
+    }
+    .intro {
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+    .sample {
+      margin: 14px auto 0;
+      padding-top: 32px;
+    }
+    .hat {
+      width: 29%;
+      top: 0;
+      right: -2%;
+    }
+    .paper {
+      padding: 16px 12px 12px;
+      box-shadow: 4px 4px var(--ink);
+    }
+    .job small {
+      font-size: 12px;
+    }
+    .choices {
+      margin: 14px 0 5px;
+    }
+    .note {
+      font-size: 13px;
+      margin-top: 13px;
+    }
+    .actions .cta {
+      gap: 12px;
+      padding: 9px 16px;
+      font-size: 16px;
+    }
+    .actions {
+      gap: 16px;
+    }
+    h3 {
+      font-size: 19px;
+    }
+    .faq h2 {
+      margin-bottom: 14px;
+    }
+  }
+  .upgrade {
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 46px 0 32px;
+  }
+  .upgrade h2,
+  .price b,
+  .perks svg {
+    color: var(--signal);
+  }
+  .upgrade h2 {
+    margin-top: 10px;
+  }
+  .offer {
+    justify-content: space-between;
+  }
+  .price b {
+    font: 400 78px/1 var(--crew-heading);
+  }
+  .price span {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .perks,
+  .standard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4%;
+    margin-top: 32px;
+    border-top: 1px solid #89738e;
+    padding-top: 30px;
+  }
+  .perks svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    width: 30px;
+    height: 30px;
+  }
+  .perks p {
+    margin: 0;
+    color: #f3e7f5;
+  }
+  .how {
+    border-top: 1px solid #89738e;
+    margin: 28px 0 0;
+    padding-top: 20px;
+    font-size: 16px;
+  }
+  .standard {
+    grid-template-columns: 1fr 1.6fr;
+    margin: 0 auto;
+    padding: 44px 0;
+    border: 0;
+  }
+  .standard h2 {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 950px) {
+    .channels {
+      font-size: 13px;
+    }
+    .choices label {
+      font-size: 14px;
+    }
+    .price b {
+      font-size: 62px;
+    }
+    .pitch span:first-child {
+      font-size: 17px;
+    }
+    .pitch span:last-child {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 760px) {
+    .split {
+      padding: 28px 0;
+    }
+    .pitch {
+      margin-top: 18px;
+      padding: 12px 0 2px;
+    }
+    .sample {
+      margin-top: 14px;
+    }
+    .job {
+      min-height: 56px;
+    }
+    .paper {
+      padding-bottom: 12px;
+    }
+    .channels {
+      padding-top: 10px;
+    }
+    .upgrade {
+      padding: 30px 0;
+    }
+    .offer,
+    .perks,
+    .standard {
+      display: block;
+    }
+    .price {
+      margin-top: 18px;
+    }
+    .perks {
+      padding: 0;
+      border: none;
+      margin: 0;
+    }
+    .perks > div {
+      position: relative;
+      padding: 16px 0 0 39px;
+      margin-top: 18px;
+      border-top: 1px solid #89738e;
+    }
+    .perks svg {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      width: 25px;
+    }
+    .perks h3 {
+      margin: 0 0 4px;
+    }
+    .standard {
+      padding: 28px 0;
+    }
+    .standard h3 {
+      margin-top: 18px;
+    }
+  }
+  @media (max-width: 380px) {
+    .choices label {
+      font-size: 12px;
+      padding: 0 2px;
+    }
+    .channels {
+      font-size: 11px;
+    }
+    .pitch span:last-child {
+      font-size: 13px;
+    }
+    .pitch {
+      gap: 5px;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .crew.pricing {
+    font-size: 16px;
+  }
+  .crew.pricing h1 {
+    font-size: clamp(42px, 12.6vw, 70px);
+    margin: 13px 0 16px;
+  }
+}

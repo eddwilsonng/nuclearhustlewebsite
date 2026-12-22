@@ -4,7 +4,7 @@
 
 | Public sequence | Current status |
 | --- | --- |
-| Pricing and employer proposition | Three private studies ready for review |
+| Pricing and employer proposition | Approved Board integrated on the branch |
 | Login, registration, forgotten and reset password | Outstanding |
 | Salary and skills reports | Outstanding |
 | Weekly picks, alerts and unsubscribe | Partial |

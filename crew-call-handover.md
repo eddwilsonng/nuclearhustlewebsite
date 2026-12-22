@@ -76,3 +76,9 @@ Compare equal four-week windows by device, traffic source and available jobs. Ch
 ### Revised private pricing study
 
 Use /study/pricing.html?v=1&solo for the revised Board. Switch Standard and Featured, then follow Get featured to the upgrade details. The public /pricing implementation and all signed-in routes remain untouched.
+
+## Approved Board integration
+
+The branch now serves Board at /pricing. The former study remains an archive. TypeScript and targeted ESLint passed. Both Chromium cases in e2e/pricing.spec.ts passed with scripts enabled and disabled against the isolated compiled Next copy. Verified Standard and Featured at 320, 390, 768, 1024 and 1440px with no document overflow. At 390px the main CTA began at 364px including the preview notice. Reviewed desktop and mobile captures. Registration opened with its encoded posting destination. No signup was submitted.
+
+Compared the old and new signed-out pages on the same private preview. All four original main destinations remained, with #featured and /contact added. Title, description, canonical, Open Graph and four parsed JSON-LD blocks matched. The H1 now names nuclear job posting directly. The isolated build omits connected services and skips type validation of mocks. Branch type checking ran separately. Signed-in rendering, payments and release checks remain deferred.
