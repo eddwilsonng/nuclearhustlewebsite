@@ -115,3 +115,7 @@ See the [remaining scope and priorities](remaining-scope.md) before any new desi
 3. Use the handover for staging-only flows, existing lint failures, weekly picks, release-feed checks and post-launch measurement. Preview fixtures cannot validate payments, email or account persistence. Infrastructure review, merge and deployment remain deferred.
 
 Update this record as work is verified. Keep the original brief unchanged. No merge or production deployment without explicit approval.
+
+### Board revision
+
+Owner feedback focused on Board's pricing hierarchy and indistinct placement toggle. [Revised Board](pricing/README.md#board-revision-after-c71b0d6) leads with free posting and gives Featured the first dedicated comparison section. Review before integration. Rates and Calendar remain available.

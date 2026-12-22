@@ -50,3 +50,13 @@ Replaced an unsupported arrow glyph with an inline vector, shortened the mobile 
 | 1440 | 1029 | 539 | 335 | 529 |
 
 Chromium at 320, 390, 768, 1024 and 1440 CSS pixels showed no horizontal document overflow across the three studies. Inspected desktop and phone screenshots. Axe reported no violations in the three initial 320px states. Checked placement switching, keyboard activation, FAQ, variant URL and reload, range End and the actual signup destination including its redirect. No form submitted. These are isolated checks, without a conformance or conversion claim.
+
+## Board revision after c71b0d6
+
+The owner liked the free headline and the idea of comparing placements. Both states carried the same highlight, the price interrupted the introduction and the side-by-side comparison gave both offers equal prominence. This feedback applies to Board only.
+
+Keep the first message about a free 60-day post. Give the optional $99 upgrade its own link and lead the comparison with a plum band covering the pinned group, homepage and Monday digest for 30 days. Standard follows with the features shared by every listing. The sample removes the highlight, badge and dark mark in Standard. Its captions distinguish ordinary discovery from the added placements. They illustrate distribution, without promising clicks or exclusive top rank.
+
+Review the private study at /study/pricing.html?v=1&solo. The Rates and Calendar templates are unchanged. Await owner review before integration.
+
+Chromium verified both states at 320, 390, 768, 1024 and 1440px without horizontal overflow. The Standard row computed transparent at all five widths. Axe reported no violations in either 390px state. Keyboard switching, FAQ, variant reloads and signup handoff passed. Compared the two untouched templates against the previous HTML.

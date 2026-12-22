@@ -72,3 +72,7 @@ The original plan included Safari, Android, screen readers, keyboard order, enla
 ## After release
 
 Compare equal four-week windows by device, traffic source and available jobs. Check search-to-detail visits, apply clicks, confirmed subscriptions, posting completions and repeat visits. Review indexed pages, organic clicks and field performance by template. Verify event coverage first. Investigate drops alongside job volume and seasonal changes. Extend the existing directory and detail patterns only after reviewing these findings. Treat new features such as a map as a separate scope decision.
+
+### Revised private pricing study
+
+Use /study/pricing.html?v=1&solo for the revised Board. Switch Standard and Featured, then follow Get featured to the upgrade details. The public /pricing implementation and all signed-in routes remain untouched.

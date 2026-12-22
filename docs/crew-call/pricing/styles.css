@@ -104,3 +104,49 @@ h3{font-size:19px}h3 span,body{font-size:16px}
 @media(max-width:950px) and (min-width:761px){h1{font-size:5.95vw}.job strong{font-size:12px}}
 @media(max-width:380px){.job strong{font-size:11px}.job{gap:4px}.choices button{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.cta:hover{transform:none}}
+
+/* Board study */
+.board .split{padding:42px 0 44px}
+.board .intro{max-width:39ch}
+.pitch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-top:1px solid #79552f;padding:16px 0 4px;margin-top:28px;max-width:450px;text-decoration:none}
+.pitch span:first-child{font-size:20px;font-weight:850}
+.pitch span:last-child{font-size:16px}
+.pitch:hover span:first-child{text-decoration:underline}
+.board .standard .yours{background:transparent;border-left:none;border-top:1px solid var(--line)}
+.board .standard .mark{background:white;color:inherit}
+.board .yours strong{padding:4px 7px;background:var(--plum);color:var(--amber);border-radius:4px}
+.board .job{min-height:64px}
+.channels{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:4px;font-size:14px;font-weight:750;padding-top:14px}
+.channels span:before{content:'✓ ';font-weight:950}
+.standard .channels{color:#635867;font-weight:500}
+ .board .note{min-height:3em}
+.upgrade{background:var(--plum);color:var(--paper);padding:46px 0 32px}
+.upgrade h2,.price b,.perks svg{color:var(--amber)}
+.upgrade h2{margin-top:10px}
+.offer,.price{display:flex;align-items:center;gap:18px}
+.offer{justify-content:space-between}
+.price b{font:400 78px/1 Anton}
+.price span{font-size:17px;font-weight:700}
+.perks,.base{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:32px;border-top:1px solid #89738e;padding-top:30px}
+.perks svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;width:30px}
+.perks h3,.base h3{margin:8px 0 5px}
+.perks p{margin:0;color:#f3e7f5}
+.how{border-top:1px solid #89738e;margin:28px 0 0;padding-top:20px;font-size:16px}
+.base{grid-template-columns:1fr 1.6fr;margin:0 auto;padding:44px 0;border:0}
+.base h2{font-size:34px;margin-bottom:10px}
+@media(max-width:950px){
+.channels{font-size:13px}.board .choices button{font-size:14px}
+.price b{font-size:62px}.pitch span:first-child{font-size:17px}.pitch span:last-child{font-size:14px}
+}
+@media(max-width:760px){
+.board .split{padding:28px 0}.pitch{margin-top:18px;padding:12px 0 2px}
+.board .sample{margin-top:14px}.board .job{min-height:56px}
+.board .paper{padding-bottom:12px}.channels{padding-top:10px}
+.upgrade{padding:30px 0}.offer,.perks,.base{display:block}.price{margin-top:18px}
+.perks{padding:0;border:none;margin:0}.perks>div{position:relative;padding:16px 0 0 39px;margin-top:18px;border-top:1px solid #89738e}
+.perks svg{position:absolute;top:18px;left:0;width:25px}.perks h3{margin:0 0 4px}
+.base{padding:28px 0}.base h3{margin-top:18px}
+}
+@media(max-width:380px){
+.board .choices button{font-size:12px;padding:0 2px}.channels{font-size:11px}.pitch span:last-child{font-size:13px}.pitch{gap:5px}
+}

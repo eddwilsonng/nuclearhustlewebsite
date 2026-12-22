@@ -5,10 +5,13 @@ const {chromium,expect}=require('@playwright/test');
  const page=await browser.newPage({baseURL:process.argv[2],viewport:{width:390,height:844}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('/study/pricing.html?v=1');
- await page.getByRole('button',{name:'Standard',exact:true}).click();
+ await page.getByRole('button',{name:/^Standard/}).click();
  await expect(page.locator('.yours')).toHaveCSS('order','2');
- await page.getByRole('button',{name:'Featured',exact:true}).press('Enter');
+ await expect(page.locator('.yours')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ await expect(page.locator('.yours strong')).toBeHidden();
+ await page.getByRole('button',{name:/^Featured/}).press('Enter');
  await expect(page.locator('.yours')).toHaveCSS('order','0');
+ await expect(page.locator('.yours strong')).toBeVisible();
  await page.locator('summary').first().press('Enter');
  await expect(page.locator('details p').first()).toBeVisible();
  for(const v of [2,3,1]){
